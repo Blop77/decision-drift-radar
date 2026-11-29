@@ -6,6 +6,8 @@ Decision Drift Radar helps teams catch decisions recorded in Confluence or Jira 
 
 [![Tests](https://github.com/Blop77/decision-drift-radar/actions/workflows/test.yml/badge.svg)](https://github.com/Blop77/decision-drift-radar/actions/workflows/test.yml)
 
+**[▶ Watch the 2-minute demo on YouTube](https://youtu.be/PW7zvf0WcLM)**, recorded on the production build (4.1.0).
+
 ## Try it
 
 **Judges: start here.** In Jira, open **Apps → Decision Drift Radar** and select **Try with sample data**. It takes about one minute and needs no data setup. You should see the banner "Sample data: a fictional payments team", the line "Scanned 8 sample issues and 3 sample Confluence pages.", and the counts **Decisions · 5**, **Open questions · 2** and **Proposals · 1**. The sample is fictional and labelled as sample data in the app; it is not a result from your site. The full expected results are in [Part 1 of the testing instructions](docs/testing-instructions.md#part-1-see-it-in-one-minute-sample-data-no-setup).
