@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Button, Em, Inline, Link, Lozenge, SectionMessage, Stack, Strong, Text, TextArea, xcss } from '@forge/react';
+import { Box, Button, Checkbox, Em, Inline, Link, Lozenge, SectionMessage, Stack, Strong, Text, TextArea, xcss } from '@forge/react';
 
 const cardStyle = xcss({
   borderColor: 'color.border',
@@ -233,6 +233,91 @@ function NoteAction({ candidate, issueKey, siteUrl, onApplyNote, onPreviewNote, 
   );
 }
 
+/**
+ * "Use decided wording": previews the exact change to the issue's summary or description, then
+ * applies it in the person's name. Nothing changes until they confirm the preview.
+ */
+function FixAction({ issueKey, onPreviewFix, onApplyFix }) {
+  const [preview, setPreview] = useState(null);
+  const [confirmSharing, setConfirmSharing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+  const [done, setDone] = useState(null);
+
+  if (done) {
+    return (
+      <SectionMessage appearance="success" title={`${issueKey} updated`}>
+        <Text>
+          Replaced “{done.from}” with “{done.to}” in the {done.fields.join(' and ')}.
+          {done.resolved > 0 ? ' The drift is marked resolved.' : ''}
+        </Text>
+      </SectionMessage>
+    );
+  }
+
+  const load = async () => {
+    setBusy(true);
+    setMessage(null);
+    const result = await onPreviewFix(issueKey);
+    setBusy(false);
+    if (result?.ok) { setPreview(result.preview); setConfirmSharing(false); } else setMessage(result?.error ?? 'Could not prepare the change. Try again.');
+  };
+  const apply = async () => {
+    setBusy(true);
+    setMessage(null);
+    const result = await onApplyFix(issueKey, preview.digest, confirmSharing);
+    setBusy(false);
+    if (result?.ok) {
+      setDone({ from: preview.from, to: preview.to, fields: result.fields, resolved: result.resolved });
+      setPreview(null);
+    } else {
+      if (result?.preview) setPreview(result.preview);
+      setMessage(result?.error ?? 'Could not update the issue. Try again.');
+    }
+  };
+
+  if (!preview) {
+    return (
+      <Stack space="space.050">
+        <Inline>
+          <Button appearance="primary" isDisabled={busy} onClick={load}>{busy ? 'Preparing…' : 'Use decided wording'}</Button>
+        </Inline>
+        {message && <SectionMessage appearance="warning">{message}</SectionMessage>}
+      </Stack>
+    );
+  }
+
+  return (
+    <Stack space="space.075">
+      <Text><Strong>Change preview: exactly what will change in {issueKey}</Strong></Text>
+      {preview.changes.map((change, i) => (
+        <Text key={i}>
+          {change.where === 'summary' ? 'Summary: ' : 'Description: '}…{change.before}<Strong>{change.to}</Strong>{change.after}…
+          {' '}<Em>(was “{change.from}”)</Em>
+        </Text>
+      ))}
+      <Text><Em>Only this wording changes. Formatting, links and the rest of the issue stay as they are. The edit is made in your name.</Em></Text>
+      {preview.needsSharingConfirmation && (
+        <Stack space="space.050">
+          <SectionMessage appearance="warning">{preview.sharingNotice}</SectionMessage>
+          <Checkbox
+            label="This wording can be shared with everyone who can see this issue"
+            isChecked={confirmSharing}
+            onChange={(event) => setConfirmSharing(event.target.checked)}
+          />
+        </Stack>
+      )}
+      {message && <SectionMessage appearance="error">{message}</SectionMessage>}
+      <Inline space="space.100">
+        <Button appearance="primary" isDisabled={busy || (preview.needsSharingConfirmation && !confirmSharing)} onClick={apply}>
+          {busy ? 'Updating…' : `Apply to ${issueKey}`}
+        </Button>
+        <Button appearance="subtle" isDisabled={busy} onClick={() => { setPreview(null); setMessage(null); }}>Cancel</Button>
+      </Inline>
+    </Stack>
+  );
+}
+
 /** How strongly an issue is tied to the finding, in words, from the matcher's score. */
 export function matchStrength(affected) {
   if (affected.wordingStatus === 'outdated') return 'Strong match: still uses the replaced wording';
@@ -302,7 +387,7 @@ export function driftStatus(candidate) {
   return corrected > 0 ? { corrected } : null;
 }
 
-export function CandidateCard({ candidate, siteUrl, issueUrls = {}, hideIssueKeys = false, onReview, reviewBusy = false, onApplyNote, onPreviewNote, onDraftNote, sample = false, followUpHere = null }) {
+export function CandidateCard({ candidate, siteUrl, issueUrls = {}, hideIssueKeys = false, onReview, reviewBusy = false, onApplyNote, onPreviewNote, onDraftNote, onPreviewFix, onApplyFix, sample = false, followUpHere = null }) {
   const kind = KIND_LABEL[candidate.kind] ?? KIND_LABEL.proposal;
   const { source } = candidate;
   const sourceHref = siteLink(siteUrl, source.url);
@@ -369,6 +454,9 @@ export function CandidateCard({ candidate, siteUrl, issueUrls = {}, hideIssueKey
                   {affected.wordingStatus === 'replacement-found' && !affected.drift?.replacementFound && <Lozenge appearance="success">Replacement wording found</Lozenge>}
                 </Inline>
                 <DriftLine drift={affected.drift} />
+                {!sample && onPreviewFix && affected.wordingStatus === 'outdated' && (
+                  <FixAction issueKey={affected.issueKey} onPreviewFix={onPreviewFix} onApplyFix={onApplyFix} />
+                )}
                 {showWhy && (
                   <Stack space="space.025">
                     {affected.reasons.map((reason) => <Text key={reason}>• {reason}</Text>)}

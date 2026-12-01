@@ -38,6 +38,13 @@ modules:
         - find-issue-decisions
         - find-more-decisions-with-ai
         - prepare-decision-note
+  rovo:mcp:
+    # Read-only tools for other agents through the Atlassian MCP server. Nothing here changes Jira.
+    - key: decision-drift-radar-mcp
+      name: Decision Drift Radar
+      tools:
+        - find-project-decisions
+        - find-issue-decisions
   action:
     - key: find-project-decisions
       name: Find decisions for a project

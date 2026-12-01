@@ -371,7 +371,21 @@ function App() {
     reviewBusy: reviewBusyId === candidate.id,
     onApplyNote: result?.sample ? undefined : (issueKey, note, digest) => applyNote(candidate, issueKey, note, digest),
     onPreviewNote: (issueKey, note) => previewNote(candidate, issueKey, note),
-    onDraftNote: result?.sample ? undefined : (issueKey) => draftNote(candidate, issueKey)
+    onDraftNote: result?.sample ? undefined : (issueKey) => draftNote(candidate, issueKey),
+    onPreviewFix: result?.sample ? undefined : async (issueKey) => {
+      try {
+        return await invoke('previewWordingFix', { projectKey: result.projectKey, candidateId: candidate.id, issueKey });
+      } catch {
+        return { ok: false, error: 'Could not prepare the change. Try again.' };
+      }
+    },
+    onApplyFix: result?.sample ? undefined : async (issueKey, digest, confirmSharing) => {
+      try {
+        return await invoke('applyWordingFix', { projectKey: result.projectKey, candidateId: candidate.id, issueKey, digest, confirmSharing });
+      } catch {
+        return { ok: false, error: `Could not confirm the change. Open ${issueKey} to check it before trying again.` };
+      }
+    }
   });
   const findingCount = (result?.candidates?.length ?? 0) + (aiResult?.candidates?.length ?? 0);
 

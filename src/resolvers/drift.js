@@ -489,6 +489,29 @@ const WATCH_PREFIX = 'radar-watch:';
 const hasWork = (radar) => Object.values(radar.findings).some((f) => f.watch?.phrase)
   || Object.values(radar.drifts).some((d) => d.status === 'open');
 
+/**
+ * After a person applied the decided wording through the app: resolves the issue's open drifts whose
+ * replaced wording is gone from the text they just saved. The issue trigger ignores the app's own
+ * edits, so this records the fix directly. `issue` is the saved `{ title, description }` text.
+ */
+export async function resolveAfterFix(projectKey, issueKey, issue, observedAt) {
+  let resolved = 0;
+  await updateRadar(projectKey, (current) => {
+    const next = structuredClone(current);
+    resolved = 0;
+    const now = new Date().toISOString();
+    for (const [id, drift] of Object.entries(next.drifts)) {
+      if (drift.issueKey !== issueKey || drift.status !== 'open') continue;
+      if (newerThan(drift, observedAt) || issueStillMentions(issue, drift.phrase)) continue;
+      next.drifts[id] = { ...drift, status: 'resolved', resolvedAt: now, resolvedBy: 'radar-fix', observedAt };
+      resolved++;
+    }
+    return { radar: next, changed: resolved > 0 };
+  });
+  console.info(`Decision Drift Radar wording fix: ${issueKey}, ${resolved} resolved`);
+  return resolved;
+}
+
 async function markWatched(projectKey, radar) {
   try {
     const key = `${WATCH_PREFIX}${projectKey}`;
