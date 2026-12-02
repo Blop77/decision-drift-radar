@@ -41,6 +41,17 @@ test('replaces the old wording in the summary and description, keeping case and 
     ['description', 'Separate Channel Plans', 'One shared launch plan']
   ]);
   assert.equal(fields.description.content[0].content[1].text, 'separate channel plans', 'the input is not changed');
+  assert.deepEqual([plan.changes[0].cutBefore, plan.changes[0].cutAfter], [false, false], 'a short summary is shown whole, with no "…"');
+});
+
+test('the preview context says where it is cut, so "…" marks only real cuts', () => {
+  const long = 'Background notes that run on for well over forty characters: separate channel plans, and then a long tail that also runs past forty characters.';
+  const plan = planWordingFix({ summary: 'Plan', description: doc(para(t(long))) }, 'separate channel plans', 'one shared launch plan');
+  assert.equal(plan.ok, true);
+  const [change] = plan.changes;
+  assert.deepEqual([change.cutBefore, change.cutAfter], [true, true]);
+  assert.equal(change.before.length, 40);
+  assert.equal(change.after.length, 40);
 });
 
 test('matches whole words only, with curly or straight quotes and any spacing', () => {
@@ -161,6 +172,10 @@ test('preview, confirm sharing, apply: the issue gets the decided wording and th
 
   const again = await handler.previewWordingFix({ payload: request, context: ctx });
   assert.equal(again.ok, false, 'nothing left to fix');
+
+  const { findIssueDecisions } = await import('../src/rovo/actions.js');
+  const agentView = JSON.stringify(await findIssueDecisions({ issueKey: 'DD-1', context: ctx }));
+  assert.match(agentView, /the Use decided wording fix in Decision Drift Radar/, 'the Rovo agent says the fix resolved it, not a later scan');
 });
 
 test('no edit permission, or Jira refusing the edit, changes nothing', async () => {

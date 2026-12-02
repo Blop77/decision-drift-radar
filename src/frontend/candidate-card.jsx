@@ -292,7 +292,7 @@ function FixAction({ issueKey, onPreviewFix, onApplyFix }) {
       <Text><Strong>Change preview: exactly what will change in {issueKey}</Strong></Text>
       {preview.changes.map((change, i) => (
         <Text key={i}>
-          {change.where === 'summary' ? 'Summary: ' : 'Description: '}…{change.before}<Strong>{change.to}</Strong>{change.after}…
+          {change.where === 'summary' ? 'Summary: ' : 'Description: '}{change.cutBefore ? '…' : ''}{change.before}<Strong>{change.to}</Strong>{change.after}{change.cutAfter ? '…' : ''}
           {' '}<Em>(was “{change.from}”)</Em>
         </Text>
       ))}
@@ -337,6 +337,12 @@ export function matchStrength(affected) {
  */
 const shortDate = (value) => (value ? new Date(value).toLocaleDateString() : '');
 
+/** How a resolved drift was resolved, for the line under it. A scan is the fallback. */
+const RESOLVED_BY = {
+  'issue-update': ' · noticed when the issue was edited',
+  'radar-fix': ' · fixed with Use decided wording'
+};
+
 /** One line on whether the issue still uses the replaced wording, from the radar's history. */
 function DriftLine({ drift }) {
   if (!drift) return null;
@@ -352,7 +358,7 @@ function DriftLine({ drift }) {
         </Inline>
         <Text>
           No longer mentions “{drift.phrase}” · {shortDate(drift.resolvedAt)}
-          {drift.resolvedBy === 'issue-update' ? ' · noticed when the issue was edited' : ' · found by a later scan'}
+          {RESOLVED_BY[drift.resolvedBy] ?? ' · found by a later scan'}
         </Text>
         {drift.replacement && (
           <Text>

@@ -36,9 +36,11 @@ function replaceIn(text, pattern, replacement, where) {
   const changes = [];
   const next = text.replace(pattern, (found, offset) => {
     const after = matchCase(found, replacement);
+    const end = offset + found.length;
     const before = text.slice(Math.max(0, offset - CONTEXT_CHARS), offset);
-    const rest = text.slice(offset + found.length, offset + found.length + CONTEXT_CHARS);
-    changes.push({ where, before, from: found, to: after, after: rest });
+    const rest = text.slice(end, end + CONTEXT_CHARS);
+    // cutBefore/cutAfter say whether the context stops short of the text, so the preview marks only real cuts with "…".
+    changes.push({ where, before, from: found, to: after, after: rest, cutBefore: offset > CONTEXT_CHARS, cutAfter: end + CONTEXT_CHARS < text.length });
     return after;
   });
   return { text: next, changes };
