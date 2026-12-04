@@ -249,7 +249,7 @@ Reply with JSON only, one verdict per candidate:
 
 const VERIFY_KINDS = new Set(['decision', 'open_question', 'proposal', 'none']);
 const CONTEXT_LINES = 2;
-const MAX_VERIFY_TOKENS = 2000;
+const MAX_VERIFY_TOKENS = 8000;
 
 /** The candidate's sentence with up to two lines before and after it, from its own source. */
 function candidateContext(candidate, sources) {
@@ -285,12 +285,12 @@ export async function verifyCandidates({ candidates, sources }) {
     });
   } catch (error) {
     console.error('Decision Drift Radar AI check failed', errorLabel(error));
-    return { ok: false, error: 'The AI check is unavailable right now.' };
+    return { ok: false, error: 'The AI check is unavailable right now.', reason: errorLabel(error) };
   }
   const choice = response?.choices?.[0];
   const verdicts = parseJsonObject(choice?.message?.content)?.verdicts;
   if (!Array.isArray(verdicts) || ['length', 'max_tokens'].includes(choice?.finish_reason)) {
-    return { ok: false, error: 'The AI check reply could not be read.' };
+    return { ok: false, error: 'The AI check reply could not be read.', reason: `finish ${choice?.finish_reason ?? 'none'}, ${Array.isArray(verdicts) ? 'verdicts' : 'no verdicts'}` };
   }
   const byNumber = new Map(verdicts.filter((v) => VERIFY_KINDS.has(v?.kind)).map((v) => [Number(v.n), v.kind]));
   const kept = [];
