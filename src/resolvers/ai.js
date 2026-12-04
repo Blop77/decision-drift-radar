@@ -230,6 +230,77 @@ export async function askModel({ sources, issues, known }) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Second step: a strict check of each AI suggestion before it is shown
+// ---------------------------------------------------------------------------
+
+const VERIFY_PROMPT = `You check candidate findings that were picked out of a team's meeting notes, Jira issues or Confluence pages. Each candidate is one sentence, shown with the lines around it.
+
+For each numbered candidate, decide what the sentence itself records, reading the lines around it:
+- "decision": the text records that the group decided, agreed, approved or resolved something, or reached consensus. Not a decision: one person's opinion, preference or plan; an action item ("X will ...", "X to do Y"); a deferral; a vote or approval that is only proposed or still pending; a decision that the lines around it reverse.
+- "open_question": a question about what to do that the lines around it leave unresolved. A question answered in the following lines is "none". So is a rhetorical question.
+- "proposal": a suggestion put to the group that is not recorded as decided.
+- "none": anything else, including status updates, action items, attendance, agenda boilerplate and plans of individuals.
+
+When you are unsure, answer "none". Judge only the candidate sentence, using the lines around it for context.
+
+Reply with JSON only, one verdict per candidate:
+{"verdicts":[{"n":1,"kind":"decision"}]}`;
+
+const VERIFY_KINDS = new Set(['decision', 'open_question', 'proposal', 'none']);
+const CONTEXT_LINES = 2;
+const MAX_VERIFY_TOKENS = 2000;
+
+/** The candidate's sentence with up to two lines before and after it, from its own source. */
+function candidateContext(candidate, sources) {
+  const source = sources.find((s) => s.id === candidate.source?.id);
+  const lines = source ? sourceLines(source.text).map((line) => ('heading' in line ? `## ${line.heading}` : line.sentence)) : [];
+  const at = lines.findIndex((line) => line.includes(candidate.evidence.quote));
+  if (at < 0) return { before: [], after: [] };
+  return { before: lines.slice(Math.max(0, at - CONTEXT_LINES), at), after: lines.slice(at + 1, at + 1 + CONTEXT_LINES) };
+}
+
+/**
+ * Asks the model to confirm each AI-suggested candidate against the same definitions the
+ * benchmark labels use, and keeps only confirmed ones, with the kind the check gave. A reply
+ * that can't be read keeps nothing (the AI findings are left out, never shown unchecked).
+ */
+export async function verifyCandidates({ candidates, sources }) {
+  if (candidates.length === 0) return { ok: true, kept: [], dropped: 0, usage: null };
+  const listing = candidates.map((candidate, i) => {
+    const { before, after } = candidateContext(candidate, sources);
+    return [
+      `Candidate ${i + 1} (suggested: ${candidate.kind})`,
+      ...before.map((line) => `  before: ${line}`),
+      `  SENTENCE: ${candidate.evidence.quote}`,
+      ...after.map((line) => `  after: ${line}`)
+    ].join('\n');
+  }).join('\n\n');
+  let response;
+  try {
+    response = await chat({
+      model: AI_MODEL,
+      max_completion_tokens: MAX_VERIFY_TOKENS,
+      messages: [{ role: 'system', content: VERIFY_PROMPT }, { role: 'user', content: listing }]
+    });
+  } catch (error) {
+    console.error('Decision Drift Radar AI check failed', errorLabel(error));
+    return { ok: false, error: 'The AI check is unavailable right now.' };
+  }
+  const choice = response?.choices?.[0];
+  const verdicts = parseJsonObject(choice?.message?.content)?.verdicts;
+  if (!Array.isArray(verdicts) || ['length', 'max_tokens'].includes(choice?.finish_reason)) {
+    return { ok: false, error: 'The AI check reply could not be read.' };
+  }
+  const byNumber = new Map(verdicts.filter((v) => VERIFY_KINDS.has(v?.kind)).map((v) => [Number(v.n), v.kind]));
+  const kept = [];
+  candidates.forEach((candidate, i) => {
+    const kind = byNumber.get(i + 1);
+    if (kind && kind !== 'none') kept.push({ ...candidate, kind });
+  });
+  return { ok: true, kept, dropped: candidates.length - kept.length, usage: response?.usage ?? null };
+}
+
 /**
  * Runs the AI pass synchronously over `sources`, within the usage limits. Used for the bundled
  * sample, which is small. A run that never reaches a usable answer is given back to the daily limit.
