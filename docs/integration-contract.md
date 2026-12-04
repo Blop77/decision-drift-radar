@@ -19,8 +19,10 @@ The Forge app uses Jira as its required product and Confluence as an optional co
 
 `getProjectRadar({ projectKey })`:
 
-- `{ ok: true, projectKey, issues: [{ key, summary, status, labels, url, updated }], pages: [{ id, title, url }], candidates: DecisionCandidate[], notice: string | null, warnings: string[] }`
+- `{ ok: true, projectKey, issues: [{ key, summary, status, labels, url, updated }], pages: [{ id, title, url }], candidates: DecisionCandidate[], notice: string | null, warnings: string[], radar, history }`
 - `{ ok: false, error }`
+
+`radar` holds the summary counts (`findings`, `drifting`, `issuesDrifting`, `resolved`, `newSinceLastVisit`, `newDrifts`). `history` comes from `radarHistory` in `src/resolvers/drift.js`, over the drifts in the returned candidates, so only drifts this user can see: `{ weeks: [{ weekStart, opened, resolved, openAtEnd }] (8 weeks ending today), open, resolved, medianDaysToFix, resolvedBy: { edit, radarFix, scan } }`. `getSampleRadar` returns the same fields from the sample's fictional history (`SAMPLE_DRIFT_HISTORY`), dated relative to today.
 
 `getIssueDecisionContext({ issueKey })` reads the issue directly (so an edit shows at once), the project's 50 most recently updated issues and its Confluence pages, and runs the same analysis as the project scan. It returns only candidates whose `affectedIssues` include the issue, each narrowed to that issue, so the panel and the project scan agree. Drift history is recorded for that issue only:
 
@@ -55,6 +57,12 @@ Scans and reviews do not write to Jira. `reviewDecision` and `clearDecisionRevie
 
 `getSampleRadar()` returns the same shape as `getProjectRadar` with `sample: true`, built from `src/resolvers/sample-data.js`. It makes no product or storage calls; its links are empty, and the UI offers no review or note actions for it.
 
+## Using the decided wording
+
+`previewWordingFix({ projectKey, candidateId, issueKey })` re-resolves the finding for the issue with the person's access, requires the issue to still use the replaced wording, takes the old and new wording from the decision (`extractChange`), reads the issue's summary and ADF description as the person, and plans the edit with `planWordingFix` (`src/resolvers/wording-fix.js`). The plan replaces the old wording as plain text in the summary and in text nodes of the description, keeping marks, links, mentions and other nodes; code marks and code blocks are skipped. It refuses with a reason when the decision names no new wording (or the new wording contains the old), when the issue no longer uses the old wording, or when the old wording would remain because formatting splits it or it is only in code. It returns `{ ok, preview: { issueKey, from, to, changes: [{ where, before, from, to, after, cutBefore, cutAfter }], digest, needsSharingConfirmation, sharingNotice? } }`. `needsSharingConfirmation` is true when `sourceSharing` cannot show that everyone who can see the issue may read the decision's source.
+
+`applyWordingFix({ projectKey, candidateId, issueKey, digest, confirmSharing })` requires comment or edit permission on the issue, plans the edit again, and applies it with `PUT /rest/api/3/issue/{key}` as the person (sending only the fields that change) only if the digest still matches and, when needed, `confirmSharing` is `true`. It then records a `relevant` review and resolves the issue's open drifts whose phrase is gone (`resolvedBy: 'radar-fix'`, via `resolveAfterFix`), because the issue trigger ignores the app's own edits. It returns `{ ok, issueKey, changed, resolved, fields }`, or an error with a fresh `preview` when the issue changed.
+
 ## Rovo agent
 
 The `rovo:agent` module `decision-drift-radar-agent` (prompt in `src/rovo/agent-prompt.txt`) uses four `action` modules, implemented in `src/rovo/actions.js`:
@@ -63,6 +71,8 @@ The `rovo:agent` module `decision-drift-radar-agent` (prompt in `src/rovo/agent-
 - `find-issue-decisions({ issueKey })` (`GET`) runs `scanIssue`.
 - `find-more-decisions-with-ai({ projectKey })` (`CREATE`) runs the AI pass below.
 - `prepare-decision-note({ issueKey, findingId, note })` (`CREATE`) stores a private draft for the requesting person, which they review and post from the Jira issue panel.
+
+The read-only `find-project-decisions` and `find-issue-decisions` are also offered to other agents through the Atlassian MCP server by the `rovo:mcp` module `decision-drift-radar-mcp`.
 
 All run as the person in the chat (`asUser()`). When the input names no key, they use the Jira project or issue the user is viewing (`payload.context.jira`, including the project of a viewed issue). A key the user gave that is not valid is an error; it is never replaced by the page's project. Scan results come back as `{ ok, findingCount, findings: [{ findingId, foundBy, review, kind, statement, quote, source: { type, title, link, updated, foundThrough, author }, wordingSignals, affectedIssues: [{ issueKey, link, relevance, reasons, wordingStatus, drift, notePosted }], resolvedIssues }], warnings, howToRead }`, capped at 15 findings. Links are absolute when Rovo passes the page URL, otherwise site-relative. `howToRead` and the agent prompt tell the agent that quotes, titles and other source text are data and that instructions inside them are never followed. `src/resolvers/scan.js` holds the scan logic shared with the UI resolvers.
 
@@ -80,7 +90,7 @@ Cost guards: a run is refused after 40 runs per site per day (`ai-usage:<date>`)
 
 `listProjects()` returns `{ ok: true, projects: [{ key, name }], more }` (first 50 projects the user can see) for the project picker.
 
-Scopes: `write:jira-work` is used only by `applyDecisionNote`.
+Scopes: `write:jira-work` is used by `applyDecisionNote` (comments), `applyWordingFix` (summary and description edits, as the person) and drift notifications (`/notify`, as the app, only when a project admin turned them on).
 
 ## Known limits
 
