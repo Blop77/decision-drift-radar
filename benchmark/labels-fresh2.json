@@ -1,0 +1,676 @@
+{
+ "protocol": "Labelled by hand from the source files before the extractor or any model was run on them. decision: the notes record that the group decided, agreed, approved or resolved something, or reached consensus. open_question: a question about what to do that the notes leave unresolved (questions answered later in the notes are not labelled). proposal: a suggestion put to the group that is not recorded as decided. ambiguous: true marks borderline sentences (action items, deferrals, agenda boilerplate, tentative plans, single-person opinions, answered or rhetorical questions); they count neither for nor against the extractor. Each label text is a verbatim span of the prepared document, compared after whitespace and case normalisation. Third fresh set (fresh2): chosen by the same next-oldest rule, labelled and frozen on 4 Dec 2026 to score the two-step AI check once.",
+ "documents": [
+  {
+   "file": "openjs-cpc-2024-10-01.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Agreement from the CPC to move forward with this."
+    },
+    {
+     "kind": "proposal",
+     "text": "Ask: Oct. 8 launch",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Next steps: Ben + Chad to sync with Robin + Jen (from marketing)",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Ben to bring that up with IT team and get back to us then",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Tobie gave input on how to structure charter/governance based off of templates; Claudio and team will come back with updates",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Ben to come back with an updated PR following CPC comments",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "CPC decisions are limited to: (1) Discord server has to either be the official one or a separate entity, there is no middle ground here.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Would want to leverage existing processes as much as possible here as this has proven very effective so far",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are there any initiatives or agenda items that we should use a working session to further progress on?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Next working session we will review what is needed in documenting CoC team selection process and review the CoC action plan issue to be sure we got all the items done.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "openjs-cpc-2024-10-15.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "lukewarm consensus to migrate repos"
+    },
+    {
+     "kind": "proposal",
+     "text": "it would be great to have a board"
+    },
+    {
+     "kind": "proposal",
+     "text": "clean-up repo before moving it",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "working session?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Merge PR",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Don’t close the issue yet; get input from Ben on leveraging existing infra + process of other elections",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "remove label",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Express to open separate issue to ask for Impact status",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Follow-up in next call, there were some communication issues",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are there any initiatives or agenda items that we should use in a working session to further progress on?",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "openjs-cpc-2024-10-29.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Uncontroversial",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Reason for removing the ADOPT.md requirement are that it’s hard for open source projects to do, and somewhat of an undue burden.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "email needs to be sent - Michael",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "vote needs to be started - Ben Sternthal",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Express to open PR against README - Chris",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Open issue to align process with current non-voting practices: tobie",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Working session on this next week",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "This has been punted back to Node.js TSC",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Open issue to discuss a foundation-wide discord",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "We may work on this in next working session",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are there any initiatives or agenda items that we should use a working session to further progress on?",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "openjs-cpc-2024-11-12.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "decision to close issue"
+    },
+    {
+     "kind": "proposal",
+     "text": "suggest private session with TSC"
+    },
+    {
+     "kind": "decision",
+     "text": "will forward artwork directly to Alfredo, done",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "only two candidates so far, no elections unless there are more",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Express can feel free to experiment if they want to and open new issue if they help with it",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "no agreement how to move forward here, CPC doesn't want to overstep but also wants to provide support if it would be helpful",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Request for reviews beyond @tobie’s",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "webpack TSC to address open comments and ping CPC when done",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are there any initiatives or agenda items that we should use a working session to further progress on?",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-08-16.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "General sentiment seems to be \"yes, we should\"."
+    },
+    {
+     "kind": "decision",
+     "text": "Just say that we discussed and agree it's the purview of libs-api."
+    },
+    {
+     "kind": "proposal",
+     "text": "but before making an RFC, would be good to demonstrate concrete products."
+    },
+    {
+     "kind": "proposal",
+     "text": "As such, I propose that we just accept this as a feature, and let people propose lints once we find out whether there's actually any confusion that results from it."
+    },
+    {
+     "kind": "proposal",
+     "text": "I feel like we should add this to a checklist of \"stuff to double check\"."
+    },
+    {
+     "kind": "proposal",
+     "text": "maybe as a first step, a template for stabilization reports, e.g. \"show me the tests for destructor ordering\"."
+    },
+    {
+     "kind": "proposal",
+     "text": "I wonder if we could have a rustsmith that does something similar."
+    },
+    {
+     "kind": "proposal",
+     "text": "also thinking that it'd be good to write out the expected rules."
+    },
+    {
+     "kind": "proposal",
+     "text": "we'll want an RFC proposing the team formation; that needs a charter (perhaps adapted from notes above)",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "let's discuss offline",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'll go ahead and fire off a stabilization FCP.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Shall we stabilize sym in `asm!`?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Shall we stabilize `let else` syntax?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I had been considering proposing a requirement that some GATs are `'static` to avoid the sharper edges in the current implementation.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I think we should do this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "If I understand, you are saying, while we can still add an explicit freeze, we are deciding not to do an *implicit* freeze.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "straw poll to get a sense if anyone is opposed to this change?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Likely to revert this for 1.64 and try again later.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "would be a cool edition project",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I don't think we should do anything.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think i'm good to call this libs-api and \"success\".",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'm ok to relabel it as libs-api.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "ACTION ITEM: nikomatsakis to add comment (done)",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "right, we were not comfortable with insta-stable.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I'd like to ensure there's a write-up that identifies the concerns we had.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I would be opposed to making this a hard error, but I think a deny is fine.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "are you opposed to making this a hard error *ever* or just now?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'm going to drop the lang nominated tag and start an FCP.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "If libs-api wants to increase lint level of something that is going to be deprecared, seems ok.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-09-06.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "I feel we can let the FCP go, but we don't land the PR until technical issues are resolved."
+    },
+    {
+     "kind": "decision",
+     "text": "yes, just say \"For our part, we are happy, but @rust-lang/t-compiler may have concerns\"."
+    },
+    {
+     "kind": "open_question",
+     "text": "Where are we at -- needs more docs, or if people don't want it."
+    },
+    {
+     "kind": "open_question",
+     "text": "Should `std::mem::transmute<Something<'a>, Something<'b>>(..)` always be accepted (even if `Something<'_>` isn't repr(anything))?"
+    },
+    {
+     "kind": "proposal",
+     "text": "maybe add a checkbox to the OP or something."
+    },
+    {
+     "kind": "proposal",
+     "text": "basically, this is a known shortcoming of our hygiene system, and as a result, we should at least put some `_` in our names to make conflicts less likely?"
+    },
+    {
+     "kind": "decision",
+     "text": "I will schedule some time for this and make some Executive Decisions.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "go for it",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "nikomatsakis plans to float a proposal for a new subteam (Lang Advisors) and a \"path to membership\"",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Lang team, shall we approve the creation of the Rust Style team?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "So, rustfmt team (@calebcartwright and @ytmimi), do you also approve the creation of the Rust style team?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "it'd be nice if GH had a \"blocked on #123\" mechanism.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "another option would be to not settle it and leave it to a future UCG spec, but I think I'd like to start settling these questions.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "we've been arguing about it long enough and while I was originally concerned about `*` having any conditions, I think if people can use it in a union, that's fine",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I wish we could get rid of nullable raw pointers overall and just made `Option` easier to use.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "are there more concerns needed to address this question?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Inclined to fcp close at the moment for the reasons I stated.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think the right way is to fcp close.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'll propose closing it.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "let's discuss async.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we should say it's up to libs whether they want further confirmation.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "ok, toss to types team, it's pretty niggly.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "blocked on maybe a design meeting?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think I agree that I'm not inclined to make small-time changes rather than a more holistic fix for hygiene.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-09-13.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Based on the age of this PR, and the fact that we've had several design meetings on this but never come to any clear conclusions, we're going to close this PR for now."
+    },
+    {
+     "kind": "open_question",
+     "text": "Open question as to whether to handle `size_of` an impl Trait."
+    },
+    {
+     "kind": "proposal",
+     "text": "While really unfortunate, I propose to accept the breakage of this crate."
+    },
+    {
+     "kind": "decision",
+     "text": "Taking September off:",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "nikomatsakis: cancelled",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "We agree it would be nice to see this resolved!",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "nikomatsakis to leave comment saying \"we're in favor for but we'd like to see a comment that explains why this impl exists\".",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "do we really need to support \"one past the end pointers\", could that be UB?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "But if it is, we should be doing a lot to lint against any instance of such.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "seems like we need to follow-up on this, as I don't quite understand how the special case would work.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "This needs a summary.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "nikomatsakis to review.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "FElix to leave a comment.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Longer term I want to attack runtime transmutes between integers/pointers and now I want to attack every foundation that they're built on.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-09-20.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Consensus of meeting was that our preference is to say that RFC is only not required for small and uncontroversial changes, and that RFCs should be required most of the time."
+    },
+    {
+     "kind": "decision",
+     "text": "I recall that too, let's unnominate!"
+    },
+    {
+     "kind": "proposal",
+     "text": "let's do opt-in to dyn safety in old editions and opt-out from dyn safety in new editions."
+    },
+    {
+     "kind": "proposal",
+     "text": "Could we also get clear documentation (including in the reference) for precisely what restrictions apply?"
+    },
+    {
+     "kind": "proposal",
+     "text": "maybe we can add something that clarifies that this is not necessarily sound?"
+    },
+    {
+     "kind": "proposal",
+     "text": "I propose to relax the rules on transmutes and allow transmutes between types that are equal (ignoring regions)."
+    },
+    {
+     "kind": "proposal",
+     "text": "scottmcm would like \"small changes\" that can be done in a PR as a part of the process, this is perhaps implied by the \"tweak to an existing feature\" edge."
+    },
+    {
+     "kind": "decision",
+     "text": "I plan to open a PR after this meeting to FCP.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I also plan to open a separate PR with documented criteria for membership that I floated some time back.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "scottmcm points out that an alternative to being experienced is to actually do the work in a branch and open the PR, that can be a way to provide evidence that your serious.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Josh: disagreeing with that; RFC should be required even for small changes",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Somebody should merge it!",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Concern resolved! Going into FCP.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I don't really see a reason *not* to do this, thoughts?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "*nikomatsakis canceled FCP.*",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "There was a decision around the unsafe rules.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "But I don't mind authoring an RFC, I think this is something an ordinary user would want to know about.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "My last hot-take is that I think dyn trait should probably be the default unless you opt out.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "bikeshed syntax for opt-out: `static trait Trait { }`",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "At least we could leave a comment linking to that write-up.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'm up to leave a comment referencing the discussion and explaining the opt-in, opt-out plan.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "If we don't want to break this pattern, we could do some sort of fallback.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "We could change it over an edition.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I remember us deciding to make it respect privacy but I don't remember why.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "pnkfelix to un-nominate, he is still supposed to follow-up.",
+     "ambiguous": true
+    }
+   ]
+  }
+ ]
+}
