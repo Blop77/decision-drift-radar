@@ -16,7 +16,7 @@ const candidate = (quote: string, kind = 'decision') => ({ id: `dc_${quote.lengt
 const reply = (verdicts: unknown) => ({ choices: [{ message: { content: JSON.stringify({ verdicts }) }, finish_reason: 'stop' }], usage: { input_tokens: 10, output_tokens: 5 } });
 
 test('keeps only confirmed suggestions, with the kind the check gave, and shows context lines', async () => {
-  g.__chat = () => reply([{ n: 1, kind: 'decision' }, { n: 2, kind: 'none' }, { n: 3, kind: 'proposal' }]);
+  g.__checkChat = () => reply([{ n: 1, kind: 'decision' }, { n: 2, kind: 'none' }, { n: 3, kind: 'proposal' }]);
   const candidates = [
     candidate('The team is going ahead with Tuesday sends.'),
     candidate('Marcus will update the calendar.'),
@@ -35,9 +35,9 @@ test('keeps only confirmed suggestions, with the kind the check gave, and shows 
 });
 
 test('an unreadable or cut-off reply keeps nothing; no candidates means no call', async () => {
-  g.__chat = () => ({ choices: [{ message: { content: 'not json' }, finish_reason: 'stop' }] });
+  g.__checkChat = () => ({ choices: [{ message: { content: 'not json' }, finish_reason: 'stop' }] });
   assert.equal((await verifyCandidates({ candidates: [candidate('The team is going ahead with Tuesday sends.')], sources: [source] })).ok, false);
-  g.__chat = () => ({ choices: [{ message: { content: '{"verdicts":[{"n":1,"kind":"decision"}' }, finish_reason: 'length' }] });
+  g.__checkChat = () => ({ choices: [{ message: { content: '{"verdicts":[{"n":1,"kind":"decision"}' }, finish_reason: 'length' }] });
   assert.equal((await verifyCandidates({ candidates: [candidate('The team is going ahead with Tuesday sends.')], sources: [source] })).ok, false);
   const before = g.__llmCalls.length;
   const none = await verifyCandidates({ candidates: [], sources: [source] });
@@ -45,7 +45,33 @@ test('an unreadable or cut-off reply keeps nothing; no candidates means no call'
 });
 
 test('verdicts with unknown kinds or numbers are ignored', async () => {
-  g.__chat = () => reply([{ n: 1, kind: 'maybe' }, { n: 7, kind: 'decision' }]);
+  g.__checkChat = () => reply([{ n: 1, kind: 'maybe' }, { n: 7, kind: 'decision' }]);
   const result = await verifyCandidates({ candidates: [candidate('The team is going ahead with Tuesday sends.')], sources: [source] });
   assert.deepEqual([result.ok, result.kept.length, result.dropped], [true, 0, 1]);
+});
+
+test('sourcesFromNumbered rebuilds each source from the numbered listing', async () => {
+  const { sourcesFromNumbered } = await import('../src/resolvers/ai.js');
+  const text = ['### Source 1: Notes', '## Launch', '1.1 We agreed to ship Tuesdays.', '(already found) Decision: no Fridays.', '', '### Source 2: MC-1 description', '2.1 Keep separate plans.'].join('\n');
+  const sources = sourcesFromNumbered(text, [['1.1', 'page-1', 'We agreed to ship Tuesdays.'], ['2.1', 'issue-1', 'Keep separate plans.']]);
+  assert.deepEqual(sources, [
+    { id: 'page-1', text: '## Launch\nWe agreed to ship Tuesdays.\nDecision: no Fridays.' },
+    { id: 'issue-1', text: 'Keep separate plans.' }
+  ]);
+});
+
+test('the background AI job saves only what the check confirms', async () => {
+  delete g.__checkChat;
+  const { runAiJob } = await import('../src/resolvers/ai.js');
+  const { kvsMemory } = await import('./mocks/kvs.mjs');
+  kvsMemory.set('ai-job:CHK', { jobId: 'job-1', state: 'running', startedAt: new Date().toISOString() });
+  g.__chat = () => ({ choices: [{ message: { content: JSON.stringify({ findings: [{ id: '1.1', kind: 'decision' }, { id: '1.2', kind: 'decision' }] }) }, finish_reason: 'stop' }] });
+  g.__checkChat = () => reply([{ n: 1, kind: 'decision' }, { n: 2, kind: 'none' }]);
+  const text = ['### Source 1: Sync notes', '1.1 The team is going ahead with Tuesday sends.', '1.2 Marcus will update the calendar by Friday.'].join('\n');
+  await runAiJob({ body: { jobId: 'job-1', projectKey: 'CHK', text, ids: [['1.1', 'page-1', 'The team is going ahead with Tuesday sends.'], ['1.2', 'page-1', 'Marcus will update the calendar by Friday.']] } });
+  delete g.__checkChat;
+  const saved = kvsMemory.get('ai-proposals:CHK');
+  assert.deepEqual(saved.proposals.map((p: any) => [p.quote, p.kind]), [['The team is going ahead with Tuesday sends.', 'decision']]);
+  const job = kvsMemory.get('ai-job:CHK');
+  assert.deepEqual([job.state, job.checkedOut], ['done', 1]);
 });

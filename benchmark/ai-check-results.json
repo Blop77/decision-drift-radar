@@ -1,0 +1,1732 @@
+{
+ "runs": [
+  {
+   "id": "dev-check-3",
+   "model": "claude-sonnet-5",
+   "sets": [
+    "corpus",
+    "dev2"
+   ],
+   "ranAt": "2026-12-04",
+   "protocol": "one prepared page per call on Forge development (7.10.0): rules, then the AI pass (askModel), then the second-step check (verifyCandidates, 8,000 output tokens) on the AI findings; each page sent once",
+   "entries": [
+    {
+     "set": "corpus",
+     "file": "openjs-cpc-2025-08-05.md",
+     "inputSha256": "4da5350f166e423d40f8ea7b427b0e39dab3a1d103bb2829a258264b86f36931",
+     "ok": true,
+     "ai": [],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2287,
+       "output_tokens": 10,
+       "total_tokens": 2297
+      },
+      "check": null
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "openjs-cpc-2025-08-19.md",
+     "inputSha256": "70b509ca924c515d42fe47961f91b41d9069def8188661e656efd02aaa6160f2",
+     "ok": true,
+     "ai": [],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2016,
+       "output_tokens": 10,
+       "total_tokens": 2026
+      },
+      "check": null
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "openjs-cpc-2025-09-16.md",
+     "inputSha256": "40e5064d3e1f495ec744d408963c78b1f2d87bea9c8d39c0e976bca232b9697b",
+     "ok": true,
+     "ai": [],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1784,
+       "output_tokens": 10,
+       "total_tokens": 1794
+      },
+      "check": null
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "openjs-cpc-2025-09-30.md",
+     "inputSha256": "210f86393f1dc4e08d064736787325b9bd24e840e993fd8dae7bfb81ae9f5d6f",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Additionally we would ask for a clearer description of the TSC composition (for example min/max size, how folks are elected)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Impact project should not go through the form."
+      },
+      {
+       "kind": "decision",
+       "quote": "The issue and form will be fixed to address this."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Next steps would be a pull request that clarifies in the PROJECT_PROGRESSION file that the template is the source of truth for what belongs in the charter, and adds better defaults an guidance to the charter."
+      },
+      {
+       "kind": "proposal",
+       "quote": "This seems a good topic to move forward in the next working session."
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Additionally we would ask for a clearer description of the TSC composition (for example min/max size, how folks are elected)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Impact project should not go through the form."
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2786,
+       "output_tokens": 777,
+       "total_tokens": 3563
+      },
+      "check": {
+       "input_tokens": 1334,
+       "output_tokens": 643,
+       "total_tokens": 1977
+      }
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "rust-lang-team-2022-11-22.md",
+     "inputSha256": "61186f61f800ca5ca7e0475196296c0c92ea20cc68d3facb697e94c84140e8c6",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "I want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1."
+      },
+      {
+       "kind": "proposal",
+       "quote": "(I am willing to consider \"what should this lints default be: is it allow-by-default or deny-by-default\" as something in scope for lang team discussion.)"
+      },
+      {
+       "kind": "decision",
+       "quote": "So let's do it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: is it breaking to remove the requirement?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: would this change meaning if we removed the `;` requirement?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "gary: could we change `async` too?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "gary: only thing needing a decisions here is the with or without block, since we can't change that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does it need a meeting or just a proposal?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: let's treat them separately, but file concerns for both"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "I want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1."
+      },
+      {
+       "kind": "proposal",
+       "quote": "So let's do it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: is it breaking to remove the requirement?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "gary: could we change `async` too?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does it need a meeting or just a proposal?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: let's treat them separately, but file concerns for both"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 5644,
+       "output_tokens": 4256,
+       "total_tokens": 9900
+      },
+      "check": {
+       "input_tokens": 1854,
+       "output_tokens": 1178,
+       "total_tokens": 3032
+      }
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-02-24.md",
+     "inputSha256": "9c122003272818b48ffae96d8c9d58646e9f5bb141a05a323ec0281ecb20a838",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Schedule a meeting to dig into some of the lifetime problems around async-await."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Explore the use cases for lazy normalization, trying to create a summary of exactly which test cases are causing problems and why, and what it might take to fix them (can it be done without a full chalk transition?)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Explore the use cases for GATs, trying to find a set of specific examples from async-await and other contexts."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Get tests plus FCP around `type Foo = impl Bar` (centril)"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1305,
+       "output_tokens": 276,
+       "total_tokens": 1581
+      },
+      "check": {
+       "input_tokens": 1130,
+       "output_tokens": 295,
+       "total_tokens": 1425
+      }
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-03-04.md",
+     "inputSha256": "bd923beff416a22ce854856900a8aa4c89f63540ffda601d699f5a9db6402640",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "We discussed how we found a way to resolve the `async fn` complications by changing the async fn desugaring, and hence don't need any deep trait action."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Once we do make progress, though, the logical next step is probably to try and model those use cases some in Chalk, as well as to investigate more deeply how rustc could be extended to handle the cases natively (without blocking on full chalk integration)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We also talked about other possible work on chalk, in particular the idea of chalk-specific refactorings but also building a benchmarking harness for the `chalk-engine` crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "the idea of a research intern working on chalk and what they might do"
+      },
+      {
+       "kind": "open_question",
+       "quote": "how we might support `async fn` in traits without full GAT support"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "We discussed how we found a way to resolve the `async fn` complications by changing the async fn desugaring, and hence don't need any deep trait action."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Once we do make progress, though, the logical next step is probably to try and model those use cases some in Chalk, as well as to investigate more deeply how rustc could be extended to handle the cases natively (without blocking on full chalk integration)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "the idea of a research intern working on chalk and what they might do"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1566,
+       "output_tokens": 1403,
+       "total_tokens": 2969
+      },
+      "check": {
+       "input_tokens": 1144,
+       "output_tokens": 822,
+       "total_tokens": 1966
+      }
+     }
+    },
+    {
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-03-11.md",
+     "inputSha256": "8b77f9e3b01f176fe1c3542ed3475168185ecfa888955cc400db88089f871376",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "In general, it's still not entirely clear if the \"cycle\" that gives rise to the need for lazy normalization is something we can easily circumvent."
+      },
+      {
+       "kind": "decision",
+       "quote": "Next step: re-establish the cycle in those queries so it can be observed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Next step: unclear, but probably to investigate the use cases and make some comments."
+      },
+      {
+       "kind": "decision",
+       "quote": "Try to correct the `generics_of` query etc for constants so we can observe what results."
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1651,
+       "output_tokens": 1980,
+       "total_tokens": 3631
+      },
+      "check": {
+       "input_tokens": 1048,
+       "output_tokens": 254,
+       "total_tokens": 1302
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "openjs-cpc-2024-12-10.md",
+     "inputSha256": "a3273a3fe468ccdae4e557039a3af5757acbebec09a9bfa113a28bcfc1bc3a04",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "Docs not good enough yet to resolve"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Ask for folks to review"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Ask for folks to review"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1856,
+       "output_tokens": 46,
+       "total_tokens": 1902
+      },
+      "check": {
+       "input_tokens": 608,
+       "output_tokens": 189,
+       "total_tokens": 797
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "openjs-cpc-2025-01-07.md",
+     "inputSha256": "173dac90d2519b201cb7c9414638d6b2e6f7e28cba0f7f4115822448688bf0d1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Generally LGTM"
+      },
+      {
+       "kind": "decision",
+       "quote": "Should be fixed."
+      },
+      {
+       "kind": "decision",
+       "quote": "Needs to update CPC repo too."
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1870,
+       "output_tokens": 594,
+       "total_tokens": 2464
+      },
+      "check": {
+       "input_tokens": 695,
+       "output_tokens": 288,
+       "total_tokens": 983
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "openjs-cpc-2025-01-21.md",
+     "inputSha256": "4591835ed737e2b02722e8f5872c5b1440bc73fb42b2591c22d10ee7ce51c4d9",
+     "ok": true,
+     "ai": [],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 1980,
+       "output_tokens": 519,
+       "total_tokens": 2499
+      },
+      "check": null
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "openjs-cpc-2025-02-04.md",
+     "inputSha256": "00fef8c93ac76e6eb1dce943bc1d3113e693877e57de413de31a83f9a389a7b1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "JH - Are there ways to incentivize folks to request travel fund early?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "JS - Next Steps?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Non-violent communication / strategic workplace conflict resolution training?"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "JH - Are there ways to incentivize folks to request travel fund early?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Non-violent communication / strategic workplace conflict resolution training?"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2208,
+       "output_tokens": 662,
+       "total_tokens": 2870
+      },
+      "check": {
+       "input_tokens": 843,
+       "output_tokens": 233,
+       "total_tokens": 1076
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-11.md",
+     "inputSha256": "ff77a076426ee2205ad8d5e6d493aed4ff1b6fcf1ce72f678bac26d067a41e42",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Its time to make it a hard-error."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix and nikomatsakis wonder if this occurs for newtypes too?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "But if you put it into something that *is* non-copy, then you will observe the desired failure to compile here (right?)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Looks like it's mentioned in <https://doc.rust-lang.org/std/prelude/v1/macro.global_allocator.html>, so having the PR include documentation there sounds reasonable."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nbdd0121: I think the question is whether you want to support Rust-for-Linux case of compiling each rlib and using `--emit=obj`, and then linking them together separately."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nbdd0121: seems good to figure out how it interacts with dylibs."
+      },
+      {
+       "kind": "open_question",
+       "quote": "another question is would this test report an error?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "possible from gary/scott?: just say that"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Its time to make it a hard-error."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix and nikomatsakis wonder if this occurs for newtypes too?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Looks like it's mentioned in <https://doc.rust-lang.org/std/prelude/v1/macro.global_allocator.html>, so having the PR include documentation there sounds reasonable."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nbdd0121: seems good to figure out how it interacts with dylibs."
+      },
+      {
+       "kind": "open_question",
+       "quote": "another question is would this test report an error?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "possible from gary/scott?: just say that"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 3691,
+       "output_tokens": 1352,
+       "total_tokens": 5043
+      },
+      "check": {
+       "input_tokens": 1851,
+       "output_tokens": 993,
+       "total_tokens": 2844
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-04.md",
+     "inputSha256": "da49edc54801a1ec1db79894f59c2d2365b640b7c9548272cac3708698c0d759",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: we did decide that we wanted `let _ = x` to be unsafe though, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: This seems like it solves a real problem, do we really want to delay this waiting for THIR work?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "if it doesn't disrupt a borrow, closure doesn't capture (as above)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "if it's unsafe in one, it's unsafe in the other"
+      },
+      {
+       "kind": "decision",
+       "quote": "The easy answer is \"ok let's keep `X..` gated for now\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: was this intentional?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we agree this is a bug?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: relevant question is \"Would this motivate a point release\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it important to get this fix out 3 weeks earlier than if we do something and backport to beta?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: what about dyn trait??"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If answer is no, then do we want to do an edition?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or do we want to try and do some bigger change, adding more syntax, something I don't know."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Otherwise question is, would we choose to do this over an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "is there anything other than Default which needs a migration path"
+      },
+      {
+       "kind": "decision",
+       "quote": "not willing to take this breakage"
+      },
+      {
+       "kind": "decision",
+       "quote": "need a plan to make migration path reasonable over an edition"
+      },
+      {
+       "kind": "decision",
+       "quote": "and don't consider `<Foo<T, U, V>>::default()` as the right path"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: we did decide that we wanted `let _ = x` to be unsafe though, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: This seems like it solves a real problem, do we really want to delay this waiting for THIR work?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "if it doesn't disrupt a borrow, closure doesn't capture (as above)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "if it's unsafe in one, it's unsafe in the other"
+      },
+      {
+       "kind": "decision",
+       "quote": "The easy answer is \"ok let's keep `X..` gated for now\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it important to get this fix out 3 weeks earlier than if we do something and backport to beta?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: what about dyn trait??"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If answer is no, then do we want to do an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we want to try and do some bigger change, adding more syntax, something I don't know."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Otherwise question is, would we choose to do this over an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "is there anything other than Default which needs a migration path"
+      },
+      {
+       "kind": "decision",
+       "quote": "not willing to take this breakage"
+      },
+      {
+       "kind": "decision",
+       "quote": "need a plan to make migration path reasonable over an edition"
+      },
+      {
+       "kind": "decision",
+       "quote": "and don't consider `<Foo<T, U, V>>::default()` as the right path"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 6184,
+       "output_tokens": 2884,
+       "total_tokens": 9068
+      },
+      "check": {
+       "input_tokens": 3278,
+       "output_tokens": 3877,
+       "total_tokens": 7155
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-18.md",
+     "inputSha256": "9c3943236923272fc31ff7364e80baccacadae8fb1cb72dea613eac0f83d491e",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "This proposal has been under discussion for some time, and is always something we expected to work, so even though the RFC was only recently opened, I am going to move to merge..."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Seems like we may want to make a change for consistency."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like there is general sentiment in favor of a fake-read mechanism, just a question of do we have the semantics?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There's a version of this PR where there's a MIR statement that's like \"place mention\" that's not a read in the borrow checking sense."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: It's not clear to me that having a fake-read is right."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: can we leave that feedback in the form of two comments nikomatsakis: Yes scottmcm: Yes -- Done at <https://github.com/rust-lang/rust/pull/102256/files#r998609886>"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If sentiment has changed on that, maybe should discuss."
+      },
+      {
+       "kind": "open_question",
+       "quote": "simulacrum: is there a reason this has to be a macro and not a const fn?"
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: from lang side of the decision, it sounds like there is no near term plan that \"yeah we totally add syntax for this\"."
+      },
+      {
+       "kind": "decision",
+       "quote": "if libs-api wants to have a macro, no lang concern about that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like we are thinking \"some yes, some -- is that how we actually want to lex\"?"
+      }
+     ],
+     "rejected": 1,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "This proposal has been under discussion for some time, and is always something we expected to work, so even though the RFC was only recently opened, I am going to move to merge..."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Seems like we may want to make a change for consistency."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like there is general sentiment in favor of a fake-read mechanism, just a question of do we have the semantics?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There's a version of this PR where there's a MIR statement that's like \"place mention\" that's not a read in the borrow checking sense."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: can we leave that feedback in the form of two comments nikomatsakis: Yes scottmcm: Yes -- Done at <https://github.com/rust-lang/rust/pull/102256/files#r998609886>"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If sentiment has changed on that, maybe should discuss."
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: from lang side of the decision, it sounds like there is no near term plan that \"yeah we totally add syntax for this\"."
+      },
+      {
+       "kind": "decision",
+       "quote": "if libs-api wants to have a macro, no lang concern about that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like we are thinking \"some yes, some -- is that how we actually want to lex\"?"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 7222,
+       "output_tokens": 10791,
+       "total_tokens": 18013
+      },
+      "check": {
+       "input_tokens": 2251,
+       "output_tokens": 1879,
+       "total_tokens": 4130
+      }
+     }
+    },
+    {
+     "set": "dev2",
+     "file": "rust-lang-team-2022-09-27.md",
+     "inputSha256": "a64545f850a4494acd88adb22e864f0b867d9d1f693fd474a741f1b39c39933a",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "In case this causes an actual regression, we could extend the future compatibility lint to this area as well."
+      },
+      {
+       "kind": "decision",
+       "quote": "thus does not need to go through a \"heavy-weight\" process like FCP merge for approval.)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we need the latter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "but I want to ask: when *do* you want to actually use this during const-eval?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: Anyone up for doing some documentation work here?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does this deserve actual lang FCP, or just some lang review and libs-api FCP?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "can one assume that the type-id of `u32` will always be less than the type-id of `u64`?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or is this just enough to order for a data structure."
+      },
+      {
+       "kind": "proposal",
+       "quote": "(even going so far as to have differing structural representations at const-eval vs runtime)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does anybody feel like this should not go in, even unstable?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should the associated feature gate be marked as \"experimental\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: can anyone follow up with a comment to the above effect?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: related note, do we have any plan in place for avoiding having to re-derive every trait in the standard library?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "`#[derive(PartialEq(const))]` or `#[derive(const PartialEq)]` that would provide the const-derived form."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scott: ideally it would follow Niko's new proposal that is meant to make initiatives lighter weight."
+      },
+      {
+       "kind": "open_question",
+       "quote": "lokathor: BTW, is there an inclination one way or the other re the bikeshed `#[derive(const Trait)]` vs `#[derive(Trait(const)]`"
+      },
+      {
+       "kind": "proposal",
+       "quote": "(people provide reasons in both directions, and Felix thinks he hears scott suggest a third alternative, `#[const_derive(Trait, ...)]` ...!"
+      },
+      {
+       "kind": "decision",
+       "quote": "josh: definitely needs an FCP, as well as a crater run (where the latter has already been done and reviewed by RalfJ)."
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: any objection to starting FCP and handling rest asynchronously?"
+      },
+      {
+       "kind": "decision",
+       "quote": "scott: go for it."
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "In case this causes an actual regression, we could extend the future compatibility lint to this area as well."
+      },
+      {
+       "kind": "decision",
+       "quote": "thus does not need to go through a \"heavy-weight\" process like FCP merge for approval.)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we need the latter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "can one assume that the type-id of `u32` will always be less than the type-id of `u64`?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or is this just enough to order for a data structure."
+      },
+      {
+       "kind": "proposal",
+       "quote": "(even going so far as to have differing structural representations at const-eval vs runtime)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should the associated feature gate be marked as \"experimental\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "`#[derive(PartialEq(const))]` or `#[derive(const PartialEq)]` that would provide the const-derived form."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scott: ideally it would follow Niko's new proposal that is meant to make initiatives lighter weight."
+      },
+      {
+       "kind": "open_question",
+       "quote": "lokathor: BTW, is there an inclination one way or the other re the bikeshed `#[derive(const Trait)]` vs `#[derive(Trait(const)]`"
+      },
+      {
+       "kind": "decision",
+       "quote": "scott: go for it."
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 6995,
+       "output_tokens": 7535,
+       "total_tokens": 14530
+      },
+      "check": {
+       "input_tokens": 3829,
+       "output_tokens": 6539,
+       "total_tokens": 10368
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fresh2-run2",
+   "model": "claude-sonnet-5",
+   "sets": [
+    "fresh2"
+   ],
+   "ranAt": "2026-12-04",
+   "protocol": "third fresh set, scored once: the same pipeline as dev-check-3 (Forge development 7.12.0, unchanged check). A first run (fresh2-once) was logged but its output was lost unread before collection, so it was run again under a new name; no result of the first run was seen.",
+   "entries": [
+    {
+     "set": "fresh2",
+     "file": "openjs-cpc-2024-10-01.md",
+     "inputSha256": "108ca4ef6e7719a469d3a12c15c14a6bd97fef9b50066abd5457988d9e619888",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Agreement from the CPC to move forward with this."
+      },
+      {
+       "kind": "decision",
+       "quote": "CPC decisions are limited to: (1) Discord server has to either be the official one or a separate entity, there is no middle ground here."
+      },
+      {
+       "kind": "decision",
+       "quote": "(2) if the server is the official one, it has to adopt the foundation’s official code of conduct"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Would want to leverage existing processes as much as possible here as this has proven very effective so far"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "Agreement from the CPC to move forward with this."
+      },
+      {
+       "kind": "decision",
+       "quote": "CPC decisions are limited to: (1) Discord server has to either be the official one or a separate entity, there is no middle ground here."
+      },
+      {
+       "kind": "decision",
+       "quote": "(2) if the server is the official one, it has to adopt the foundation’s official code of conduct"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Would want to leverage existing processes as much as possible here as this has proven very effective so far"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2204,
+       "output_tokens": 527,
+       "total_tokens": 2731
+      },
+      "check": {
+       "input_tokens": 940,
+       "output_tokens": 864,
+       "total_tokens": 1804
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "openjs-cpc-2024-10-15.md",
+     "inputSha256": "9bd573a8361a602c08c2d93e8f3f3f68e9ddb4464c4d753da34a29f2b762ce5d",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "it would be great to have a board"
+      },
+      {
+       "kind": "proposal",
+       "quote": "clean-up repo before moving it"
+      },
+      {
+       "kind": "decision",
+       "quote": "lukewarm consensus to migrate repos"
+      },
+      {
+       "kind": "open_question",
+       "quote": "working session?"
+      },
+      {
+       "kind": "decision",
+       "quote": "Don’t close the issue yet; get input from Ben on leveraging existing infra + process of other elections"
+      },
+      {
+       "kind": "decision",
+       "quote": "Express to open separate issue to ask for Impact status"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "it would be great to have a board"
+      },
+      {
+       "kind": "proposal",
+       "quote": "clean-up repo before moving it"
+      },
+      {
+       "kind": "decision",
+       "quote": "lukewarm consensus to migrate repos"
+      },
+      {
+       "kind": "open_question",
+       "quote": "working session?"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2005,
+       "output_tokens": 851,
+       "total_tokens": 2856
+      },
+      "check": {
+       "input_tokens": 1086,
+       "output_tokens": 494,
+       "total_tokens": 1580
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "openjs-cpc-2024-10-29.md",
+     "inputSha256": "2e2b6ac2943357a28a1a00aa3e40ae9bc3af6e821c1474269a4007ce2704e972",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Reason for removing the ADOPT.md requirement are that it’s hard for open source projects to do, and somewhat of an undue burden."
+      },
+      {
+       "kind": "decision",
+       "quote": "This has been punted back to Node.js TSC"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Open issue to discuss a foundation-wide discord"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "Reason for removing the ADOPT.md requirement are that it’s hard for open source projects to do, and somewhat of an undue burden."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Open issue to discuss a foundation-wide discord"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2152,
+       "output_tokens": 930,
+       "total_tokens": 3082
+      },
+      "check": {
+       "input_tokens": 768,
+       "output_tokens": 255,
+       "total_tokens": 1023
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "openjs-cpc-2024-11-12.md",
+     "inputSha256": "17ce6d1c0acf74a8211f1e4ff5bbb7184ee6fb4c4d44a97621cacc6ea91b87e1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "decision to close issue"
+      },
+      {
+       "kind": "decision",
+       "quote": "Express can feel free to experiment if they want to and open new issue if they help with it"
+      },
+      {
+       "kind": "proposal",
+       "quote": "suggest private session with TSC"
+      },
+      {
+       "kind": "open_question",
+       "quote": "no agreement how to move forward here, CPC doesn't want to overstep but also wants to provide support if it would be helpful"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Request for reviews beyond @tobie’s"
+      },
+      {
+       "kind": "decision",
+       "quote": "webpack TSC to address open comments and ping CPC when done"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "decision to close issue"
+      },
+      {
+       "kind": "proposal",
+       "quote": "suggest private session with TSC"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Request for reviews beyond @tobie’s"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 2078,
+       "output_tokens": 591,
+       "total_tokens": 2669
+      },
+      "check": {
+       "input_tokens": 1152,
+       "output_tokens": 490,
+       "total_tokens": 1642
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "rust-lang-team-2022-08-16.md",
+     "inputSha256": "ca54bd2003cb041e303d1a62f314b3d5eac8138e50fdf16391288aa9503eebda",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "[ ] we'll want an RFC proposing the team formation; that needs a charter (perhaps adapted from notes above)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[ ] but before making an RFC, would be good to demonstrate concrete products."
+      },
+      {
+       "kind": "proposal",
+       "quote": "(basically a 'proof of concept' for how the team will work, let's discuss offline --nikomatsakis)"
+      },
+      {
+       "kind": "decision",
+       "quote": "My recollection of the consensus was that it wasn't obvious that there's a lint here obviously-valuable enough to block the existence of the feature on having it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Its an interesting question, whether to stabilize something that has clear performance issues (in terms of not meeting typical zero-cost expectations)."
+      },
+      {
+       "kind": "decision",
+       "quote": "I'll go ahead and fire off a stabilization FCP."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I had been considering proposing a requirement that some GATs are `'static` to avoid the sharper edges in the current implementation."
+      },
+      {
+       "kind": "decision",
+       "quote": "Just committing to \"no, you cannot have poison or undef values in ordinary integers, only allowed in maybe-init integers\"."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: If I understand, you are saying, while we can still add an explicit freeze, we are deciding not to do an *implicit* freeze."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: straw poll to get a sense if anyone is opposed to this change?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: it would be good to use this as a prototype for \"how would this issue get resolved once opsem team exists\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I don't know if we want rules like \"if you have an undef, and you shift it left by 1, is the bottom bit not undef anymore\" etc."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Was nominated for purposes of \"we need to fix this, should we roll this back\"."
+      },
+      {
+       "kind": "decision",
+       "quote": "Likely to revert this for 1.64 and try again later."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: also temporary lifetimes?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: would be a cool edition project"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we ever check the destruction order between this temporary and another?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe as a first step, a template for stabilization reports, e.g."
+      }
+     ],
+     "rejected": 2,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "[ ] we'll want an RFC proposing the team formation; that needs a charter (perhaps adapted from notes above)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[ ] but before making an RFC, would be good to demonstrate concrete products."
+      },
+      {
+       "kind": "decision",
+       "quote": "My recollection of the consensus was that it wasn't obvious that there's a lint here obviously-valuable enough to block the existence of the feature on having it."
+      },
+      {
+       "kind": "decision",
+       "quote": "Just committing to \"no, you cannot have poison or undef values in ordinary integers, only allowed in maybe-init integers\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: straw poll to get a sense if anyone is opposed to this change?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: it would be good to use this as a prototype for \"how would this issue get resolved once opsem team exists\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I don't know if we want rules like \"if you have an undef, and you shift it left by 1, is the bottom bit not undef anymore\" etc."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: also temporary lifetimes?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: would be a cool edition project"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we ever check the destruction order between this temporary and another?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe as a first step, a template for stabilization reports, e.g."
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 10034,
+       "output_tokens": 7078,
+       "total_tokens": 17112
+      },
+      "check": {
+       "input_tokens": 3729,
+       "output_tokens": 3144,
+       "total_tokens": 6873
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "rust-lang-team-2022-09-06.md",
+     "inputSha256": "715a14da8d2d385f30b22da98d3e73fcf40bcbabe413ab3d381149a0f176982b",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: go for it"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: this is worth a look!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: planned lead and/or membership?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Does it lay out decision structure?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: whoever filed that concern about consistency ought to resolve it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Now we need a \"still ICE-ing\" concern."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: I feel we can let the FCP go, but we don't land the PR until technical issues are resolved."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe add a checkbox to the OP or something."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: what do we gain by saying it can't be null?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: what would go wrong if it were null?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "tmandry: is it an option to say that the upcasts are invalid in safe code?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: do we have a slice invariant?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: another option would be to not settle it and leave it to a future UCG spec, but I think I'd like to start settling these questions."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: are there more concerns needed to address this question?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: also doesn't solve \"how do you get a null pointer of a dyn type\"?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I think the right way is to fcp close."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Where are we at -- needs more docs, or if people don't want it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: did you discuss the idea of explicitly writing `&self`, `&mut self`, same as any other method?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: nominate for compiler then?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: we discussed this before, does it still need to be nominated, I forget the status?"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: go for it"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: this is worth a look!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: whoever filed that concern about consistency ought to resolve it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Now we need a \"still ICE-ing\" concern."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: I feel we can let the FCP go, but we don't land the PR until technical issues are resolved."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe add a checkbox to the OP or something."
+      },
+      {
+       "kind": "open_question",
+       "quote": "tmandry: is it an option to say that the upcasts are invalid in safe code?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: do we have a slice invariant?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: another option would be to not settle it and leave it to a future UCG spec, but I think I'd like to start settling these questions."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: are there more concerns needed to address this question?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think the right way is to fcp close."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Where are we at -- needs more docs, or if people don't want it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: did you discuss the idea of explicitly writing `&self`, `&mut self`, same as any other method?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: we discussed this before, does it still need to be nominated, I forget the status?"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 10181,
+       "output_tokens": 5243,
+       "total_tokens": 15424
+      },
+      "check": {
+       "input_tokens": 3823,
+       "output_tokens": 2241,
+       "total_tokens": 6064
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "rust-lang-team-2022-09-13.md",
+     "inputSha256": "11a202998df126924a13570b2418422dfd51c353642f3fb8801dd7a866e7ac3f",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: cancelled"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Open question as to whether to handle `size_of` an impl Trait."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: seems like we need to follow-up on this, as I don't quite understand how the special case would work."
+      },
+      {
+       "kind": "decision",
+       "quote": "Based on the age of this PR, and the fact that we've had several design meetings on this but never come to any clear conclusions, we're going to close this PR for now."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I like enabling experimentation, but I want some sort of comment explaining why it's here."
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "Open question as to whether to handle `size_of` an impl Trait."
+      },
+      {
+       "kind": "decision",
+       "quote": "Based on the age of this PR, and the fact that we've had several design meetings on this but never come to any clear conclusions, we're going to close this PR for now."
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 6141,
+       "output_tokens": 3793,
+       "total_tokens": 9934
+      },
+      "check": {
+       "input_tokens": 1167,
+       "output_tokens": 698,
+       "total_tokens": 1865
+      }
+     }
+    },
+    {
+     "set": "fresh2",
+     "file": "rust-lang-team-2022-09-20.md",
+     "inputSha256": "a2a3352cb7b53eb1c0567bcdda58978795f43c8da4ca6d8c7ea55c63c523cf87",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "scottmcm points out that an alternative to being experienced is to actually do the work in a branch and open the PR, that can be a way to provide evidence that your serious."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm would like \"small changes\" that can be done in a PR as a part of the process, this is perhaps implied by the \"tweak to an existing feature\" edge."
+      },
+      {
+       "kind": "open_question",
+       "quote": "some discussion about whether an RFC is always required."
+      },
+      {
+       "kind": "decision",
+       "quote": "Consensus of meeting was that our preference is to say that RFC is only not required for small and uncontroversial changes, and that RFCs should be required most of the time."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: disagreeing with that; RFC should be required even for small changes, unless it's just an FCP reviewing an obvious extension to an existing feature, e.g."
+      },
+      {
+       "kind": "decision",
+       "quote": "Going into FCP."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: cementing the idea that the size/layout of a type is not affected by lifetimes, I don't really see a reason *not* to do this, thoughts?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: maybe we can add something that clarifies that this is not necessarily sound?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe a not to the docs of transmute?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: isn't that orthogonal?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "simulacrum: did we have an RFC?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: To what Josh mentioned in text, there were reasonable choices to be made in this, right?"
+      },
+      {
+       "kind": "decision",
+       "quote": "*nikomatsakis canceled FCP.*"
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: I recall that too, let's unnominate!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: One question, why not use attributes?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: My last hot-take is that I think dyn trait should probably be the default unless you opt out."
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: bikeshed syntax for opt-out: `static trait Trait { }`"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I was in favor of the attribute approach until Niko's comment, if it's going to impose limits on other impls, then I'm in favor of using `dyn trait Trait { ..."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: One thing I don't know is what we would do with all the traits that exist today."
+      },
+      {
+       "kind": "open_question",
+       "quote": "tmandry: Migration path for the new edition would presumably be to mark everything that is dyn safe as dyn safe, why is that a bad idea?"
+      }
+     ],
+     "rejected": 0,
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "scottmcm points out that an alternative to being experienced is to actually do the work in a branch and open the PR, that can be a way to provide evidence that your serious."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm would like \"small changes\" that can be done in a PR as a part of the process, this is perhaps implied by the \"tweak to an existing feature\" edge."
+      },
+      {
+       "kind": "decision",
+       "quote": "Consensus of meeting was that our preference is to say that RFC is only not required for small and uncontroversial changes, and that RFCs should be required most of the time."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: disagreeing with that; RFC should be required even for small changes, unless it's just an FCP reviewing an obvious extension to an existing feature, e.g."
+      },
+      {
+       "kind": "decision",
+       "quote": "Going into FCP."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: cementing the idea that the size/layout of a type is not affected by lifetimes, I don't really see a reason *not* to do this, thoughts?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: maybe we can add something that clarifies that this is not necessarily sound?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe a not to the docs of transmute?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: isn't that orthogonal?"
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: I recall that too, let's unnominate!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: My last hot-take is that I think dyn trait should probably be the default unless you opt out."
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: bikeshed syntax for opt-out: `static trait Trait { }`"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: One thing I don't know is what we would do with all the traits that exist today."
+      },
+      {
+       "kind": "open_question",
+       "quote": "tmandry: Migration path for the new edition would presumably be to mark everything that is dyn safe as dyn safe, why is that a bad idea?"
+      }
+     ],
+     "checkReason": null,
+     "usage": {
+      "pass": {
+       "input_tokens": 8804,
+       "output_tokens": 5854,
+       "total_tokens": 14658
+      },
+      "check": {
+       "input_tokens": 4218,
+       "output_tokens": 2201,
+       "total_tokens": 6419
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
