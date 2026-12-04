@@ -35,3 +35,14 @@ test('no drifts: empty weeks and no median', () => {
   assert.equal(history.medianDaysToFix, null);
   assert.deepEqual([history.open, history.resolved], [0, 0]);
 });
+
+test('the sample: its fictional history ends with as many open drifts as its drifting issues', async () => {
+  const { handler } = await import('../src/resolvers/index.js');
+  const sample = await handler.getSampleRadar({ payload: {}, context: {} });
+  assert.equal(sample.sample, true);
+  assert.equal(sample.history.weeks.length, 8);
+  assert.equal(sample.history.open, sample.radar.drifting, 'the chart and the tiles agree');
+  assert.equal(sample.history.weeks.at(-1).openAtEnd, sample.radar.drifting);
+  assert.equal(sample.radar.resolved, sample.history.resolved);
+  assert.equal(sample.radar.findings, sample.candidates.length);
+});

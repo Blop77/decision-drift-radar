@@ -19,6 +19,16 @@ function Tile({ value, label, detail, tone = 'neutral' }) {
   );
 }
 
+/** "under 1 day", "1 day", "4.5 days". */
+const daysLabel = (days) => (days < 1 ? 'under 1 day' : `${days} ${days === 1 ? 'day' : 'days'}`);
+
+/** Evenly spaced whole-number ticks from 0 to at least `max`: every 1, 2, 5, 10… */
+function niceTicks(max) {
+  const step = [1, 2, 5, 10, 20, 50, 100].find((s) => max / s <= 4) ?? Math.ceil(max / 4);
+  const top = Math.ceil(max / step) * step;
+  return Array.from({ length: top / step + 1 }, (_, i) => i * step);
+}
+
 /** Headline numbers for the scan, plus the history's median time to fix and Radar's fixes. */
 export function SummaryTiles({ radar, history, previousVisitAt, candidates = [] }) {
   const newSinceVisit = candidates.filter((c) => c.isNew || c.affectedIssues?.some((a) => a.drift?.isNew)).length;
@@ -30,7 +40,7 @@ export function SummaryTiles({ radar, history, previousVisitAt, candidates = [] 
       <Tile value={radar.findings} label={radar.findings === 1 ? 'finding' : 'findings'} />
       <Tile value={radar.resolved} label="resolved" tone={radar.resolved > 0 ? 'success' : 'neutral'} />
       {history?.medianDaysToFix !== null && history?.medianDaysToFix !== undefined && (
-        <Tile value={`${history.medianDaysToFix}d`} label="median time to fix" detail="first seen → old wording gone" />
+        <Tile value={daysLabel(history.medianDaysToFix)} label="median time to fix" detail="first seen → old wording gone" />
       )}
     </Inline>
   );
@@ -44,13 +54,13 @@ const PAD = { top: 16, right: 12, bottom: 28, left: 28 };
 export function DriftHistoryChart({ history, sample = false }) {
   if (!history?.weeks?.length) return null;
   const weeks = history.weeks;
-  const max = Math.max(1, ...weeks.map((w) => Math.max(w.opened, w.resolved, w.openAtEnd)));
+  const ticks = niceTicks(Math.max(1, ...weeks.map((w) => Math.max(w.opened, w.resolved, w.openAtEnd))));
+  const max = ticks[ticks.length - 1];
   const innerW = CHART_W - PAD.left - PAD.right;
   const innerH = CHART_H - PAD.top - PAD.bottom;
   const slot = innerW / weeks.length;
   const bar = Math.min(16, slot / 3);
   const y = (v) => PAD.top + innerH - (v / max) * innerH;
-  const ticks = [...new Set([0, Math.ceil(max / 2), max])];
   const linePoints = weeks.map((w, i) => `${PAD.left + slot * i + slot / 2},${y(w.openAtEnd)}`).join(' ');
   const total = history.resolvedBy ? history.resolvedBy.edit + history.resolvedBy.radarFix + history.resolvedBy.scan : 0;
   const empty = weeks.every((w) => w.opened === 0 && w.resolved === 0 && w.openAtEnd === 0);

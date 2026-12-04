@@ -328,10 +328,10 @@ export default function App() {
   );
 
   return (
-    <div style={{ padding: `${token('space.300')} ${token('space.400')}`, maxWidth: '1100px', background: token('elevation.surface'), minHeight: '100vh' }}>
+    <div style={{ padding: `${token('space.100')} ${token('space.400')} ${token('space.400')}`, maxWidth: '1100px', background: token('elevation.surface'), minHeight: '100vh' }}>
       <Stack space="space.300">
         <Stack space="space.100">
-          <Heading size="large">Decision Drift Radar</Heading>
+          {/* Jira already shows the app's name above the page, so there is no second title here. */}
           <P subtle>
             Find decisions that may not have made it into the work they affect. Every finding quotes its source, and nothing
             changes in Jira without your confirmation.

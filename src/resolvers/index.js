@@ -521,6 +521,8 @@ resolver.define('draftDecisionNote', async ({ payload, context }) => {
  */
 resolver.define('getSampleRadar', async () => {
   const { candidates, notice } = analyze(sampleSources, sampleIssues);
+  const history = sampleHistory();
+  const drifting = candidates.flatMap((c) => c.affectedIssues.filter((a) => a.wordingStatus === 'outdated').map((a) => a.issueKey));
   return {
     ok: true,
     sample: true,
@@ -540,7 +542,16 @@ resolver.define('getSampleRadar', async () => {
     warnings: [],
     graph: SAMPLE_GRAPH,
     aiCandidates: [],
-    history: sampleHistory()
+    history,
+    // Headline counts for the sample, from its findings and its fictional history.
+    radar: {
+      findings: candidates.length,
+      newSinceLastVisit: 0,
+      drifting: drifting.length,
+      newDrifts: 0,
+      resolved: history.resolved,
+      issuesDrifting: new Set(drifting).size
+    }
   };
 });
 

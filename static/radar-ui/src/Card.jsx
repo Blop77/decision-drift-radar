@@ -327,9 +327,10 @@ export function CandidateCard({
           {candidate.isNew && <Lozenge appearance="inprogress">New since your last visit</Lozenge>}
         </Inline>
         <P style={{ fontSize: '16px', lineHeight: '24px', fontWeight: 600 }}>{candidate.summary}</P>
-        <blockquote style={{ margin: 0, paddingLeft: token('space.150'), borderLeft: `3px solid ${token('color.border.bold')}`, color: token('color.text.subtle'), fontStyle: 'italic' }}>
+        {/* A div, not <blockquote>: the CSS reset adds its own quotation marks to blockquotes. */}
+        <div style={{ margin: 0, paddingLeft: token('space.150'), borderLeft: `3px solid ${token('color.border.bold')}`, color: token('color.text.subtle'), fontStyle: 'italic' }}>
           “{candidate.evidence.quote}”
-        </blockquote>
+        </div>
         <P subtle size="small">
           {sourceHref ? <SiteLink href={sourceHref}>{source.title || 'Source'}</SiteLink> : source.title}
           {` · ${sourceMeta(source)}`}
