@@ -6,9 +6,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "forge tunnel",
+    "build:ui": "npm --prefix static/radar-ui ci && npm --prefix static/radar-ui run build",
     "test": "npm run test:domain && npm run test:resolvers",
     "test:domain": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs src/domain/fixtures/checkFixtures.ts",
-    "test:resolvers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs --test test/resolvers.test.ts test/graph.test.ts test/drift.test.ts test/drift-concurrency.test.ts test/drift-notifications.test.ts test/catchup-and-links.test.ts test/graph-resolution.test.ts test/judge-path.test.ts test/ai-numbered.test.ts test/direct-pages.test.ts test/wording-fix.test.ts",
+    "test:resolvers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs --test test/resolvers.test.ts test/graph.test.ts test/drift.test.ts test/drift-concurrency.test.ts test/drift-notifications.test.ts test/catchup-and-links.test.ts test/graph-resolution.test.ts test/judge-path.test.ts test/ai-numbered.test.ts test/direct-pages.test.ts test/wording-fix.test.ts test/history.test.ts",
     "benchmark": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs benchmark/run.ts"
   },
   "dependencies": {

@@ -1,0 +1,33 @@
+{
+  "name": "decision-drift-radar-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@atlaskit/button": "25.8.6",
+    "@atlaskit/checkbox": "19.3.4",
+    "@atlaskit/css-reset": "8.4.10",
+    "@atlaskit/empty-state": "12.2.5",
+    "@atlaskit/heading": "8.0.1",
+    "@atlaskit/lozenge": "17.0.12",
+    "@atlaskit/primitives": "23.0.0",
+    "@atlaskit/section-message": "10.3.1",
+    "@atlaskit/select": "23.3.5",
+    "@atlaskit/spinner": "20.4.4",
+    "@atlaskit/tabs": "21.3.2",
+    "@atlaskit/textarea": "11.0.1",
+    "@atlaskit/textfield": "11.0.1",
+    "@atlaskit/tokens": "20.15.0",
+    "@forge/bridge": "7.4.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  }
+}

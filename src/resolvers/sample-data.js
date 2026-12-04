@@ -22,6 +22,22 @@ export const SAMPLE_GRAPH = {
   note: null
 };
 
+/**
+ * The fictional team's drift history for the sample's charts: when each drift was first seen and
+ * resolved, in days before today, and how. Shown only with the sample, labelled as sample data.
+ */
+export const SAMPLE_DRIFT_HISTORY = [
+  { firstSeen: 52, resolved: 47, by: 'issue-update' },
+  { firstSeen: 45, resolved: 38, by: 'radar-fix' },
+  { firstSeen: 40, resolved: 29, by: 'issue-update' },
+  { firstSeen: 33, resolved: 31, by: 'radar-fix' },
+  { firstSeen: 24, resolved: 17, by: 'issue-update' },
+  { firstSeen: 19, resolved: 12, by: 'radar-fix' },
+  { firstSeen: 16 },
+  { firstSeen: 9, resolved: 4, by: 'radar-fix' },
+  { firstSeen: 2 }
+];
+
 const page = (id, title, updatedAt, author, lines, via) => ({
   id: `sample-page-${id}`,
   type: 'confluence_page',

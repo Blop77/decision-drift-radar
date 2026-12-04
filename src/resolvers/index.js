@@ -3,10 +3,10 @@ import api, { route } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import { toIssueSummary } from './normalize';
 import { analyze, readIssueRecord, resolveFindingForIssue, safeError, scanIssue, scanProject, validProjectKey } from './scan';
-import { SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
+import { SAMPLE_DRIFT_HISTORY, SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
 import { aiJobStatus, draftNoteWithAi, findWithAi, startAiJob } from './ai';
 import { confirmRovoDraft, loadRovoDraft } from './rovo-drafts';
-import { lastVisit, resolveAfterFix, saveVisit, trackScan } from './drift';
+import { lastVisit, radarHistory, resolveAfterFix, saveVisit, trackScan } from './drift';
 import { planWordingFix, WORDING_FIX_PROBLEMS } from './wording-fix';
 import { extractChange } from '../domain/matchIssues';
 import { addLinkedPage, listLinkedPages, removeLinkedPage } from './linked-pages';
@@ -131,6 +131,7 @@ resolver.define('getProjectRadar', async ({ payload, context }) => {
       aiCandidates,
       aiSavedAt: aiCandidates.length > 0 ? scanned.aiSavedAt : null,
       radar: tracked.summary,
+      history: tracked.history,
       radarWarning: tracked.radarWarning,
       coverage: scanned.coverage,
       linkedHidden: scanned.linkedHidden ?? 0,
@@ -538,9 +539,20 @@ resolver.define('getSampleRadar', async () => {
     reviewWarning: null,
     warnings: [],
     graph: SAMPLE_GRAPH,
-    aiCandidates: []
+    aiCandidates: [],
+    history: sampleHistory()
   };
 });
+
+/** The sample team's fictional drift history, dated relative to today so the chart stays current. */
+function sampleHistory() {
+  const now = Date.now();
+  const ago = (days) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString();
+  const drifts = SAMPLE_DRIFT_HISTORY.map((d) => (d.resolved === undefined
+    ? { status: 'open', firstSeenAt: ago(d.firstSeen) }
+    : { status: 'resolved', firstSeenAt: ago(d.firstSeen), resolvedAt: ago(d.resolved), resolvedBy: d.by }));
+  return radarHistory([{ affectedIssues: [], resolvedIssues: drifts }], new Date(now).toISOString());
+}
 
 /**
  * Optional AI pass for a real project: rescans as the user, then starts a background job that asks

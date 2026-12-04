@@ -291,6 +291,54 @@ export function radarSummary(described) {
   };
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+const HISTORY_WEEKS = 8;
+const median = (values) => {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
+
+/**
+ * Drift over time, for the project page's charts, from the drifts this user can see (the
+ * described findings already respect their access). Weekly buckets ending today: drifts opened,
+ * drifts resolved, and drifts still open at the end of each week. Also the median days from first
+ * seen to resolved, and how drifts were resolved: by an issue edit, by "Use decided wording", or
+ * noticed by a later scan.
+ */
+export function radarHistory(described, now = new Date().toISOString(), weeks = HISTORY_WEEKS) {
+  const drifts = [];
+  for (const candidate of described) {
+    for (const affected of candidate.affectedIssues ?? []) if (affected.drift) drifts.push(affected.drift);
+    for (const resolved of candidate.resolvedIssues ?? []) drifts.push(resolved);
+  }
+  const end = Date.parse(now);
+  const start = end - weeks * 7 * DAY_MS;
+  const time = (iso) => (iso ? Date.parse(iso) : NaN);
+  const buckets = Array.from({ length: weeks }, (_, i) => {
+    const from = start + i * 7 * DAY_MS;
+    const to = from + 7 * DAY_MS;
+    const inWeek = (t) => t > from && t <= to;
+    return {
+      weekStart: new Date(from).toISOString().slice(0, 10),
+      opened: drifts.filter((d) => inWeek(time(d.firstSeenAt))).length,
+      resolved: drifts.filter((d) => d.status === 'resolved' && inWeek(time(d.resolvedAt))).length,
+      openAtEnd: drifts.filter((d) => time(d.firstSeenAt) <= to && !(d.status === 'resolved' && time(d.resolvedAt) <= to)).length
+    };
+  });
+  const resolvedDrifts = drifts.filter((d) => d.status === 'resolved' && Number.isFinite(time(d.resolvedAt)) && Number.isFinite(time(d.firstSeenAt)));
+  const days = resolvedDrifts.map((d) => Math.max(0, (time(d.resolvedAt) - time(d.firstSeenAt)) / DAY_MS));
+  const by = (cause) => resolvedDrifts.filter((d) => d.resolvedBy === cause).length;
+  return {
+    weeks: buckets,
+    open: drifts.filter((d) => d.status === 'open').length,
+    resolved: resolvedDrifts.length,
+    medianDaysToFix: days.length ? Math.round(median(days) * 10) / 10 : null,
+    resolvedBy: { edit: by('issue-update'), radarFix: by('radar-fix'), scan: by('scan') }
+  };
+}
+
 /**
  * Records a scan and returns the findings with radar state. Never fails the scan: if the radar
  * cannot be read or saved, findings are returned without it and `radarWarning` says so.
@@ -302,10 +350,10 @@ export async function trackScan(projectKey, { candidates, issueRecords, previous
     const radar = await updateRadar(projectKey, (current) => applyScan(current, { candidates, issueRecords, now, observedAt: observedAt ?? now, skipReopen }));
     await markWatched(projectKey, radar);
     const described = describeFindings(radar, { candidates, issueRecords, previousVisitAt });
-    return { candidates: described, summary: radarSummary(described), radarWarning: null };
+    return { candidates: described, summary: radarSummary(described), history: radarHistory(described, now), radarWarning: null };
   } catch (error) {
     console.warn(`Decision Drift Radar could not update its drift record: ${projectKey}, ${errorLabel(error)}`);
-    return { candidates, summary: null, radarWarning: 'Drift history is unavailable right now. The findings below are current.' };
+    return { candidates, summary: null, history: null, radarWarning: 'Drift history is unavailable right now. The findings below are current.' };
   }
 }
 

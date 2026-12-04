@@ -4,7 +4,6 @@ modules:
       resource: main
       resolver:
         function: resolver
-      render: native
       title: Decision Drift Radar
       icon: resource:icons;radar.svg
   jira:projectPage:
@@ -12,7 +11,6 @@ modules:
       resource: main
       resolver:
         function: resolver
-      render: native
       title: Decision Drift Radar
       icon: resource:icons;radar.svg
   jira:issuePanel:
@@ -142,7 +140,8 @@ modules:
       timeoutSeconds: 900
 resources:
   - key: main
-    path: src/frontend/index.jsx
+    # Custom UI (Atlassian Design System). Build it with `npm run build:ui` before deploying.
+    path: static/radar-ui/build
   - key: issue-panel
     path: src/frontend/issue-panel.jsx
   - key: agent-prompts
@@ -182,6 +181,10 @@ app:
     confluence:
       required: false
 permissions:
+  content:
+    # The Atlassian Design System components add their styles at run time.
+    styles:
+      - unsafe-inline
   scopes:
     - search:confluence
     - read:jira-work
