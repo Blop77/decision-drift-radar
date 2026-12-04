@@ -2,7 +2,11 @@
 
 How the hackathon demo is set up, how to run it, and what it does and does not show. Setup commands are in the [README](../README.md).
 
-## Status (2026-11-12)
+## Status (2026-12-04)
+
+Production is **4.1.0** on `jiggzer.atlassian.net` (checked 4 December: DRT scan with 2 open drifts and 4 findings). Development is **7.6.0** on `one-atlas-pxox.atlassian.net`, built from the `feat/decided-wording` branch: **Use decided wording**, the read-only MCP tools, and the project page in Custom UI with the drift history chart. On 4 December the MC project page, the sample view, the decided-wording preview (not applied) and dark mode were checked there. The table below is the earlier status.
+
+## Earlier status (2026-11-12)
 
 | Item | State |
 | --- | --- |
@@ -51,7 +55,7 @@ After later changes, deploy to production again. Reviewers who already installed
 
 Use MC-10 as the main story. Show **Social calendar: decisions** and its **Found through Teamwork Graph** label, then show Jira's original scheduling line. It tells the team to publish on the same day as the website update, while the Confluence decision says to publish the day after.
 
-On the demo issue, replace the scheduling line with `Scheduling: social posts go live the day after the website update.` Save and leave the Radar project page and issue panel closed for at least four minutes. Cut over the wait in the video. Return to the issue panel and show **Old wording removed** and **Replacement wording found**, "No longer mentions “on the same day”", **noticed when the issue was edited**, and "Now mentions “after the website update”, the wording the decision asks for." The project summary moves from **3 open drifts** to **2 open drifts · 1 resolved drift**. (The 3.x builds before this change labelled these counts "issues still drifting" and the status **Resolved**.) The edit was made by a person. Radar detected the change.
+On the demo issue, replace the scheduling line with `Scheduling: social posts go live the day after the website update.` Save and leave the Radar project page and issue panel closed for at least four minutes. Cut over the wait in the video. Return to the issue panel and show **Old wording removed** and **Replacement wording found**, "No longer mentions “on the same day”", **noticed when the issue was edited**, and "Now mentions “after the website update”, the wording the decision asks for." The **open drifts** tile drops from 3 to 2 and **resolved** rises by 1. (The 3.x builds before this change labelled these counts "issues still drifting" and the status **Resolved**.) The edit was made by a person. Radar detected the change.
 
 After capturing the result, restore `Scheduling: social posts go live on the same day as the website update.` and rescan. The development test confirmed the drift reopens with its original date after restoration (**3 open drifts · 0 resolved drifts**).
 

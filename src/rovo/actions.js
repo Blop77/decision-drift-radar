@@ -150,7 +150,8 @@ function driftView(drift) {
       status: 'old wording removed',
       phrase: drift.phrase,
       resolvedOn: String(drift.resolvedAt ?? '').slice(0, 10),
-      resolvedBy: drift.resolvedBy === 'issue-update' ? 'an edit to the issue' : 'a later scan',
+      resolvedBy: drift.resolvedBy === 'issue-update' ? 'an edit to the issue'
+        : drift.resolvedBy === 'radar-fix' ? 'the Use decided wording fix in Decision Drift Radar' : 'a later scan',
       ...(drift.replacement ? { replacement: drift.replacement, replacementFound: Boolean(drift.replacementFound) } : {})
     }
     : {

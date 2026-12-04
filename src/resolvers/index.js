@@ -3,10 +3,12 @@ import api, { route } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import { toIssueSummary } from './normalize';
 import { analyze, readIssueRecord, resolveFindingForIssue, safeError, scanIssue, scanProject, validProjectKey } from './scan';
-import { SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
+import { SAMPLE_DRIFT_HISTORY, SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
 import { aiJobStatus, draftNoteWithAi, findWithAi, startAiJob } from './ai';
 import { confirmRovoDraft, loadRovoDraft } from './rovo-drafts';
-import { lastVisit, saveVisit, trackScan } from './drift';
+import { lastVisit, radarHistory, resolveAfterFix, saveVisit, trackScan } from './drift';
+import { planWordingFix, WORDING_FIX_PROBLEMS } from './wording-fix';
+import { extractChange } from '../domain/matchIssues';
 import { addLinkedPage, listLinkedPages, removeLinkedPage } from './linked-pages';
 import {
   canManageDriftNotifications, driftNotificationsEnabled, setDriftNotificationsEnabled
@@ -129,6 +131,7 @@ resolver.define('getProjectRadar', async ({ payload, context }) => {
       aiCandidates,
       aiSavedAt: aiCandidates.length > 0 ? scanned.aiSavedAt : null,
       radar: tracked.summary,
+      history: tracked.history,
       radarWarning: tracked.radarWarning,
       coverage: scanned.coverage,
       linkedHidden: scanned.linkedHidden ?? 0,
@@ -366,6 +369,121 @@ resolver.define('postRovoDraft', async ({ payload, context }) => {
   }
 });
 
+// ---------------------------------------------------------------------------
+// "Use the decided wording": replace the wording a decision replaced, after a preview
+// ---------------------------------------------------------------------------
+
+function fixRequest(payload) {
+  const projectKey = String(payload?.projectKey ?? '').trim().toUpperCase();
+  const candidateId = String(payload?.candidateId ?? '').trim();
+  const issueKey = String(payload?.issueKey ?? '').trim().toUpperCase();
+  const valid = validReviewTarget(projectKey, candidateId) && new RegExp(`^${projectKey}-\\d+$`).test(issueKey);
+  return { projectKey, candidateId, issueKey, digest: String(payload?.digest ?? '').trim(), valid };
+}
+
+/**
+ * The exact edit for one drifting issue, built with the person's current access: the finding must
+ * still point at the issue with outdated wording, the decision must name its new wording, and its
+ * source must be one the app may quote on this issue (the new wording comes from it).
+ */
+async function planFix(request, cloudId) {
+  const finding = await resolveFindingForIssue({ ...request, cloudId });
+  if (!finding.ok) return finding;
+  const affected = finding.candidate.affectedIssues.find((a) => a.issueKey === request.issueKey);
+  if (affected?.wordingStatus !== 'outdated') {
+    return { ok: false, error: WORDING_FIX_PROBLEMS['already-fixed'] };
+  }
+  const change = extractChange(finding.candidate.summary ?? '');
+  if (!change?.from || !change.to) return { ok: false, error: WORDING_FIX_PROBLEMS['no-replacement'] };
+  // The new wording comes from the decision's source. When the app can't establish that everyone who
+  // can see this issue may read that source, the person must confirm the wording can be shared.
+  const sharing = await sourceSharing(finding.candidate, request.projectKey);
+  const response = await api.asUser().requestJira(route`/rest/api/3/issue/${request.issueKey}?fields=summary,description,project`);
+  if (!response.ok) return { ok: false, error: safeError(response.status, 'Jira issue lookup') };
+  const raw = await response.json();
+  if (raw.key !== request.issueKey) return { ok: false, error: `${request.issueKey} has moved to ${raw.key}. Open ${raw.key} instead.` };
+  const plan = planWordingFix(raw.fields, change.from, change.to);
+  if (!plan.ok) return { ok: false, error: WORDING_FIX_PROBLEMS[plan.reason] };
+  return { ok: true, plan, needsSharingConfirmation: !sharing.quoted };
+}
+
+const fixPreview = (request, { plan, needsSharingConfirmation }) => ({
+  issueKey: request.issueKey,
+  from: plan.from,
+  to: plan.to,
+  changes: plan.changes,
+  digest: plan.digest,
+  needsSharingConfirmation,
+  ...(needsSharingConfirmation
+    ? { sharingNotice: `The new wording comes from a source the app can't check everyone who sees ${request.issueKey} may read. Apply it only if that wording can be shared with them.` }
+    : {})
+});
+
+resolver.define('previewWordingFix', async ({ payload, context }) => {
+  const request = fixRequest(payload);
+  if (!request.valid) return { ok: false, error: 'This fix request is invalid. Refresh and try again.' };
+  if (!context?.accountId) return { ok: false, error: 'Your Atlassian account could not be identified. Sign in and try again.' };
+  try {
+    const planned = await planFix(request, context.cloudId);
+    if (!planned.ok) return planned;
+    return { ok: true, preview: fixPreview(request, planned) };
+  } catch (error) {
+    console.error('Decision Drift Radar wording fix preview failed', error?.name ?? 'error');
+    return { ok: false, error: 'Could not prepare the change. Try again.' };
+  }
+});
+
+/**
+ * Applies a previewed fix as the signed-in person. The server plans the edit again and applies it
+ * only if it is still exactly what was previewed; Jira checks the person may edit the issue.
+ * Marks the finding relevant (the person reviewed it) and resolves the drift.
+ */
+resolver.define('applyWordingFix', async ({ payload, context }) => {
+  const request = fixRequest(payload);
+  if (!request.valid || !request.digest) return { ok: false, error: 'This fix request is invalid. Refresh and try again.' };
+  if (!context?.accountId) return { ok: false, error: 'Your Atlassian account could not be identified. Sign in and try again.' };
+  try {
+    if (!(await canChangeReviews(request.projectKey, request.issueKey))) return { ok: false, error: NO_REVIEW_PERMISSION };
+    const planned = await planFix(request, context.cloudId);
+    if (!planned.ok) return planned;
+    const { plan } = planned;
+    if (plan.digest !== request.digest) {
+      return {
+        ok: false,
+        error: 'The issue changed since you previewed this, so nothing was changed. Check the new preview.',
+        preview: fixPreview(request, planned)
+      };
+    }
+    if (planned.needsSharingConfirmation && payload?.confirmSharing !== true) {
+      return { ok: false, error: 'Confirm that the new wording can be shared with everyone who can see this issue.', preview: fixPreview(request, planned) };
+    }
+    const observedAt = new Date().toISOString();
+    const response = await api.asUser().requestJira(route`/rest/api/3/issue/${request.issueKey}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: plan.update })
+    });
+    if (response.status === 403 || response.status === 401) {
+      return { ok: false, error: `You don't have permission to edit ${request.issueKey}. Nothing was changed.` };
+    }
+    if (!response.ok) return { ok: false, error: safeError(response.status, 'Jira issue update') };
+
+    const review = { status: 'relevant', reviewedAt: observedAt, reviewer: reviewerHash(context.accountId) };
+    await kvs.set(reviewKey(request.projectKey, request.candidateId), review).catch(() => {});
+    let resolved = 0;
+    try {
+      const current = await readIssueRecord(request.issueKey, request.projectKey);
+      resolved = current ? await resolveAfterFix(request.projectKey, request.issueKey, current, observedAt) : 0;
+    } catch (error) {
+      console.warn('Decision Drift Radar could not record the wording fix', error?.name ?? 'error');
+    }
+    return { ok: true, issueKey: request.issueKey, changed: plan.changes.length, resolved, fields: Object.keys(plan.update) };
+  } catch (error) {
+    console.error('Decision Drift Radar wording fix failed', error?.name ?? 'error');
+    return { ok: false, error: `Could not confirm the change. Open ${request.issueKey} to check it before trying again.` };
+  }
+});
+
 /**
  * Drafts the note for a finding and one of its issues with the AI. Changes nothing: the person
  * edits the draft and posts it with applyDecisionNote. Counts towards the site's daily AI limit.
@@ -403,6 +521,8 @@ resolver.define('draftDecisionNote', async ({ payload, context }) => {
  */
 resolver.define('getSampleRadar', async () => {
   const { candidates, notice } = analyze(sampleSources, sampleIssues);
+  const history = sampleHistory();
+  const drifting = candidates.flatMap((c) => c.affectedIssues.filter((a) => a.wordingStatus === 'outdated').map((a) => a.issueKey));
   return {
     ok: true,
     sample: true,
@@ -421,9 +541,29 @@ resolver.define('getSampleRadar', async () => {
     reviewWarning: null,
     warnings: [],
     graph: SAMPLE_GRAPH,
-    aiCandidates: []
+    aiCandidates: [],
+    history,
+    // Headline counts for the sample, from its findings and its fictional history.
+    radar: {
+      findings: candidates.length,
+      newSinceLastVisit: 0,
+      drifting: drifting.length,
+      newDrifts: 0,
+      resolved: history.resolved,
+      issuesDrifting: new Set(drifting).size
+    }
   };
 });
+
+/** The sample team's fictional drift history, dated relative to today so the chart stays current. */
+function sampleHistory() {
+  const now = Date.now();
+  const ago = (days) => new Date(now - days * 24 * 60 * 60 * 1000).toISOString();
+  const drifts = SAMPLE_DRIFT_HISTORY.map((d) => (d.resolved === undefined
+    ? { status: 'open', firstSeenAt: ago(d.firstSeen) }
+    : { status: 'resolved', firstSeenAt: ago(d.firstSeen), resolvedAt: ago(d.resolved), resolvedBy: d.by }));
+  return radarHistory([{ affectedIssues: [], resolvedIssues: drifts }], new Date(now).toISOString());
+}
 
 /**
  * Optional AI pass for a real project: rescans as the user, then starts a background job that asks

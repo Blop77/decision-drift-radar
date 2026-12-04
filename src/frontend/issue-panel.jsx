@@ -172,6 +172,20 @@ function IssuePanel() {
           reviewBusy={reviewBusyId === candidate.id}
           onApplyNote={(noteIssueKey, note, digest) => applyNote(candidate, noteIssueKey, note, digest)}
           onPreviewNote={(noteIssueKey, note) => previewNote(candidate, noteIssueKey, note)}
+          onPreviewFix={async (fixIssueKey) => {
+            try {
+              return await invoke('previewWordingFix', { projectKey: issueKey.split('-')[0], candidateId: candidate.id, issueKey: fixIssueKey });
+            } catch {
+              return { ok: false, error: 'Could not prepare the change. Try again.' };
+            }
+          }}
+          onApplyFix={async (fixIssueKey, digest, confirmSharing) => {
+            try {
+              return await invoke('applyWordingFix', { projectKey: issueKey.split('-')[0], candidateId: candidate.id, issueKey: fixIssueKey, digest, confirmSharing });
+            } catch {
+              return { ok: false, error: `Could not confirm the change. Open ${fixIssueKey} to check it before trying again.` };
+            }
+          }}
           onDraftNote={async (noteIssueKey) => {
             try {
               return await invoke('draftDecisionNote', draftPayload(candidate, noteIssueKey));

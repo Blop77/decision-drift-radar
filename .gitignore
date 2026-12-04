@@ -5,3 +5,4 @@ node_modules.incomplete/
 .DS_Store
 ._*
 src/**/._*
+static/radar-ui/build/

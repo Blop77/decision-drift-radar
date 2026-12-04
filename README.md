@@ -25,11 +25,14 @@ The link installs the production build. The app sends no data outside Atlassian;
 
 ## Current implementation
 
-- Jira global page with a project picker, and a Jira project page that scans the open project.
+- Jira global page with a project picker, and a Jira project page that scans the open project. Both are built with the Atlassian Design System (Forge Custom UI) and follow Jira's light or dark theme.
+- **Drift at a glance:** the top of the page shows open drifts, findings, resolved drifts and the **median time to fix** (first seen to old wording gone), with a chart of the last 8 weeks: drifts opened and resolved each week, how many were still open at the end of each week, and how resolved drifts were fixed. The chart counts only drifts you can see. The sample's history is fictional and labelled as sample.
+- **Use decided wording:** on an issue that still uses the wording a decision replaced ("X instead of Y"), Radar previews the exact change to the issue's summary or description, for example ~~separate channel plans~~ → **one shared launch plan**. Only that wording changes, as plain text; formatting, links and code are left alone, and wording split by formatting is left for you to edit. When you apply it, the edit is made in your name, the finding is marked relevant and the drift resolves. If the issue changed after the preview, nothing is applied. When the decision's source may not be visible to everyone who can see the issue (for example a Confluence page), you must first confirm that the new wording can be shared with them.
 - Jira issue and project lookups using the signed-in user's access.
 - **Teamwork Graph context**: besides pages that mention the project key, the scan follows Atlassian's Teamwork Graph from the Jira project to its linked teams, their Confluence spaces, and pages linked from decision pages, so decisions recorded in a team's own space are found too. Each such finding says how it was found.
 - **Check the wording after a fix**: affected issues show **Outdated wording found** when the scan finds a phrase the decision replaces or removes. After a teammate updates the issue and scans again, an explicitly linked issue can show **Replacement wording found** when it contains the new phrase and the old phrase is gone.
 - **AI pass, on request**: **Find more with AI** asks an Atlassian-hosted model (Forge LLMs) for decisions phrased indirectly that the wording rules miss. A finding is kept only if its quote is found word for word in the source, and it is labelled **Found by AI**. Verified AI findings are saved for the project and re-checked against the current sources on every scan, so the issue panel and the Rovo agent show them too. **Draft with AI** writes the note for an affected issue and, when a phrase in the issue's description conflicts with the decision, suggests the change, quoting that phrase word for word. A usage counter targets 40 AI runs per site per day; this is not a strict concurrent-request cap.
+- **MCP tools:** the read-only actions *Find decisions for a project* and *Find decisions for an issue* are also offered to other agents through the Atlassian MCP server (`rovo:mcp`). They change nothing in Jira.
 - **Rovo agent** "Decision Drift Radar": ask in Rovo Chat which decisions may affect an issue or a project, ask it to find more with AI, or ask it to draft a note. It answers with the quote, the source link, the reasons and the team's review. Rovo prepares a private draft. You load the exact comment in the Jira issue panel and choose whether to post it. Drafts expire after ten minutes, and the app rechecks the finding before posting.
 - **Try with sample data**: the same analysis on a small bundled project, for sites that have no decision pages yet, including a sample Teamwork Graph discovery. The baseline sample does not read or change Jira or Confluence data.
 - Scoped Confluence page search for pages mentioning the project key.
@@ -46,8 +49,8 @@ The link installs the production build. The app sends no data outside Atlassian;
 ## Local setup
 
 1. Install the official Forge CLI and sign in with the Atlassian account that owns the developer site.
-2. Install dependencies with npm.
-3. Deploy with `forge deploy --environment development`.
+2. Install dependencies with npm, then build the project page with `npm run build:ui` (it installs and builds `static/radar-ui`, a Vite and React app using the Atlassian Design System).
+3. Deploy with `forge deploy --environment development`. Rebuild the page with `npm run build:ui` after changing anything in `static/radar-ui` or `src/frontend/card-logic.js`.
 4. Install on a Jira site with `forge install --site <site>.atlassian.net --product Jira --environment development`.
 5. Grant the Jira (read and write), Confluence, and Forge storage scopes when prompted. Confluence pages are optional; Jira descriptions and comments are scanned even when Confluence is unavailable.
 6. If the app was already installed, upgrade the installation after deploying a scope change so Jira can grant it: `forge install --upgrade --site <site>.atlassian.net --product Jira --environment development`.
@@ -74,5 +77,5 @@ The rule-based extractor is measured on real, openly licensed meeting-notes file
 
 - Show source evidence and links behind every surfaced decision.
 - Explain why a Jira issue may be affected.
-- Ask the teammate to confirm each Jira comment, and require a project admin to opt in to fixed-text notifications.
+- Ask the teammate to confirm each Jira comment and each description change, showing the exact text first, and require a project admin to opt in to fixed-text notifications.
 - Store app review state, not copies of full source documents.
