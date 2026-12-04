@@ -230,6 +230,99 @@ export async function askModel({ sources, issues, known }) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Second step: a strict check of each AI suggestion before it is shown
+// ---------------------------------------------------------------------------
+
+const VERIFY_PROMPT = `You check candidate findings that were picked out of a team's meeting notes, Jira issues or Confluence pages. Each candidate is one sentence, shown with the lines around it.
+
+For each numbered candidate, decide what the sentence itself records, reading the lines around it:
+- "decision": the text records that the group decided, agreed, approved or resolved something, or reached consensus. Not a decision: one person's opinion, preference or plan; an action item ("X will ...", "X to do Y"); a deferral; a vote or approval that is only proposed or still pending; a decision that the lines around it reverse.
+- "open_question": a question about what to do that the lines around it leave unresolved. A question answered in the following lines is "none". So is a rhetorical question.
+- "proposal": a suggestion put to the group that is not recorded as decided.
+- "none": anything else, including status updates, action items, attendance, agenda boilerplate and plans of individuals.
+
+When you are unsure, answer "none". Judge only the candidate sentence, using the lines around it for context.
+
+Reply with JSON only, one verdict per candidate:
+{"verdicts":[{"n":1,"kind":"decision"}]}`;
+
+const VERIFY_KINDS = new Set(['decision', 'open_question', 'proposal', 'none']);
+const CONTEXT_LINES = 2;
+const MAX_VERIFY_TOKENS = 8000;
+
+/**
+ * The text of each source as the model saw it, rebuilt from the numbered listing (ids, "(already
+ * found)" and "(context)" markers removed), so the check can show the lines around a suggestion.
+ */
+export function sourcesFromNumbered(text, ids) {
+  const sourceOf = new Map();
+  for (const [id, sourceId] of ids) sourceOf.set(String(id).split('.')[0], sourceId);
+  const sources = [];
+  let current = null;
+  for (const line of String(text).split('\n')) {
+    const header = line.match(/^### Source (\d+):/);
+    if (header) {
+      current = { id: sourceOf.get(header[1]) ?? `source-${header[1]}`, lines: [] };
+      sources.push(current);
+      continue;
+    }
+    if (!current || !line.trim()) continue;
+    current.lines.push(line.replace(/^\d+\.\d+ /, '').replace(/^\((?:already found|context)\) /, ''));
+  }
+  return sources.map(({ id, lines }) => ({ id, text: lines.join('\n') }));
+}
+
+/** The candidate's sentence with up to two lines before and after it, from its own source. */
+function candidateContext(candidate, sources) {
+  const source = sources.find((s) => s.id === candidate.source?.id);
+  const lines = source ? sourceLines(source.text).map((line) => ('heading' in line ? `## ${line.heading}` : line.sentence)) : [];
+  const at = lines.findIndex((line) => line.includes(candidate.evidence.quote));
+  if (at < 0) return { before: [], after: [] };
+  return { before: lines.slice(Math.max(0, at - CONTEXT_LINES), at), after: lines.slice(at + 1, at + 1 + CONTEXT_LINES) };
+}
+
+/**
+ * Asks the model to confirm each AI-suggested candidate against the same definitions the
+ * benchmark labels use, and keeps only confirmed ones, with the kind the check gave. A reply
+ * that can't be read keeps nothing (the AI findings are left out, never shown unchecked).
+ */
+export async function verifyCandidates({ candidates, sources }) {
+  if (candidates.length === 0) return { ok: true, kept: [], dropped: 0, usage: null };
+  const listing = candidates.map((candidate, i) => {
+    const { before, after } = candidateContext(candidate, sources);
+    return [
+      `Candidate ${i + 1} (suggested: ${candidate.kind})`,
+      ...before.map((line) => `  before: ${line}`),
+      `  SENTENCE: ${candidate.evidence.quote}`,
+      ...after.map((line) => `  after: ${line}`)
+    ].join('\n');
+  }).join('\n\n');
+  let response;
+  try {
+    response = await chat({
+      model: AI_MODEL,
+      max_completion_tokens: MAX_VERIFY_TOKENS,
+      messages: [{ role: 'system', content: VERIFY_PROMPT }, { role: 'user', content: listing }]
+    });
+  } catch (error) {
+    console.error('Decision Drift Radar AI check failed', errorLabel(error));
+    return { ok: false, error: 'The AI check is unavailable right now.', reason: errorLabel(error) };
+  }
+  const choice = response?.choices?.[0];
+  const verdicts = parseJsonObject(choice?.message?.content)?.verdicts;
+  if (!Array.isArray(verdicts) || ['length', 'max_tokens'].includes(choice?.finish_reason)) {
+    return { ok: false, error: 'The AI check reply could not be read.', reason: `finish ${choice?.finish_reason ?? 'none'}, ${Array.isArray(verdicts) ? 'verdicts' : 'no verdicts'}` };
+  }
+  const byNumber = new Map(verdicts.filter((v) => VERIFY_KINDS.has(v?.kind)).map((v) => [Number(v.n), v.kind]));
+  const kept = [];
+  candidates.forEach((candidate, i) => {
+    const kind = byNumber.get(i + 1);
+    if (kind && kind !== 'none') kept.push({ ...candidate, kind });
+  });
+  return { ok: true, kept, dropped: candidates.length - kept.length, usage: response?.usage ?? null };
+}
+
 /**
  * Runs the AI pass synchronously over `sources`, within the usage limits. Used for the bundled
  * sample, which is small. A run that never reaches a usable answer is given back to the daily limit.
@@ -241,7 +334,11 @@ export async function findWithAi({ scopeKey, sources, issues, known }) {
   if (!result.ok || !result.asked) await releaseRun(scopeKey);
   if (!result.ok) return result;
   const { asked: _asked, ...answer } = result;
-  return answer;
+  // Second step: keep only the suggestions a strict check confirms. If the check can't run,
+  // nothing is added rather than showing unchecked suggestions.
+  const checked = await verifyCandidates({ candidates: answer.candidates, sources });
+  if (!checked.ok) return { ok: false, error: 'The AI check could not run, so nothing was added. The rule-based findings above are unaffected; try again in a minute.' };
+  return { ...answer, candidates: checked.kept, rejected: answer.rejected + checked.dropped };
 }
 
 // ---------------------------------------------------------------------------
@@ -320,7 +417,18 @@ export async function runAiJob(event) {
     return;
   }
   const { proposals, unknownIds } = mapProposals(answer.parsed, new Map(ids.map(([id, sourceId, quote]) => [id, { sourceId, quote }])));
-  const kept = proposals.map((proposal) => ({ proposal, candidate: passesQuoteRules(proposal, projectKey) })).filter(({ candidate }) => candidate);
+  const passed = proposals.map((proposal) => ({ proposal, candidate: passesQuoteRules(proposal, projectKey) })).filter(({ candidate }) => candidate);
+  // Second step: a strict check of each suggestion, with the lines around it from the text the
+  // model read. Only confirmed suggestions are saved, with the kind the check gave.
+  const checked = await verifyCandidates({ candidates: passed.map(({ candidate }) => candidate), sources: sourcesFromNumbered(text, ids) });
+  if (!checked.ok) {
+    await finish({ state: 'failed', error: 'The AI check could not run, so nothing was added. Try again in a minute.' });
+    await releaseRun(projectKey);
+    return;
+  }
+  const confirmed = new Map(checked.kept.map((c) => [c.id, c.kind]));
+  const kept = passed.filter(({ candidate }) => confirmed.has(candidate.id))
+    .map(({ proposal, candidate }) => ({ proposal: { ...proposal, kind: confirmed.get(candidate.id) }, candidate }));
   try {
     await saveProposals(projectKey, kept.map(({ proposal }) => evidenceOnly(proposal)));
   } catch (error) {
@@ -332,6 +440,7 @@ export async function runAiJob(event) {
     state: 'done',
     findingIds: kept.map(({ candidate }) => candidate.id),
     rejected: unknownIds + proposals.length - kept.length,
+    checkedOut: checked.dropped,
     usage: answer.usage ? { input: answer.usage.input_tokens ?? null, output: answer.usage.output_tokens ?? null } : null
   });
 }

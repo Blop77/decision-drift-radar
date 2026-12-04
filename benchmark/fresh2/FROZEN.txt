@@ -1,0 +1,14 @@
+Third fresh set (fresh2), frozen 2026-12-04T05:19:27Z before any rules or model ran on these files.
+Selection: next-oldest minutes from the same public sources (OpenJS CPC 2024-11-12, 10-29, 10-15, 10-01; Rust language team 2022-09-20, 09-13, 09-06, 08-16).
+
+SHA-256:
+f956696be6d7ddf6f81291e7be46172059921c7c658df65190d832828d10610e  labels-fresh2.json
+eb1f8729204b4d807285f00b7c7f04cee903046f5ce9e93cbceed7d1c798a752  sources-fresh2.tsv
+a0e1000af9b0b1b34dccea4c7571f55b5cce1141b407f9751c2f168136b78b3b  fresh2/openjs-cpc-2024-10-01.md
+ba733ab9bfe8e13adb8cbe1f8e1196fee30c4f15c4b9616ec7b20f47bf743328  fresh2/openjs-cpc-2024-10-15.md
+76188d297de74ab97355ccf99861434724f14189a792b6e95048aef292632fe7  fresh2/openjs-cpc-2024-10-29.md
+a9d1aad6ab9ca0eacff5171a6828ad654e13021e1fc63287001e076930859847  fresh2/openjs-cpc-2024-11-12.md
+79ccf53d1ad5a2b58d401a0585f6f8b32b5c2b673211512fffd6727085b8cc02  fresh2/rust-lang-team-2022-08-16.md
+1e3793e8d4b5a7337ff9cd16f65e7298d5a3b01e02ed36a80278835329a42739  fresh2/rust-lang-team-2022-09-06.md
+8dd735e9f3b7cd71b3349a147b23fb4cd119234804cf592bd6e1f11cab99a2a9  fresh2/rust-lang-team-2022-09-13.md
+3f6a566fd45f1aeeba8adf3e3063904c1bf8d5d1a629ea4e3f2b270af9636eaf  fresh2/rust-lang-team-2022-09-20.md

@@ -4,6 +4,33 @@ How well does the rule-based extractor find decisions, open questions and propos
 
 Run it with `npm run benchmark` (Node 22.18 or later, no install needed). It scores the current rules, shows the published scores of the earlier rules beside them as fixed numbers, prints a summary and writes [RESULTS.md](RESULTS.md) with every miss and false alarm.
 
+## Two-step AI check and a third fresh set (4 December 2026)
+
+The optional AI pass suggests sentences the rules missed. A second step now checks each suggestion: the model sees the sentence with the lines around it and answers whether it records a decision, an open question, a proposal or none of these, using the same definitions as the labels. Only confirmed suggestions are kept. The check is in `verifyCandidates` (`src/resolvers/ai.js`).
+
+**Protocol.** A third fresh set (`fresh2/`, 8 notes: OpenJS CPC 2024-10-01, 10-15, 10-29, 11-12; Rust language team 2022-08-16, 09-06, 09-13, 09-20, chosen by the same next-oldest rule) was labelled by hand and frozen before anything ran on it ([fresh2/FROZEN.txt](fresh2/FROZEN.txt)). The check was developed on the two development sets only: a first run there showed the check's reply was cut off on long pages, so its output limit was raised and both sets were run again in full (run `dev-check-3`). The frozen set was then scored once with that unchanged pipeline. Each page is sent to `claude-sonnet-5` through Forge LLMs on our development app, one page per call, rules first, then the AI pass, then the check. A first run on the frozen set was logged but its output was lost, unread, before it was collected (the development logs no longer held it), so it was run again under a new name (`fresh2-run2`); no result of the first run was seen. Recorded answers: [ai-check-results.json](ai-check-results.json); scorer: [score-ai-check.ts](score-ai-check.ts).
+
+**Results** (precision / recall; decisions counted separately):
+
+| Set | Mode | Decisions | Decision counts | Anything flagged |
+| --- | --- | --- | --- | --- |
+| Third fresh set (frozen, scored once; 10 decisions) | Rules only | 0% / 0% | 0 found, 1 false, 10 missed | 28% / 31% |
+| | Rules + AI pass | 54% / 70% | 7 found, 6 false, 3 missed | 28% / 83% |
+| | Rules + AI pass + check | 54% / 70% | 7 found, 6 false, 3 missed | 34% / 83% |
+| Development set (tuning; 10 decisions) | Rules only | 100% / 70% | 7 found, 0 false, 3 missed | 96% / 86% |
+| | Rules + AI pass | 89% / 80% | 8 found, 1 false, 2 missed | 73% / 93% |
+| | Rules + AI pass + check | 100% / 80% | 8 found, 0 false, 2 missed | 90% / 93% |
+| Second development set (tuning; 12 decisions) | Rules only | 100% / 92% | 11 found, 0 false, 1 missed | 59% / 79% |
+| | Rules + AI pass | 55% / 100% | 12 found, 10 false, 0 missed | 34% / 100% |
+| | Rules + AI pass + check | 67% / 100% | 12 found, 6 false, 0 missed | 40% / 100% |
+
+**What this says, plainly**
+
+- **On the frozen notes the rules found none of the 10 decisions.** Most are conversational transcript lines ("let's unnominate!", "yes, just say …"), which the wording rules do not treat as decisions. The rules' one decision call there was a "Conclusion:" label on a sentence that is really a question. Because this set is for testing, no rule was changed for it.
+- **The AI pass is what finds them:** 7 of 10 decisions on the frozen notes, and recall across all kinds from 31% to 83%, but with 6 false decision calls. This is why it stays optional and labelled, and why findings are reviewed by a person.
+- **The check never removed a correct finding on any set, and it removed false ones**: false decisions 1 to 0 and 10 to 6 on the development sets, and overall precision 28% to 34% on the frozen set. It did not remove the 6 false decision calls on the frozen set. So it is now part of the optional AI pass, but it does not make the AI precise enough to run on every scan; the bar for that (more decisions with no new false ones) was not met, on the development sets either.
+- **Small samples.** 10 and 12 decisions per set; read the percentages as indicative.
+
 ## Rules rewritten (17 November 2026), then improved on a second development set (18 November)
 
 The extraction rules in `src/domain` were rewritten from a written specification on 17 November 2026, so that every line of the app is the entrant's own work. On 18 November a **second development set** was added: 8 more notes from the same public sources, chosen by the same next-oldest rule, labelled and frozen before any rule ran on them ([dev2/FROZEN.txt](dev2/FROZEN.txt)). The rules were then improved using the two development sets only. The held-out, recall and fresh sets were never used for tuning; they were scored once afterwards. All of them had been seen in earlier work, so none of these numbers is a blind test.
