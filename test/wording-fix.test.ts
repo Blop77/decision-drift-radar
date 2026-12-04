@@ -208,3 +208,19 @@ test('invalid requests are refused before anything is read', async () => {
   const noDigest = await handler.applyWordingFix({ payload: { projectKey: 'DD', candidateId: 'dc_0123456789abcdef', issueKey: 'DD-1' }, context: ctx });
   assert.equal(noDigest.ok, false);
 });
+
+test('the preview shows the sentence around wording that sits in its own text node', () => {
+  const fields = {
+    summary: 'Plan',
+    description: doc(para(t('Scheduling: this work keeps '), t('separate channel plans'), t(' for now, see the '), t('launch brief', [{ type: 'strong' }]), t('.')))
+  };
+  const plan = planWordingFix(fields, 'separate channel plans', 'one shared launch plan');
+  assert.equal(plan.ok, true);
+  const [change] = plan.changes;
+  assert.equal(change.before, 'Scheduling: this work keeps ');
+  assert.equal(change.after, ' for now, see the launch brief.');
+  assert.deepEqual([change.cutBefore, change.cutAfter], [false, false]);
+  const parts = plan.update.description.content[0].content;
+  assert.equal(parts[1].text, 'one shared launch plan');
+  assert.deepEqual(parts[3], { type: 'text', text: 'launch brief', marks: [{ type: 'strong' }] }, 'the bold text next to it is untouched');
+});

@@ -31,16 +31,21 @@ function matchCase(found, replacement) {
   return replacement;
 }
 
-/** Replaces every match in `text`; returns the new text and a before/after line for each change. */
-function replaceIn(text, pattern, replacement, where) {
+/**
+ * Replaces every match in `text`; returns the new text and a before/after line for each change.
+ * `context` is the text around it for the preview (the whole paragraph when `text` is one text node
+ * of it) and `base` is where `text` starts in `context`.
+ */
+function replaceIn(text, pattern, replacement, where, context = text, base = 0) {
   const changes = [];
   const next = text.replace(pattern, (found, offset) => {
     const after = matchCase(found, replacement);
-    const end = offset + found.length;
-    const before = text.slice(Math.max(0, offset - CONTEXT_CHARS), offset);
-    const rest = text.slice(end, end + CONTEXT_CHARS);
+    const start = base + offset;
+    const end = start + found.length;
+    const before = context.slice(Math.max(0, start - CONTEXT_CHARS), start);
+    const rest = context.slice(end, end + CONTEXT_CHARS);
     // cutBefore/cutAfter say whether the context stops short of the text, so the preview marks only real cuts with "…".
-    changes.push({ where, before, from: found, to: after, after: rest, cutBefore: offset > CONTEXT_CHARS, cutAfter: end + CONTEXT_CHARS < text.length });
+    changes.push({ where, before, from: found, to: after, after: rest, cutBefore: start > CONTEXT_CHARS, cutAfter: end + CONTEXT_CHARS < context.length });
     return after;
   });
   return { text: next, changes };
@@ -48,19 +53,41 @@ function replaceIn(text, pattern, replacement, where) {
 
 const hasCodeMark = (node) => (node.marks ?? []).some((mark) => mark?.type === 'code');
 
-/** A copy of an ADF document with the wording replaced in its plain text nodes. */
+/** The readable text of one inline node, for preview context only. */
+function inlineText(node) {
+  if (!node || typeof node !== 'object') return '';
+  if (node.type === 'text') return node.text ?? '';
+  if (node.type === 'hardBreak') return ' ';
+  if (node.attrs?.text) return String(node.attrs.text);
+  return '';
+}
+
+/**
+ * A copy of an ADF document with the wording replaced in its plain text nodes. Preview context
+ * comes from the whole paragraph (all its inline nodes), so wording in its own node, next to a
+ * link or bold text, still shows the sentence around it.
+ */
 function replaceInAdf(doc, pattern, replacement) {
   const changes = [];
   const walk = (node) => {
     if (!node || typeof node !== 'object') return node;
     if (SKIPPED_BLOCKS.has(node.type)) return node;
-    if (node.type === 'text' && typeof node.text === 'string' && !hasCodeMark(node)) {
-      const result = replaceIn(node.text, pattern, replacement, 'description');
+    if (!Array.isArray(node.content)) return node;
+    if (!node.content.some((child) => child?.type === 'text')) return { ...node, content: node.content.map(walk) };
+    // An inline container (a paragraph, heading…): replace in each plain text node, with the
+    // paragraph's text as context.
+    const parts = node.content.map(inlineText);
+    const context = parts.join('');
+    let base = 0;
+    const content = node.content.map((child, i) => {
+      const at = base;
+      base += parts[i].length;
+      if (child?.type !== 'text' || typeof child.text !== 'string' || hasCodeMark(child)) return child;
+      const result = replaceIn(child.text, pattern, replacement, 'description', context, at);
       changes.push(...result.changes);
-      return result.changes.length ? { ...node, text: result.text } : node;
-    }
-    if (Array.isArray(node.content)) return { ...node, content: node.content.map(walk) };
-    return node;
+      return result.changes.length ? { ...child, text: result.text } : child;
+    });
+    return { ...node, content };
   };
   return { doc: walk(doc), changes };
 }
