@@ -1,0 +1,853 @@
+{
+ "protocol": "Labelled by hand from the prepared source files before the extractor or any model was run on them. decision: the notes record that the group decided, agreed, approved or resolved something, or reached consensus, including conversational forms when the text shows the group settled it (e.g. \"consensus: ...\", \"no objections\", \"OK, let's do X\" when accepted). A single person's opinion is not a decision. open_question: a question about what to do that the notes leave unresolved (questions answered later in the notes are not labelled). proposal: a suggestion put to the group that is not recorded as decided. ambiguous: true marks borderline sentences (action items, deferrals, agenda boilerplate, tentative plans, single-person opinions, answered or rhetorical questions); they count neither for nor against the extractor. Each label text is a verbatim span of the prepared document, compared after whitespace and case normalisation. Fourth fresh set (fresh3): conversational meeting notes (nodejs/modules and Rust language team), labelled by hand and frozen on 5 Dec 2026 before any rules or model ran on it.",
+ "documents": [
+  {
+   "file": "nodejs-modules-2020-02-26.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "We should remove `experimental modules` warnings as well."
+    },
+    {
+     "kind": "open_question",
+     "text": "When are people comfortable removing them?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "So let's remove on 13, wait a bit before backporint.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I think we should remove the warning.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "So let's remove the warnings.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Any objection to removing warnings on 13 for conditional exports and self-referencing?"
+    },
+    {
+     "kind": "decision",
+     "text": "*silence* => consensus is reached",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I will update the PR to only remove these warnings.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Start a new issue thread for removing the overall ES modules warning.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Having a PR open for it would be good.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Talk about it next meeting?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are we going to backport the conditional exports and self-references warning removal to Node 12?"
+    },
+    {
+     "kind": "decision",
+     "text": "I will create an issue and raise this in the next meeting.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I will remove \"Modules agenda\" label from it.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Block this PR on bootstrap/attentuation code on stuff that could be passed into require, or can we move forward even though loaders cannot do attentuation and need a second flag."
+    },
+    {
+     "kind": "decision",
+     "text": "Next step is a PR to the tsc repo.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Does anyone want to take the time to draft a charter?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Any objections to closing the issue?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Maybe at some point we just close the issue.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Objections to unlabelling?"
+    },
+    {
+     "kind": "decision",
+     "text": "*no objections*",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Keep the label? Objections to removing?"
+    },
+    {
+     "kind": "decision",
+     "text": "Please open an issue with the specific issue.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "nodejs-modules-2020-04-22.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Warning removed on Node 14.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Do we want the conditions to be static or incorporate statements?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Maybe we should figure out why configuring condition exports is controversial.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Next steps are likely: further scope low level assumptions.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Does it need more discussion?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Let's block it on use-case constraints being unclear.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Just do it. Sounds fine.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "We could refactor to have a single source of truth.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "We can make a recommendation to float this PR.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Could we get consensus to say we will never do this?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "We are definitely not going to change it in the next three years.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Therefore this PR should never exist.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I can close it out.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "We can close the PR and say we have no intent to change the default in the foreseeable future."
+    },
+    {
+     "kind": "open_question",
+     "text": "If we got consensus, could we add it in semver minor?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I'd like to land in a Stable (non-LTS) branch for people to play with"
+    },
+    {
+     "kind": "proposal",
+     "text": "If we want to backport and we are ok with breaking, we can discuss it.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "nodejs-modules-2020-05-20.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "I personally think it's useful to ship.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Is the complexity and edge cases worth it?"
+    },
+    {
+     "kind": "open_question",
+     "text": "Do we think it's possible we can alleviate the existing blocks?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "How can we show we're not making it worse?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we need Gus to speak to move this forwards.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Any other objections?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I would be in favour of scoping it to Babel/webpack output only."
+    },
+    {
+     "kind": "proposal",
+     "text": "Then we put it in the docs.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Maybe not naming it resolve would be better.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "If we want to share it, perhaps consider putting it on util - allows us to deprecate it in future.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "If we want to say it is node-specific, maybe call it `import.meta.node.resolve`.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I'll post an issue on Deno.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Could we ship this unflagged as `importResolveUrlFromModule` utility function."
+    },
+    {
+     "kind": "proposal",
+     "text": "We can ask those few tool writers to adopt the new resolution feature in the interest of the vast majority of users.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "cut short - will return at the next meeting",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "nodejs-modules-2020-07-29.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "Could support both like we did with `getFormat`.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Aliasing could be good.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "If this group is okay with protocol, don't see a reason why it couldn't be the direction.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Will create 2nd PR to align protocol.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "may want to delay big refactoring until important features landed."
+    },
+    {
+     "kind": "decision",
+     "text": "`transformSource` out of scope for PR.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Julian will, therefore, move on with updating documentation and continue formalizing PR"
+    },
+    {
+     "kind": "proposal",
+     "text": "Suggestion is to special-case `package.json` so it's always exposed in `exports`."
+    },
+    {
+     "kind": "proposal",
+     "text": "Maybe it's okay to \"declare\" all TS or babel generated sources as 100% because we know it covers their patterns.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Would it maybe be good to put aggressive bailing on the table so that partially correct results aren't as much of a risk?"
+    },
+    {
+     "kind": "proposal",
+     "text": "May be an argument to focus on transpiled code and actively ignore hand-written code.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Do we want to allow users to append extensions so they can use prefix matches but still write extension-less specifiers?"
+    },
+    {
+     "kind": "proposal",
+     "text": "Like the idea of \"templates\" or something else that's more expressive.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Active error for path vs wildcard?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Can have further discussions on this.",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-03-08.md",
+   "labels": [
+    {
+     "kind": "decision",
+     "text": "Conclusion that we roughly came to on Zulip was that we could define `usize` to be `size_t` and `ptraddr_t`",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "leave open the question for whether we are willing to make compromises necessary to allow `usize` to *not* be `uintptr_t`.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "But given that this went through an RFC I think we need at least a minimal RFC.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "The question is do we break one or both of those or declare them to be correct."
+    },
+    {
+     "kind": "proposal",
+     "text": "Would love to see the `where Target: xyz` proposal move forwards, with a lang change to allow declaring that requirement for a crate.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I'd be happy if we closed this proposal in favor of a slightly broader proposal driven by mara/josh and with these folks as stakeholders."
+    },
+    {
+     "kind": "proposal",
+     "text": "what would it take for the C FFI types to be newtypes instead of aliases?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we should invite a proposal re: portability."
+    },
+    {
+     "kind": "decision",
+     "text": "agreed, some minimal declarations to give folks confidence, and saying we plan to definitely resolve via portability, would be ideal",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "going to take an action item to invite somebody from libs (e.g., mara) to explore \"crate-level `where Target: ...` kinds of things\".",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Starting a conversation next week with a researcher about usability testing.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "let's also think about general guidelines for how to assess these kinds of questions, since they come up semi-regularly",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Close, deferring."
+    },
+    {
+     "kind": "proposal",
+     "text": "not dead against removing the `;`, but I'd rather go forward as is and then evaluate in a narrow fashion whether to remove it via some experiments or something",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "check your boxes niko/felix, or speak up if you don't want this",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "seconded by nikomatsakis -- action item for nikomatsakis to create tracking issue!",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "seconded by josh triplett",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "proposed to close by nikomatsakis-- close."
+    },
+    {
+     "kind": "decision",
+     "text": "seconded by cramertj",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Let's make sure there's at least some!",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "maybe we could accept it but narrow it to `T::Item = u32` instead of `T: Iterator<Item = u32>`, then it is just more convenient and leaves door open for later"
+    },
+    {
+     "kind": "open_question",
+     "text": "Should we defer this to WG-traits?"
+    },
+    {
+     "kind": "decision",
+     "text": "Niko to try and write a document that outlines what each change *means* (upside, downside) and",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-03-22.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "maybe replace this page with the blog post :)",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Or just delete that page in favor of the roadmap",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think it is appropriate to have an FCP to make sure it's what we'd like to officially endorse."
+    },
+    {
+     "kind": "decision",
+     "text": "I think you should put a date for when you want people to respond by, to try and get a forcing function.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "OK, I'll take the action item on that.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "(a) good idea (b) lang (c) I have no idea",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "ok, we've settled (a) and (b)"
+    },
+    {
+     "kind": "decision",
+     "text": "that's 3 (caleb, josh, lokathor --ed), sounds good.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "That part of the discussion doesn't have to be resolved to settle the short term question of whether `usize` is always `size_t`.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we might have consensus amongst the team, not sure yet, but I'm tracking the zulip discussion.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I can follow up with Jack and see if he's still interested in this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "One question is if we feel an RFC is needed.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "There was a proposal that we do the same, allow parsing things like fastcall on 64-bit windows and just ignore it and pass it through like the windows compiler would.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "is this proposal to permit *just* an ABI, or does it permit other things?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "instead of this being a macro, why not some way to remap ABI strings?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Sounds like we're kind of reaching a consensus leaning towards \"closing this\"."
+    },
+    {
+     "kind": "decision",
+     "text": "I'd write it up.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "when we're expanding guarantees to include things we've assumed, I think it's reasonable to FCP.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "I would like to see the UCG text move into the reference bit by bit.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think this should be FCP'd when it lands, I don't think we need to be sticklers around having a lang team proposal or anything.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Will tag T-lang and FCP",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-05-17.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "Team member @nikomatsakis has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Once a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we've got consensus on most of this here",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+    },
+    {
+     "kind": "proposal",
+     "text": "I'm going to separate propose a concern to move this to an unresolved question",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @joshtriplett has proposed to close this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Any concerns from @rust-lang/lang about closing this?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @m-ou-se has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "consensus: We will file a separate issue specifically about this and apply a T-lang FCP on that new issue."
+    },
+    {
+     "kind": "decision",
+     "text": "Josh to file an issue here.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @joshtriplett has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Shall we stabilize `let else` syntax?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "we agreed on adding explicit support for `let else` to HIR, rather than continuing to fail at finding a desugaring-based solution."
+    },
+    {
+     "kind": "proposal",
+     "text": "It would be nice for NLL to be stable this cycle",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "I believe #96331 is the main current blocking concern: knowing whether that issue represents expected behavior or not.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Everybody felt this was a clear bug fix, so moving to merge."
+    },
+    {
+     "kind": "proposal",
+     "text": "And that's something we could do in an edition.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Scott will remove their concern.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "T-lang, do we have consensus to make label scopes limited to their block, and eliminate spurious shadowing warnings?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Any objections to a merge now? No? Okay."
+    },
+    {
+     "kind": "open_question",
+     "text": "makes this an error so we have breathing room to decide what we want to do about it.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Should `repr(transparent)` require *inhabited* 1-ZSTs?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Document the effect of main's return value?",
+     "ambiguous": true
+    }
+   ]
+  },
+  {
+   "file": "rust-lang-team-2022-06-14.md",
+   "labels": [
+    {
+     "kind": "proposal",
+     "text": "an alternative syntax proposal was `pub(impl in self)`, which seems kind of appealing.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "So we'd have to decide whether we ever want this to affect coherence, or not."
+    },
+    {
+     "kind": "decision",
+     "text": "There needs to be some work to figure out exactly what is being proposed.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Who would serve as liaison?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Who has bandwidth to sign off and approve?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @nikomatsakis has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Once a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I think we've got consensus on most of this here",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+    },
+    {
+     "kind": "proposal",
+     "text": "I'm going to separate propose a concern to move this to an unresolved question",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @yaahc has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Team member @joshtriplett has proposed to merge this.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Shall we stabilize `let else` syntax?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "what's the general rule for something that we would add here?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Probably worth getting Ralf's comment on why arrays are considering tricky",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "My general rule would be \"if we permit structs, we should permit tuples\", they're basically the same thing.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Looking at the diff, my brain thinks \"why not just add the case\"?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "still, I think we can ignore the array length entirely, that's a good point (could always add zero-length arrays later).",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Do we want to switch the default over to `panic-in-drop=abort`?"
+    },
+    {
+     "kind": "proposal",
+     "text": "I feel we need an RFC."
+    },
+    {
+     "kind": "decision",
+     "text": "can you post a comment about it, and/or a blocking concern?",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "Proposal long-term is just dropping this functionality, because we get a lot of the benefit by doing that.",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "We can't figure out what this is nominated about. Mark to unnominate and post a comment requesting",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Are we okay with changing dtor behavior when casting C-like enums with Drop to int again?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Ralf said there \"are we ok with changing this behavior\" and we FCP'd that yes we are ok with it."
+    },
+    {
+     "kind": "decision",
+     "text": "I think we've settled this question.",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "Should `repr(transparent)` require *inhabited* 1-ZSTs?",
+     "ambiguous": true
+    },
+    {
+     "kind": "open_question",
+     "text": "but is there a valid use case for this?",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "Seems like we can add a warning",
+     "ambiguous": true
+    },
+    {
+     "kind": "decision",
+     "text": "I agree, at minimum a warning, and perhaps an error.",
+     "ambiguous": true
+    },
+    {
+     "kind": "proposal",
+     "text": "We could go straight to future compat warning to try and get feedback."
+    },
+    {
+     "kind": "proposal",
+     "text": "We could also do a crater run.",
+     "ambiguous": true
+    }
+   ]
+  }
+ ]
+}

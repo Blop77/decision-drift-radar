@@ -1,0 +1,14 @@
+Fourth fresh set (fresh3), frozen 2026-12-05T05:57:30Z before any rules or model ran on these files. Labelled by hand by a labeller with no access to the rules.
+Selection: conversational notes from nodejs/modules doc/meetings (walking back from the newest file) and the Rust language team minutes (walking back from 2022-08-16), 3-25 KB only, alternating files between dev3 and fresh3.
+
+SHA-256:
+b198f59c3ee699a440e7eab900dbc997afa20b906f304d29c929dba8e2070e6b  labels-fresh3.json
+3ac670bff0aeb9a9a09fa0c90cf469aeda92c2dde69d004fcf7dd15bd72b917e  sources-fresh3.tsv
+cea37c600b7e00b592e74559d341466cbd315ee5fc76c34782b2165f3a720d29  fresh3/nodejs-modules-2020-02-26.md
+2712f8ad55f221b155ce0690180f3c83ed971dd4b18643fa04732b2a4a5ffbdb  fresh3/nodejs-modules-2020-04-22.md
+a11fcf02df44ab7458cea257733847b57d4b1d1fdb730a038cd72dac79f8961a  fresh3/nodejs-modules-2020-05-20.md
+51b267103bd7c5246b588bdd5aa286d0e2fc8cd2e9db078c797f73322d5a8703  fresh3/nodejs-modules-2020-07-29.md
+0cd8076054cc798b7cd3a1999abccafb5921b10112f57b576e976fdc6bbfe4c3  fresh3/rust-lang-team-2022-03-08.md
+731a8b00dd415b0def8a2da2f9faed51022af045041ef1f3e275e300aa8bae10  fresh3/rust-lang-team-2022-03-22.md
+be713288e405363c8b18b131bca5756b42559fc7cda5ba372e67b0e929a8f98e  fresh3/rust-lang-team-2022-05-17.md
+b388dedc70aa1fefe6739f5d6301310ef6f41c52c0c3ebaea3bde3459cea9950  fresh3/rust-lang-team-2022-06-14.md
