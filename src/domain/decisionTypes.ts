@@ -129,6 +129,10 @@ export interface SentenceContext {
   answeredByReply?: boolean;
   /** The sentence comes right after a bare "Conclusion." or "Outcome:" marker. */
   followsOutcomeMarker?: boolean;
+  /** The next line only records assent: "(no objection)", "*silence* => consensus". */
+  followedByAssent?: boolean;
+  /** This line only records assent to the line before it. */
+  isAssentLine?: boolean;
 }
 
 export type SentenceClassifier = (sentence: string, context: SentenceContext) => SentenceClassification | null;

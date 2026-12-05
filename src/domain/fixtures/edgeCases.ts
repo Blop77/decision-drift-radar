@@ -54,7 +54,15 @@ export const sentenceCases: SentenceCase[] = [
   { rule: 'bot boilerplate', text: 'Tracking Comment: Team member @niko has proposed to merge this.', expect: null },
   { rule: 'a conditional "could" is not a suggestion', text: 'If we could fix this, I would say yes.', expect: null },
   { rule: 'question on a list-item transcript line answered next', text: '- josh: What is the motivation for this change?', after: ['- scott: People wanted to sort them.'], expect: null },
-  { rule: 'typographic apostrophe', text: 'We’ve agreed to rename the service.', expect: 'decision' }
+  { rule: 'typographic apostrophe', text: 'We’ve agreed to rename the service.', expect: 'decision' },
+  { rule: 'a topic heading that only contains "resolution" is not a decisions section', text: 'We will keep the old lookup.', before: ['## cli: flag for exports resolution condition #33171'], expect: null },
+  { rule: 'a short decisions heading still counts', text: 'We will keep the old lookup.', before: ['## Key decisions'], expect: 'decision' },
+  { rule: 'a question answered by silence is the decision', text: '- MB: Anyone want to block landing this in 12?', after: ['- silence => consensus!'], expect: 'decision' },
+  { rule: 'the assent line itself is not a finding', text: '(no objection)', before: ['Ship the flag in the next release.'], expect: null },
+  { rule: 'rough consensus label', text: 'Rough consensus: we need a clear story for long-running servers.', expect: 'decision' },
+  { rule: 'spoken agreement', text: 'scottmcm: Let’s do it!', expect: 'decision' },
+  { rule: 'one speaker agreeing is a view', text: 'joshtriplett: Agreed, and they want to start small.', expect: null },
+  { rule: '"is resolved to" describes resolution, not a decision', text: 'MB: Everything is resolved to yourself.', expect: null }
 ];
 
 /** Sentences the change rules should read, and what they should find. */
