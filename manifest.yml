@@ -154,6 +154,14 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/68a157f1-8d36-4681-ad80-656a45181b6a
+  rovo:
+    tag: ddradar
+    description: Finds team decisions in Confluence and Jira and flags issues that still describe the old plan
+    keywords:
+      - decisions
+      - drift
+      - jira
+      - confluence
   storage:
     entities:
       - name: note-reservation
