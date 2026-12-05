@@ -1,8 +1,41 @@
 # Accuracy benchmark
 
-How well does the rule-based extractor find decisions, open questions and proposals in real meeting notes that were never written for it? This benchmark uses 32 hand-labelled meeting-notes files from open-source projects: two development sets used for tuning and three sets used only for checking. The two evaluation sets contain 16 files and 18 strict decision labels between them.
+How well does the rule-based extractor find decisions, open questions and proposals in real meeting notes that were never written for it? This benchmark uses 64 hand-labelled meeting-notes files from open-source projects: three development sets used for tuning and five sets used only for checking. Each dated section below says which sets it used and when they were frozen.
 
 Run it with `npm run benchmark` (Node 22.18 or later, no install needed). It scores the current rules, shows the published scores of the earlier rules beside them as fixed numbers, prints a summary and writes [RESULTS.md](RESULTS.md) with every miss and false alarm.
+
+## Conversational notes: a third development set and a fourth fresh set (5 December 2026)
+
+The rules found none of the 10 decisions on the third fresh set, mostly because they were spoken lines in a transcript. So we tried to improve the rules for conversational notes, with a new pair of sets.
+
+**Protocol.**
+- **Selection:** 16 files from two sources whose notes are conversational: [nodejs/modules](https://github.com/nodejs/modules) `doc/meetings/` (MIT) and the Rust language team `minutes/` (Apache-2.0). The rule was fixed before reading any file: 3–25 KB files only, walking back from the newest unused date, alternating between the two sets. `dev3/` (for tuning) and `fresh3/` (for testing) each have 4 files from each source ([sources-dev3.tsv](sources-dev3.tsv), [sources-fresh3.tsv](sources-fresh3.tsv)).
+- **Labels:** each set was labelled by hand by a separate labeller (a Claude subagent) that had no access to the rules or any model, with the definitions in [Method](#method). Both labellers marked borderline lines ambiguous, so the scores rest on few strict labels: 15 strict decisions in each set.
+- **Freeze:** `fresh3` was frozen ([fresh3/FROZEN.txt](fresh3/FROZEN.txt)) and committed before any rule ran on it.
+- **Tuning:** the rules were tuned on `dev3` only, then committed, then `fresh3` was scored once. One caveat: before tuning, the person tuning read the `fresh3` labeller's summary, which described its conventions with a few example lines (for example, that a question answered by "silence => consensus" is labelled as the decision). The same convention was reported independently by the `dev3` labeller and appears in `dev3`.
+- **Scorer:** [score-conversational.ts](score-conversational.ts), same matching as `run.ts`.
+
+**What changed in the rules** (`src/domain/extractDecisions.ts`):
+- A heading that merely contains "resolution" or "outcome" as a topic word (for example "cli: flag for development exports resolution condition #33171") no longer marks every line under it as a decision. Only short headings, or headings that open or close with the word ("Key decisions", "Decisions made"), do.
+- A line answered by a line that only records assent ("(no objection)", "silence => consensus!") is the decision; the assent line itself is not a finding.
+- Spoken agreement ("Let's do it!", "let's go with …", "joshtriplett seconds it") and a "Rough consensus:" label are decisions. One speaker saying "Agreed, …" and "X is resolved to Y" are not.
+
+The earlier development sets, the held-out, recall and fresh sets, and the demo output are unchanged by these rules.
+
+**Results** (precision / recall):
+
+| Set | Rules | Decisions | Anything flagged (kind ignored) |
+| --- | --- | --- | --- |
+| Third development set (dev3, used for tuning) | before | 2 found, 95 false, 13 missed (2% / 13%) | 10 found, 113 false, 21 missed (8% / 32%) |
+| | after | 9 found, 0 false, 6 missed (100% / 60%) | 18 found, 24 false, 13 missed (43% / 58%) |
+| Fourth fresh set (fresh3, frozen, scored once) | before | 1 found, 27 false, 14 missed (4% / 7%) | 10 found, 62 false, 27 missed (14% / 27%) |
+| | after | 3 found, 25 false, 12 missed (11% / 20%) | 12 found, 61 false, 25 missed (16% / 32%) |
+
+**What this says, plainly**
+- **The tuning set improved a lot and the fresh set only a little.** On fresh notes the rules still find 3 of 15 decisions, with 25 false decision calls. The rules are not good at conversational transcripts, and we say so.
+- **Most fresh-set false calls have one cause, found after scoring:** 22 of the 25 are lines under the heading "package.json resolution and exports #33460". It is short, so the new heading rule still treats it as a decisions section. We have not changed the rule for it, because the fix would be tuned on the test set. It needs another fresh set to check.
+- **This is the gap the optional AI pass and teammate review are for.** Radar works best on notes that write decisions as decisions ("Decision:", "we agreed").
+- **Small samples:** 15 strict decisions per set. Read the percentages as indicative.
 
 ## Two-step AI check and a third fresh set (4 December 2026)
 
