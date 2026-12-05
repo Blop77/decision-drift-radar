@@ -58,7 +58,7 @@ export function stableId(sourceId: string, summary: string): string {
 // ---------------------------------------------------------------------------
 
 // "Decision:", "Agreed:", also with a short qualifier ("Decided in standup:").
-const DECISION_LABEL = /^(decision|decided|agreed|resolved|resolution|conclusion|outcome|consensus)s?\b([^:\n]{0,24}):\s*(?=\S)/i;
+const DECISION_LABEL = /^(?:rough\s+|general\s+|broad\s+)?(decision|decided|agreed|resolved|resolution|conclusion|outcome|consensus)s?\b([^:\n]{0,24}):\s*(?=\S)/i;
 /** A bare "Conclusion." or "Outcome:" that introduces the decision in the sentence after it. */
 const OUTCOME_MARKER = /^(?:conclusion|conclusions|outcome|outcomes|decision|decisions|resolution|consensus)\s*[.:]$/i;
 const QUESTION_LABEL = /^(open question|question)s?\s*:\s*/i;
@@ -67,6 +67,26 @@ const PROPOSAL_LABEL = /^(proposal|proposed|suggestion)s?\s*:\s*/i;
 const REFERENCE_LABEL = /^(attendees|participants|present|absent|apologies|agenda|date|time|owner|owners|source|sources|see also|related|links?|location|notes? by|minutes by|tracking comment|initiating comment)\s*:/i;
 
 const DECISION_HEADING = /\b(decision|decisions|decided|outcome|outcomes|agreed|agreements?|resolution|resolutions)\b/i;
+/** The word opens or closes the heading ("Decisions made", "Key decisions"), so it names the section. */
+const DECISION_HEADING_EDGE = /^(?:\w+\s+)?(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions?)\b|\b(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions?)(?:\s+(?:made|reached|so far))?$/i;
+const ASSENT = /^(?:(?:no|without)\s+(?:objections?|blocks?|blockers|concerns?)|(?:no one|nobody)\s+objected|silence|consensus)\b(?:\s*(?:=>|->|=|,|so|means)?\s*(?:consensus|agreed|approved))?(?:\s+(?:is\s+)?reached)?[\s!.]*$/;
+/** A whole line that only records assent to the line before it: "(no objection)", "*silence* => consensus!". */
+function isAssent(lineText: string): boolean {
+  const line = withoutListMark(lineText);
+  const said = speakerOf(line) ? line.slice(line.indexOf(':') + 1) : line;
+  const t = plain(said).replace(/[*_()[\]]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  return t.split(' ').length <= 6 && ASSENT.test(t);
+}
+
+/**
+ * A heading that marks a section of decisions, not a topic that merely contains the word
+ * ("cli: flag for development exports resolution condition #33171").
+ */
+function isDecisionHeading(heading: string): boolean {
+  const h = plain(heading).replace(/#\d+/g, '').trim().replace(/[\s:.]+$/, '');
+  if (!h || h.endsWith('?') || !DECISION_HEADING.test(h) || QUESTION_HEADING.test(h)) return false;
+  return h.split(/\s+/).length <= 4 || DECISION_HEADING_EDGE.test(h);
+}
 const QUESTION_HEADING = /\b(open questions?|questions|unresolved|to decide)\b/i;
 const DECISION_TITLE = /\b(decision|decisions|adr|outcome|outcomes|resolution|agreement|agreements)\b/i;
 
@@ -77,14 +97,17 @@ const CONDITIONAL = /\b(?:once|if|when|until|unless|after|before)\s+(?:we|the te
 const HEDGED = /^(?:i think|i believe|i guess|i feel|i'm not sure|i am not sure|maybe|perhaps|probably|i assume|if i remember|iirc|as far as i know|afaik)\b/;
 
 const COMMITMENT: Array<[RegExp, string]> = [
-  [/\b(?:agreed|decided|resolved)\s+(?:to|that|on|upon|against|we|it)\b/, 'Says the team agreed or decided'],
+  // "X is resolved to Y" describes module resolution, not a decision.
+  [/\b(?:agreed|decided)\s+(?:to|that|on|upon|against|we|it)\b|(?<!\b(?:is|are|be|being|gets?|got)\s)\bresolved\s+(?:to|that|on|upon|against|we|it)\b/, 'Says the team agreed or decided'],
   [/^(?:we\s+)?(?:decide|agree)\s+(?:to|that|on|against)\b/, 'Says the team agreed or decided'],
   [/\b(?:it|this|that)\s+(?:was|has been|is)\s+(?:agreed|decided|resolved)\b/, 'Says the team agreed or decided'],
   [/\b(?:we|the team|the group)\s+(?:settled on|settled that|opted for|opted to|chose to|committed to|concluded that)\b/, 'Says the team agreed or decided'],
   [/\b(?:general|broad|full|unanimous)\s+agreement\b|\b(?:there was|we reached|reached)\s+(?:a\s+)?consensus\b|\bconsensus\s+(?:is|was)\s+to\b/, 'Records agreement or consensus'],
   [/\b(?:was|were|has been|have been|is|got)\s+(?:already\s+|now\s+|formally\s+|officially\s+|then\s+)?approved\b|^approved\b|\b(?:we|leadership|the board|the committee|\w+)\s+approved\s+(?:the|a|an|our|this|that)\b|\bwe(?:'re| are)\s+approving\b|\b(?:and \w+|we|everyone|all|both|the team|the group)\s+approved?\b(?!\s+of)/, 'Records an approval'],
   [/\b(?:the\s+)?(?:group|team|everyone|all|committee)\s+agrees?\b(?!\s+(?:on\s+)?(?:whether|if))/, 'Records agreement or consensus'],
-  [/\b(?:nobody|no one)\s+(?:has\s+(?:an?\s+)?appetite|objects|objected)\b|\bno objections?\b/, 'Records agreement or consensus']
+  [/\b(?:nobody|no one)\s+(?:has\s+(?:an?\s+)?appetite|objects|objected)\b|\bno objections?\b/, 'Records agreement or consensus'],
+  // Spoken agreement in meeting transcripts: "+1. Let's do it!", "let's go with X", "josh seconds it".
+  [/^(?:\+1[.!]?\s*|ok(?:ay)?[,.!]?\s*|great[,.!]?\s*)?let'?s\s+(?:do\s+(?:it|that|this)|go\s+(?:with|ahead)|ship\s+it|merge\s+it|land\s+it|close\s+it|raise\s+a\s+concern)\b|\b(?:seconds|seconded)\s+(?:it|that|this|the\s+motion)\b/, 'Records spoken agreement']
 ];
 const OUTCOME_WILL = /^(?:so\s+|then\s+|therefore\s+)?(?:we|the team)\s+(?:will|'ll|are going to|are)\s+(?!decide|agree|discuss|talk|think|look|meet|review|consider|need|check|see|try)\w+/;
 
@@ -130,6 +153,12 @@ export const defaultClassifier: SentenceClassifier = (sentence, context) => {
   if (QUESTION_LABEL.test(raw)) return { kind: 'open_question', confidence: 0.85, reasons: ['Starts with an "Open question:" label'] };
   if (PROPOSAL_LABEL.test(raw)) return { kind: 'proposal', confidence: 0.75, reasons: ['Starts with a "Proposal:" label'] };
 
+  // "*silence* => consensus" answers the line before it, which carries the decision.
+  if (context.isAssentLine) return null;
+  if (context.followedByAssent && raw.split(/\s+/).length >= 3) {
+    return { kind: 'decision', confidence: 0.65, reasons: ['The next line records no objection'] };
+  }
+
   const { text, hasSpeaker } = spoken(raw);
   const t = text.toLowerCase();
 
@@ -145,6 +174,8 @@ export const defaultClassifier: SentenceClassifier = (sentence, context) => {
   // "group agrees: …" looks like a speaker label; check the agreement wording before it too.
   const commitment = COMMITMENT.find(([pattern]) => pattern.test(t) || (hasSpeaker && pattern.test(raw.toLowerCase())));
   if (commitment) {
+    // One speaker agreeing with another ("josh: Agreed, …", "agreed with Guy") is a view, not a group decision.
+    if ((hasSpeaker && /^agreed\b(?!\s+(?:to|that)\b)/.test(t)) || /\bagreed? with [A-Z]/.test(text)) return null;
     if (hasSpeaker && HEDGED.test(t)) {
       return { kind: 'proposal', confidence: 0.45, reasons: ['A personal view on a transcript line, not a recorded decision'] };
     }
@@ -284,7 +315,12 @@ export function summarize(quote: string): string {
 }
 
 function contextFor(sentence: Sentence, all: Sentence[], index: number, source: SourceRecord): SentenceContext {
-  const underDecisionHeading = Boolean(sentence.heading) && DECISION_HEADING.test(sentence.heading) && !QUESTION_HEADING.test(sentence.heading);
+  const underDecisionHeading = Boolean(sentence.heading) && isDecisionHeading(sentence.heading);
+  // The next line answers the line's last question ("Anyone want to block this? Caveat: …"), or else its last sentence.
+  const onLine = all.filter((s) => s.line === sentence.line);
+  const answered = [...onLine].reverse().find((s) => s.text.trim().endsWith('?')) ?? onLine[onLine.length - 1];
+  const nextLine = answered === sentence ? all.slice(index + 1).find((s) => s.line === sentence.line + 1) : undefined;
+  const previousLine = all.slice(0, index).reverse().find((s) => s.line === sentence.line - 1);
   let answeredByReply = false;
   if (sentence.text.trim().endsWith('?')) {
     const asker = speakerOf(withoutListMark(sentence.lineText));
@@ -299,7 +335,9 @@ function contextFor(sentence: Sentence, all: Sentence[], index: number, source: 
     underDecisionHeading,
     decisionListItem: underDecisionHeading && sentence.listItem,
     answeredByReply,
-    followsOutcomeMarker: index > 0 && OUTCOME_MARKER.test(plain(all[index - 1].text).trim())
+    followsOutcomeMarker: index > 0 && OUTCOME_MARKER.test(plain(all[index - 1].text).trim()),
+    followedByAssent: Boolean(nextLine && isAssent(nextLine.lineText)),
+    isAssentLine: Boolean(previousLine) && isAssent(sentence.lineText)
   };
 }
 
