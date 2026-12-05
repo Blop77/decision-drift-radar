@@ -244,4 +244,7 @@ test('saved note records are shown only for issues in the viewer’s own scan', 
   assert.deepEqual(Object.keys(seen.notes), ['QA-14']);
   const rovo = await actions.findIssueDecisions({ issueKey: 'QA-14', context: { cloudId: 'cloud-1' } });
   assert.doesNotMatch(JSON.stringify(rovo), /QA-99|7002/, 'Rovo results do not name the hidden issue or its comment');
+  // The same actions are read-only MCP tools, where prepare-decision-note does not exist.
+  assert.match(rovo.howToRead, /read-only/);
+  assert.match(rovo.howToRead, /If your tools include prepare-decision-note/);
 });
