@@ -998,7 +998,7 @@
       },
       {
        "kind": "decision",
-       "quote": "(2) if the server is the official one, it has to adopt the foundation’s official code of conduct"
+       "quote": "(2) if the server is the official one, it has to adopt the foundation\u2019s official code of conduct"
       },
       {
        "kind": "proposal",
@@ -1018,7 +1018,7 @@
       },
       {
        "kind": "decision",
-       "quote": "(2) if the server is the official one, it has to adopt the foundation’s official code of conduct"
+       "quote": "(2) if the server is the official one, it has to adopt the foundation\u2019s official code of conduct"
       },
       {
        "kind": "proposal",
@@ -1063,7 +1063,7 @@
       },
       {
        "kind": "decision",
-       "quote": "Don’t close the issue yet; get input from Ben on leveraging existing infra + process of other elections"
+       "quote": "Don\u2019t close the issue yet; get input from Ben on leveraging existing infra + process of other elections"
       },
       {
        "kind": "decision",
@@ -1112,7 +1112,7 @@
      "ai": [
       {
        "kind": "decision",
-       "quote": "Reason for removing the ADOPT.md requirement are that it’s hard for open source projects to do, and somewhat of an undue burden."
+       "quote": "Reason for removing the ADOPT.md requirement are that it\u2019s hard for open source projects to do, and somewhat of an undue burden."
       },
       {
        "kind": "decision",
@@ -1128,7 +1128,7 @@
      "checked": [
       {
        "kind": "decision",
-       "quote": "Reason for removing the ADOPT.md requirement are that it’s hard for open source projects to do, and somewhat of an undue burden."
+       "quote": "Reason for removing the ADOPT.md requirement are that it\u2019s hard for open source projects to do, and somewhat of an undue burden."
       },
       {
        "kind": "proposal",
@@ -1173,7 +1173,7 @@
       },
       {
        "kind": "proposal",
-       "quote": "Request for reviews beyond @tobie’s"
+       "quote": "Request for reviews beyond @tobie\u2019s"
       },
       {
        "kind": "decision",
@@ -1193,7 +1193,7 @@
       },
       {
        "kind": "proposal",
-       "quote": "Request for reviews beyond @tobie’s"
+       "quote": "Request for reviews beyond @tobie\u2019s"
       }
      ],
      "checkReason": null,
@@ -1727,6 +1727,5099 @@
      }
     }
    ]
+  },
+  {
+   "id": "strict-dev-1",
+   "sets": [
+    "corpus",
+    "dev2",
+    "dev3",
+    "fresh3"
+   ],
+   "entries": [
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "openjs-cpc-2025-08-05.md",
+     "inputSha256": "4da5350f166e423d40f8ea7b427b0e39dab3a1d103bb2829a258264b86f36931",
+     "ok": true,
+     "ai": [],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "openjs-cpc-2025-08-19.md",
+     "inputSha256": "70b509ca924c515d42fe47961f91b41d9069def8188661e656efd02aaa6160f2",
+     "ok": true,
+     "ai": [],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "openjs-cpc-2025-09-16.md",
+     "inputSha256": "40e5064d3e1f495ec744d408963c78b1f2d87bea9c8d39c0e976bca232b9697b",
+     "ok": true,
+     "ai": [],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "openjs-cpc-2025-09-30.md",
+     "inputSha256": "210f86393f1dc4e08d064736787325b9bd24e840e993fd8dae7bfb81ae9f5d6f",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Additionally we would ask for a clearer description of the TSC composition (for example min/max size, how folks are elected)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Impact project should not go through the form."
+      },
+      {
+       "kind": "decision",
+       "quote": "The issue and form will be fixed to address this."
+      },
+      {
+       "kind": "decision",
+       "quote": "Instead, we want to lead by example by improving the charter template through better defaults and clearer instructions."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Next steps would be a pull request that clarifies in the PROJECT_PROGRESSION file that the template is the source of truth for what belongs in the charter, and adds better defaults an guidance to the charter."
+      },
+      {
+       "kind": "proposal",
+       "quote": "This seems a good topic to move forward in the next working session."
+      },
+      {
+       "kind": "open_question",
+       "quote": "We also briefly discussed whether projects that had too much in the charter could remove sections that were requested without CPC approval."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Additionally we would ask for a clearer description of the TSC composition (for example min/max size, how folks are elected)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Impact project should not go through the form."
+      },
+      {
+       "kind": "decision",
+       "quote": "Instead, we want to lead by example by improving the charter template through better defaults and clearer instructions."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Next steps would be a pull request that clarifies in the PROJECT_PROGRESSION file that the template is the source of truth for what belongs in the charter, and adds better defaults an guidance to the charter."
+      },
+      {
+       "kind": "proposal",
+       "quote": "This seems a good topic to move forward in the next working session."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Additionally we would ask for a clearer description of the TSC composition (for example min/max size, how folks are elected)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Impact project should not go through the form."
+      },
+      {
+       "kind": "decision",
+       "quote": "Instead, we want to lead by example by improving the charter template through better defaults and clearer instructions."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "rust-lang-team-2022-11-22.md",
+     "inputSha256": "61186f61f800ca5ca7e0475196296c0c92ea20cc68d3facb697e94c84140e8c6",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "scott: I'm interested in splitting out part of the second one, https://github.com/rust-lang/rfcs/pull/3349#discussion_r1023256002"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1."
+      },
+      {
+       "kind": "decision",
+       "quote": "(@nikomatsakis and I agree that counting terminators executed is not a good metric to expose to users in the long term (it is too coupled to the internal details of MIR).)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "it may be a good idea to revise this lint to allow someone to override the threshold, rather than keeping the hard-coded limit of 1,000,000."
+      },
+      {
+       "kind": "proposal",
+       "quote": "But I do not want to side-track this fcp with discussions of that; I think exposing the ability to control the specific number should only come after the metric itself has been revisited."
+      },
+      {
+       "kind": "open_question",
+       "quote": "(I am willing to consider \"what should this lints default be: is it allow-by-default or deny-by-default\" as something in scope for lang team discussion.)"
+      },
+      {
+       "kind": "decision",
+       "quote": "So let's do it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: is it breaking to remove the requirement?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: would this change meaning if we removed the `;` requirement?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: sounds like yes, so is it useful as a statement?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "gary: could we change `async` too?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would expect them to be consistent that it *does* propagate"
+      },
+      {
+       "kind": "open_question",
+       "quote": "gary: only thing needing a decisions here is the with or without block, since we can't change that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does it need a meeting or just a proposal?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "scott: I'm interested in splitting out part of the second one, https://github.com/rust-lang/rfcs/pull/3349#discussion_r1023256002"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1."
+      },
+      {
+       "kind": "proposal",
+       "quote": "it may be a good idea to revise this lint to allow someone to override the threshold, rather than keeping the hard-coded limit of 1,000,000."
+      },
+      {
+       "kind": "decision",
+       "quote": "So let's do it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: is it breaking to remove the requirement?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "gary: could we change `async` too?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "scott: I'm interested in splitting out part of the second one, https://github.com/rust-lang/rfcs/pull/3349#discussion_r1023256002"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1."
+      },
+      {
+       "kind": "proposal",
+       "quote": "it may be a good idea to revise this lint to allow someone to override the threshold, rather than keeping the hard-coded limit of 1,000,000."
+      },
+      {
+       "kind": "proposal",
+       "quote": "So let's do it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: is it breaking to remove the requirement?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "gary: could we change `async` too?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-02-24.md",
+     "inputSha256": "9c122003272818b48ffae96d8c9d58646e9f5bb141a05a323ec0281ecb20a838",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Schedule a meeting to dig into some of the lifetime problems around async-await."
+      },
+      {
+       "kind": "decision",
+       "quote": "Explore the use cases for lazy normalization, trying to create a summary of exactly which test cases are causing problems and why, and what it might take to fix them (can it be done without a full chalk transition?)."
+      },
+      {
+       "kind": "decision",
+       "quote": "Explore the use cases for GATs, trying to find a set of specific examples from async-await and other contexts."
+      },
+      {
+       "kind": "decision",
+       "quote": "Get tests plus FCP around `type Foo = impl Bar` (centril)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "In general, we're trying to get a sense for what the initial set of active 'subprojects' will be (basically, the things that the WG is focusing on)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "A likely set of initial subprojects will contain:"
+      }
+     ],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "A likely set of initial subprojects will contain:"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-03-04.md",
+     "inputSha256": "bd923beff416a22ce854856900a8aa4c89f63540ffda601d699f5a9db6402640",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "We discussed how we found a way to resolve the `async fn` complications by changing the async fn desugaring, and hence don't need any deep trait action."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Once we do make progress, though, the logical next step is probably to try and model those use cases some in Chalk, as well as to investigate more deeply how rustc could be extended to handle the cases natively (without blocking on full chalk integration)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We also talked about other possible work on chalk, in particular the idea of chalk-specific refactorings but also building a benchmarking harness for the `chalk-engine` crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "the idea of a research intern working on chalk and what they might do"
+      },
+      {
+       "kind": "open_question",
+       "quote": "how we might support `async fn` in traits without full GAT support"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Once we do make progress, though, the logical next step is probably to try and model those use cases some in Chalk, as well as to investigate more deeply how rustc could be extended to handle the cases natively (without blocking on full chalk integration)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We also talked about other possible work on chalk, in particular the idea of chalk-specific refactorings but also building a benchmarking harness for the `chalk-engine` crate."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Once we do make progress, though, the logical next step is probably to try and model those use cases some in Chalk, as well as to investigate more deeply how rustc could be extended to handle the cases natively (without blocking on full chalk integration)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We also talked about other possible work on chalk, in particular the idea of chalk-specific refactorings but also building a benchmarking harness for the `chalk-engine` crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "the idea of a research intern working on chalk and what they might do"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "corpus",
+     "file": "rust-traits-wg-2019-03-11.md",
+     "inputSha256": "8b77f9e3b01f176fe1c3542ed3475168185ecfa888955cc400db88089f871376",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "In general, it's still not entirely clear if the \"cycle\" that gives rise to the need for lazy normalization is something we can easily circumvent."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Next step: unclear, but probably to investigate the use cases and make some comments."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss other chalk improvements?"
+      },
+      {
+       "kind": "decision",
+       "quote": "This didn't happen and we'll probably shelve it for now in favor of the previous point."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss the \"lifetime capture\" problem in impl Trait?"
+      },
+      {
+       "kind": "decision",
+       "quote": "This didn't happen and we'll probably shelve it for now in favor of the next point."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss other chalk improvements?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss the \"lifetime capture\" problem in impl Trait?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "In general, it's still not entirely clear if the \"cycle\" that gives rise to the need for lazy normalization is something we can easily circumvent."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss other chalk improvements?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe discuss the \"lifetime capture\" problem in impl Trait?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "openjs-cpc-2024-12-10.md",
+     "inputSha256": "a3273a3fe468ccdae4e557039a3af5757acbebec09a9bfa113a28bcfc1bc3a04",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "Docs not good enough yet to resolve"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Ask for folks to review"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Ask for folks to review"
+      }
+     ],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "openjs-cpc-2025-01-07.md",
+     "inputSha256": "173dac90d2519b201cb7c9414638d6b2e6f7e28cba0f7f4115822448688bf0d1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Generally LGTM"
+      },
+      {
+       "kind": "decision",
+       "quote": "Should be fixed."
+      }
+     ],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "openjs-cpc-2025-01-21.md",
+     "inputSha256": "4591835ed737e2b02722e8f5872c5b1440bc73fb42b2591c22d10ee7ce51c4d9",
+     "ok": true,
+     "ai": [],
+     "checkOk": true,
+     "checked": [],
+     "strictOk": true,
+     "strict": []
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "openjs-cpc-2025-02-04.md",
+     "inputSha256": "00fef8c93ac76e6eb1dce943bc1d3113e693877e57de413de31a83f9a389a7b1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "JH - Are there ways to incentivize folks to request travel fund early?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "JS - Next Steps?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Non-violent communication / strategic workplace conflict resolution training?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "JH - Are there ways to incentivize folks to request travel fund early?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Non-violent communication / strategic workplace conflict resolution training?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "JH - Are there ways to incentivize folks to request travel fund early?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Non-violent communication / strategic workplace conflict resolution training?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "rust-lang-team-2022-09-27.md",
+     "inputSha256": "a64545f850a4494acd88adb22e864f0b867d9d1f693fd474a741f1b39c39933a",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get folks to review this and agree to it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "decision",
+       "quote": "thus does not need to go through a \"heavy-weight\" process like FCP merge for approval.)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we need the latter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does this deserve actual lang FCP, or just some lang review and libs-api FCP?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "can one assume that the type-id of `u32` will always be less than the type-id of `u64`?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: does anybody feel like this should not go in, even unstable?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should the associated feature gate be marked as \"experimental\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scott: related note, do we have any plan in place for avoiding having to re-derive every trait in the standard library?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "lokathor: BTW, is there an inclination one way or the other re the bikeshed `#[derive(const Trait)]` vs `#[derive(Trait(const)]`"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: any objection to starting FCP and handling rest asynchronously?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get folks to review this and agree to it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "decision",
+       "quote": "thus does not need to go through a \"heavy-weight\" process like FCP merge for approval.)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we need the latter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "can one assume that the type-id of `u32` will always be less than the type-id of `u64`?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should the associated feature gate be marked as \"experimental\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "lokathor: BTW, is there an inclination one way or the other re the bikeshed `#[derive(const Trait)]` vs `#[derive(Trait(const)]`"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get folks to review this and agree to it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we need the latter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "can one assume that the type-id of `u32` will always be less than the type-id of `u64`?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should the associated feature gate be marked as \"experimental\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "lokathor: BTW, is there an inclination one way or the other re the bikeshed `#[derive(const Trait)]` vs `#[derive(Trait(const)]`"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-04.md",
+     "inputSha256": "da49edc54801a1ec1db79894f59c2d2365b640b7c9548272cac3708698c0d759",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: we did decide that we wanted `let _ = x` to be unsafe though, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: This seems like it solves a real problem, do we really want to delay this waiting for THIR work?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "The easy answer is \"ok let's keep `X..` gated for now\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: I agree, that seems like something we need to settle at some point rather than kicking the can down the road, but for right now, we did an FCP, and it wasn't intended to cover slice patterns, just the range context."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: was this intentional?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we agree this is a bug?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: relevant question is \"Would this motivate a point release\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it important to get this fix out 3 weeks earlier than if we do something and backport to beta?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: posted a comment, marked P-critical"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: what about dyn trait??"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If answer is no, then do we want to do an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we want to try and do some bigger change, adding more syntax, something I don't know."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Otherwise question is, would we choose to do this over an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "is there anything other than Default which needs a migration path"
+      },
+      {
+       "kind": "proposal",
+       "quote": "need a plan to make migration path reasonable over an edition"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: we did decide that we wanted `let _ = x` to be unsafe though, right?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "The easy answer is \"ok let's keep `X..` gated for now\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: relevant question is \"Would this motivate a point release\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it important to get this fix out 3 weeks earlier than if we do something and backport to beta?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: what about dyn trait??"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If answer is no, then do we want to do an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we want to try and do some bigger change, adding more syntax, something I don't know."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Otherwise question is, would we choose to do this over an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "is there anything other than Default which needs a migration path"
+      },
+      {
+       "kind": "proposal",
+       "quote": "need a plan to make migration path reasonable over an edition"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "I'd like to get people to review and agree to the plans formally."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: we did decide that we wanted `let _ = x` to be unsafe though, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: This seems like it solves a real problem, do we really want to delay this waiting for THIR work?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "The easy answer is \"ok let's keep `X..` gated for now\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it important to get this fix out 3 weeks earlier than if we do something and backport to beta?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: what about dyn trait??"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If answer is no, then do we want to do an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or do we want to try and do some bigger change, adding more syntax, something I don't know."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Otherwise question is, would we choose to do this over an edition?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "is there anything other than Default which needs a migration path"
+      },
+      {
+       "kind": "proposal",
+       "quote": "need a plan to make migration path reasonable over an edition"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-11.md",
+     "inputSha256": "ff77a076426ee2205ad8d5e6d493aed4ff1b6fcf1ce72f678bac26d067a41e42",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "folks should take a look"
+      },
+      {
+       "kind": "decision",
+       "quote": "Its time to make it a hard-error."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix and nikomatsakis wonder if this occurs for newtypes too?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "But if you put it into something that *is* non-copy, then you will observe the desired failure to compile here (right?)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nbdd0121: I think the question is whether you want to support Rust-for-Linux case of compiling each rlib and using `--emit=obj`, and then linking them together separately."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: But this PR does more than that, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "another question is would this test report an error?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "Its time to make it a hard-error."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: But this PR does more than that, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "another question is would this test report an error?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix and nikomatsakis wonder if this occurs for newtypes too?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: But this PR does more than that, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "another question is would this test report an error?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev2",
+     "file": "rust-lang-team-2022-10-18.md",
+     "inputSha256": "9c3943236923272fc31ff7364e80baccacadae8fb1cb72dea613eac0f83d491e",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "This proposal has been under discussion for some time, and is always something we expected to work, so even though the RFC was only recently opened, I am going to move to merge..."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Seems like we may want to make a change for consistency."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like there is general sentiment in favor of a fake-read mechanism, just a question of do we have the semantics?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There's a version of this PR where there's a MIR statement that's like \"place mention\" that's not a read in the borrow checking sense."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: can we leave that feedback in the form of two comments nikomatsakis: Yes scottmcm: Yes -- Done at <https://github.com/rust-lang/rust/pull/102256/files#r998609886>"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like we are thinking \"some yes, some -- is that how we actually want to lex\"?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "This proposal has been under discussion for some time, and is always something we expected to work, so even though the RFC was only recently opened, I am going to move to merge..."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Seems like we may want to make a change for consistency."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like there is general sentiment in favor of a fake-read mechanism, just a question of do we have the semantics?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There's a version of this PR where there's a MIR statement that's like \"place mention\" that's not a read in the borrow checking sense."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: can we leave that feedback in the form of two comments nikomatsakis: Yes scottmcm: Yes -- Done at <https://github.com/rust-lang/rust/pull/102256/files#r998609886>"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like we are thinking \"some yes, some -- is that how we actually want to lex\"?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Seems like we may want to make a change for consistency."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like there is general sentiment in favor of a fake-read mechanism, just a question of do we have the semantics?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There's a version of this PR where there's a MIR statement that's like \"place mention\" that's not a read in the borrow checking sense."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: can we leave that feedback in the form of two comments nikomatsakis: Yes scottmcm: Yes -- Done at <https://github.com/rust-lang/rust/pull/102256/files#r998609886>"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: sounds like we are thinking \"some yes, some -- is that how we actually want to lex\"?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "nodejs-modules-2020-03-11.md",
+     "inputSha256": "c7f8edb62eb6cfa6c501e9febc657cbd0cee6a59a09665e390c8aaa95a11d99d",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "No action, continue discussion in repo"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Jordan: How many are about loaders vs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Doesn\u2019t matter, we can remove the warning during the lifetime of 14."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Myles: Like to see this completely stabilized, including docs stable, before end of life of 10."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Wes: Is it good to pick deadline vs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Like to triage the issues and classify severity."
+      },
+      {
+       "kind": "decision",
+       "quote": "Will work on a clearer bar for when it\u2019s ready to remove warning or change doc status."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "No action, continue discussion in repo"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Doesn\u2019t matter, we can remove the warning during the lifetime of 14."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Wes: Is it good to pick deadline vs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Like to triage the issues and classify severity."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Doesn\u2019t matter, we can remove the warning during the lifetime of 14."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Myles: Like to see this completely stabilized, including docs stable, before end of life of 10."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Wes: Is it good to pick deadline vs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Like to triage the issues and classify severity."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "nodejs-modules-2020-05-06.md",
+     "inputSha256": "24b6487f53457a9ee1563da23c9c7182bc520d54166ac7970d435d9f62280d75",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "Do we put this in Node to set a precedent for bundlers?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If it goes in Node, how should it be enabled?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Happy to land this?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Can packages become more helpful because of this feature?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "It would be helpful if people suggest alternatives."
+      },
+      {
+       "kind": "decision",
+       "quote": "no conclusion - let's return to it in a month"
+      },
+      {
+       "kind": "open_question",
+       "quote": "So there's a question about whether flag removal is semver major."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is the problem of named exports from CJS something we want to solve?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "First, is this a problem space we want to dig into."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to revisit this problem space?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I strongly agree we should decide on how much we care about the level of support."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We just have to make a decision."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I would like to ask if we have consensus to do it."
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Let's kick this back to the issue to discuss consensus - no time now on this call."
+      },
+      {
+       "kind": "open_question",
+       "quote": "GB: If I put in dev time I would like to know if there would be objections."
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Anyone interested in working on this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Create a new issue on named exports as an RFC for what you plan to implement so we can respect your time."
+      },
+      {
+       "kind": "decision",
+       "quote": "GB: Let's return to this in the next meeting."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: We need to decide if this is needed before unflagging in Node 12."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "Do we put this in Node to set a precedent for bundlers?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If it goes in Node, how should it be enabled?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Happy to land this?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Can packages become more helpful because of this feature?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "It would be helpful if people suggest alternatives."
+      },
+      {
+       "kind": "open_question",
+       "quote": "So there's a question about whether flag removal is semver major."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is the problem of named exports from CJS something we want to solve?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "I would like to ask if we have consensus to do it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Anyone interested in working on this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Create a new issue on named exports as an RFC for what you plan to implement so we can respect your time."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "Do we put this in Node to set a precedent for bundlers?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If it goes in Node, how should it be enabled?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Happy to land this?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Can packages become more helpful because of this feature?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "It would be helpful if people suggest alternatives."
+      },
+      {
+       "kind": "open_question",
+       "quote": "So there's a question about whether flag removal is semver major."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is the problem of named exports from CJS something we want to solve?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I strongly agree we should decide on how much we care about the level of support."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I would like to ask if we have consensus to do it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Let's kick this back to the issue to discuss consensus - no time now on this call."
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Anyone interested in working on this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Create a new issue on named exports as an RFC for what you plan to implement so we can respect your time."
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: Let's return to this in the next meeting."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "nodejs-modules-2020-06-17.md",
+     "inputSha256": "e8d80f77c08be69567840f15b77ab9c2dc01565409b4128858728df33478dafe",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Or maybe if people are ok with it being public, we just change our defaults."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If exports is used to generate import maps, maybe package.json shouldn't be available."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe we want to introduce a top-level resolve module."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Maybe a getPackageMetadata."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Maybe's there's a field in package.json to enable the heuristic?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: We need to make it as good as possible then merge it in behind a flag to get feedback."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: User research may be good - but biased responses to \"do you want exports for CommonJS if it works X% of the time?\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: Let's study guy's PR."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Releasing under an experimental flag seems worth exploring."
+      },
+      {
+       "kind": "decision",
+       "quote": "If so, let's do it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "RP: Do we have many people complaining about lack of named exports for CJS?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Combined with auto-extension flags, maybe that gives you the webpack experience as an opt-in mode."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Or maybe if people are ok with it being public, we just change our defaults."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If exports is used to generate import maps, maybe package.json shouldn't be available."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe we want to introduce a top-level resolve module."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Maybe a getPackageMetadata."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Maybe's there's a field in package.json to enable the heuristic?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: We need to make it as good as possible then merge it in behind a flag to get feedback."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: User research may be good - but biased responses to \"do you want exports for CommonJS if it works X% of the time?\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: Let's study guy's PR."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Releasing under an experimental flag seems worth exploring."
+      },
+      {
+       "kind": "decision",
+       "quote": "If so, let's do it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Combined with auto-extension flags, maybe that gives you the webpack experience as an opt-in mode."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Or maybe if people are ok with it being public, we just change our defaults."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If exports is used to generate import maps, maybe package.json shouldn't be available."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe we want to introduce a top-level resolve module."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Maybe a getPackageMetadata."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Maybe's there's a field in package.json to enable the heuristic?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: We need to make it as good as possible then merge it in behind a flag to get feedback."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: User research may be good - but biased responses to \"do you want exports for CommonJS if it works X% of the time?\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: Let's study guy's PR."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Releasing under an experimental flag seems worth exploring."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Combined with auto-extension flags, maybe that gives you the webpack experience as an opt-in mode."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "nodejs-modules-2020-08-12.md",
+     "inputSha256": "1d605d76b63c7c80d307dec630f46b002b6172737c82cb3f63ae46d51bac2e25",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "No PR yet, but it seems like 3 is a likely route (module.getPackageRoot()?)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Perhaps a opt-out via setting it to \"undefined\" in the JSON would work."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JKS: Making an API to get the package root is useful one way or another."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Unclear if we can get consensus on this."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Suggestion to only have criteria to detect transpiled modules to get 90+% case needed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Are we still defining the criteria about what users expect / esModules check."
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBD: *lack of clarity on if it is 99% or 81% accuracy*."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MBS: maybe we can ignore all modules lacking esModule."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "No PR yet, but it seems like 3 is a likely route (module.getPackageRoot()?)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Perhaps a opt-out via setting it to \"undefined\" in the JSON would work."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Suggestion to only have criteria to detect transpiled modules to get 90+% case needed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Are we still defining the criteria about what users expect / esModules check."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MBS: maybe we can ignore all modules lacking esModule."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "No PR yet, but it seems like 3 is a likely route (module.getPackageRoot()?)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Perhaps a opt-out via setting it to \"undefined\" in the JSON would work."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Suggestion to only have criteria to detect transpiled modules to get 90+% case needed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Are we still defining the criteria about what users expect / esModules check."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MBS: maybe we can ignore all modules lacking esModule."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "rust-lang-team-2022-03-15.md",
+     "inputSha256": "3189bb123fb3001078ca659682d5803c186832d8386f4cd7714ff6c07f518bc2",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: How many traits do you think would be potentially GAT-ified?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "simulacrum: Right, general guidance, is it a good default to start using GATs immediately?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Anyone feel we *shouldn't* do it?"
+      },
+      {
+       "kind": "decision",
+       "quote": "pnkfelix: I'll second it!"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: has there been significant discussion?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: Would be useful to see concerns that have been raised"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: Does it support bounds or where clauses?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we support using `'a` there to reference the parent lifetime?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we still want the for syntax in order to be explicit even if in the future we'd prefer to be able to automatically handle it?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "lokathor: could we introduce elision later on?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I think given all this it's ok to move forward with `for`, even if this is not the \"ultimate syntax\""
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: how hard do people think the temporary lifetime stuff is?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we have a specific test case with what we are trying to fix?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Does this need further discussion?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Any objections to marking as \"ready to stabilize\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: One question is about precedence of `+`:"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: suggestion: please specify both variants, in terms of what desired precedence is intended."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: what I wanted form this meeting was agreement to go with \"Require disambiguation\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: don't have a strong opinion, but would like to reach a decision, maybe Josh you'd like to move to close?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: should I untag compiler first?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "pnkfelix: I'll second it!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: Would be useful to see concerns that have been raised"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we still want the for syntax in order to be explicit even if in the future we'd prefer to be able to automatically handle it?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think given all this it's ok to move forward with `for`, even if this is not the \"ultimate syntax\""
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: how hard do people think the temporary lifetime stuff is?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Any objections to marking as \"ready to stabilize\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: suggestion: please specify both variants, in terms of what desired precedence is intended."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: what I wanted form this meeting was agreement to go with \"Require disambiguation\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: don't have a strong opinion, but would like to reach a decision, maybe Josh you'd like to move to close?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: Would be useful to see concerns that have been raised"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: do we still want the for syntax in order to be explicit even if in the future we'd prefer to be able to automatically handle it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: how hard do people think the temporary lifetime stuff is?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Any objections to marking as \"ready to stabilize\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: suggestion: please specify both variants, in terms of what desired precedence is intended."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: what I wanted form this meeting was agreement to go with \"Require disambiguation\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: don't have a strong opinion, but would like to reach a decision, maybe Josh you'd like to move to close?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "rust-lang-team-2022-05-10.md",
+     "inputSha256": "9065638d4f3b0b72e75e7dd4cf0e212acf248f945a1cafa6645e534ff52152d7",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "A liaison need not wait for FCP but should write a issue that describes scope as they see it, open questions, etc"
+      },
+      {
+       "kind": "proposal",
+       "quote": "note that this is slightly out of sync with tooling and existing documentation <-- should update!"
+      },
+      {
+       "kind": "decision",
+       "quote": "In particular, reframing from an overly solution-oriented proposal to a more \"problem space\"-oriented framing is often appropriate, as well as summarizing key constraints or comments made"
+      },
+      {
+       "kind": "decision",
+       "quote": "Liaisons should feel free to do that"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Eventually should have an auto-reminder on issues"
+      },
+      {
+       "kind": "open_question",
+       "quote": "We never added the \"extra unstable\" feature flag, right?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: I want to add yeet!"
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: yeet is in!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: there was a bunch of conversation about this on Zulip, maybe we can make progress?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I feel like I want to have more of a vision doc: what problems are we solving, what is the experience we're shooting for, and not so much specific proposals."
+      },
+      {
+       "kind": "open_question",
+       "quote": "It seems like it'd be easy to do but do we even want to encourage it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: sort of where I'm at, if/when we decide we want it, we can add it?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: I think spelling that out when we close it makes sense."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: the syntax looks reasonable, so it's more \"are we ready to have this\"."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe answer \"if this is happening it should happen under existing project group\", and thus doesn't need a separate lang initiative."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I would say that the existing group has the ability to add this as an experimental thing."
+      },
+      {
+       "kind": "decision",
+       "quote": "Agree we shouldn't say \"go tell this group you're going to go do this under their purview\", but if we say \"when existing group is confident in the semantics we've defined, then if they wish to add this, they can do that\", but maybe at that point they"
+      },
+      {
+       "kind": "decision",
+       "quote": "re-assigned to pnkfelix"
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "A liaison need not wait for FCP but should write a issue that describes scope as they see it, open questions, etc"
+      },
+      {
+       "kind": "decision",
+       "quote": "In particular, reframing from an overly solution-oriented proposal to a more \"problem space\"-oriented framing is often appropriate, as well as summarizing key constraints or comments made"
+      },
+      {
+       "kind": "decision",
+       "quote": "Liaisons should feel free to do that"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Eventually should have an auto-reminder on issues"
+      },
+      {
+       "kind": "open_question",
+       "quote": "We never added the \"extra unstable\" feature flag, right?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: I want to add yeet!"
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: yeet is in!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: there was a bunch of conversation about this on Zulip, maybe we can make progress?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I feel like I want to have more of a vision doc: what problems are we solving, what is the experience we're shooting for, and not so much specific proposals."
+      },
+      {
+       "kind": "open_question",
+       "quote": "It seems like it'd be easy to do but do we even want to encourage it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: sort of where I'm at, if/when we decide we want it, we can add it?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: I think spelling that out when we close it makes sense."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: the syntax looks reasonable, so it's more \"are we ready to have this\"."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe answer \"if this is happening it should happen under existing project group\", and thus doesn't need a separate lang initiative."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I would say that the existing group has the ability to add this as an experimental thing."
+      },
+      {
+       "kind": "decision",
+       "quote": "Agree we shouldn't say \"go tell this group you're going to go do this under their purview\", but if we say \"when existing group is confident in the semantics we've defined, then if they wish to add this, they can do that\", but maybe at that point they"
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "A liaison need not wait for FCP but should write a issue that describes scope as they see it, open questions, etc"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Eventually should have an auto-reminder on issues"
+      },
+      {
+       "kind": "open_question",
+       "quote": "We never added the \"extra unstable\" feature flag, right?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: I want to add yeet!"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: there was a bunch of conversation about this on Zulip, maybe we can make progress?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I feel like I want to have more of a vision doc: what problems are we solving, what is the experience we're shooting for, and not so much specific proposals."
+      },
+      {
+       "kind": "open_question",
+       "quote": "It seems like it'd be easy to do but do we even want to encourage it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: sort of where I'm at, if/when we decide we want it, we can add it?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: I think spelling that out when we close it makes sense."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: the syntax looks reasonable, so it's more \"are we ready to have this\"."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe answer \"if this is happening it should happen under existing project group\", and thus doesn't need a separate lang initiative."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I would say that the existing group has the ability to add this as an experimental thing."
+      },
+      {
+       "kind": "decision",
+       "quote": "Agree we shouldn't say \"go tell this group you're going to go do this under their purview\", but if we say \"when existing group is confident in the semantics we've defined, then if they wish to add this, they can do that\", but maybe at that point they"
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "rust-lang-team-2022-05-31.md",
+     "inputSha256": "ee352a09a06537999df0e97826345a0221e861f9d71e8c1da00e009dcefc9080",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Josh points out that the main use-case for this feature is for conditionalizing on accessibilty from *other crates*, so we would be happy if this feature simply errored out with \"not supported\" if you tried to apply it to something in the current crate."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CAD97 pointed out that josh themself got the syntax wrong when interacting on issue; this gave them pause: Is this a sign that the syntax is itself overly confusing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: could support both options"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: for now I would suggest changing to requiring `$var` now and not try to accept the other."
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: do we think we (subset of T-lang) can actually make a decision in *this* meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "or should we raise a concern and resolve the matter asynchronously?"
+      },
+      {
+       "kind": "decision",
+       "quote": "josh: if being conservative in this case is as simple as PR 97295, then I'm going to register that my concern is indeed blocking on landing PR #97295 first."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Josh points out that the main use-case for this feature is for conditionalizing on accessibilty from *other crates*, so we would be happy if this feature simply errored out with \"not supported\" if you tried to apply it to something in the current crate."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CAD97 pointed out that josh themself got the syntax wrong when interacting on issue; this gave them pause: Is this a sign that the syntax is itself overly confusing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: could support both options"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: for now I would suggest changing to requiring `$var` now and not try to accept the other."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Josh points out that the main use-case for this feature is for conditionalizing on accessibilty from *other crates*, so we would be happy if this feature simply errored out with \"not supported\" if you tried to apply it to something in the current crate."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CAD97 pointed out that josh themself got the syntax wrong when interacting on issue; this gave them pause: Is this a sign that the syntax is itself overly confusing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: could support both options"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: for now I would suggest changing to requiring `$var` now and not try to accept the other."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "dev3",
+     "file": "rust-lang-team-2022-06-28.md",
+     "inputSha256": "ea51e57419aaee70358e5de3ae8a31f1d6610cb62d62041a77d65fd666614fd8",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "In other words, when you ignore async functions, RPITIT, and other such features: are GATs still worthwhile?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Depending on how people feel, we can decide whether we want to have a discussion meeting etc"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I think having a general policy is a great idea, but it'd probably be good to start by considering the GCC Rust question *specifically*, since that's a simpler problem."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: is there a clear proposal here?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "How will we remember what we've decided?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think it's all contained in the edits of the comments, and I think we should decide on the basis of what's written in the PR."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis and joshtriplett: why would you want to coerce rather than convert?"
+      },
+      {
+       "kind": "decision",
+       "quote": "pnkfelix is liaison and we wanted to ask him to stabilize, leave it nominated."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "In other words, when you ignore async functions, RPITIT, and other such features: are GATs still worthwhile?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I think having a general policy is a great idea, but it'd probably be good to start by considering the GCC Rust question *specifically*, since that's a simpler problem."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: is there a clear proposal here?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think it's all contained in the edits of the comments, and I think we should decide on the basis of what's written in the PR."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "In other words, when you ignore async functions, RPITIT, and other such features: are GATs still worthwhile?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I think having a general policy is a great idea, but it'd probably be good to start by considering the GCC Rust question *specifically*, since that's a simpler problem."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: is there a clear proposal here?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think it's all contained in the edits of the comments, and I think we should decide on the basis of what's written in the PR."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "nodejs-modules-2020-02-26.md",
+     "inputSha256": "6821b9edbd9ec8acda2c5e03221ad19a364c7c7d8bf55c93c107da81c9a93495",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "When are people comfortable removing them?"
+      },
+      {
+       "kind": "decision",
+       "quote": "So let's remove on 13, wait a bit before backporint."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is it worth it?"
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Start a new issue thread for removing the overall ES modules warning."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JK: Having a PR open for it would be good."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Talk about it next meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Are we going to backport the conditional exports and self-references warning removal to Node 12?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a separate issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If we sketch out timelines, worst vs best, when does Node 10 go out of scope."
+      },
+      {
+       "kind": "open_question",
+       "quote": "We need to decide."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Block this PR on bootstrap/attentuation code on stuff that could be passed into require, or can we move forward even though loaders cannot do attentuation and need a second flag."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Does anyone want to take the time to draft a charter?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Keep it open?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to chartering?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to closing the issue?"
+      },
+      {
+       "kind": "decision",
+       "quote": "JH: Keep it open."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe at some point we just close the issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Keep the label?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Objections to removing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GBB: Please open an issue with the specific issue."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "When are people comfortable removing them?"
+      },
+      {
+       "kind": "decision",
+       "quote": "So let's remove on 13, wait a bit before backporint."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Start a new issue thread for removing the overall ES modules warning."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JK: Having a PR open for it would be good."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Talk about it next meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Are we going to backport the conditional exports and self-references warning removal to Node 12?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a separate issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If we sketch out timelines, worst vs best, when does Node 10 go out of scope."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Block this PR on bootstrap/attentuation code on stuff that could be passed into require, or can we move forward even though loaders cannot do attentuation and need a second flag."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to chartering?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe at some point we just close the issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Keep the label?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Objections to removing?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "When are people comfortable removing them?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "So let's remove on 13, wait a bit before backporint."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Start a new issue thread for removing the overall ES modules warning."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JK: Having a PR open for it would be good."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Talk about it next meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBB: Are we going to backport the conditional exports and self-references warning removal to Node 12?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a separate issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If we sketch out timelines, worst vs best, when does Node 10 go out of scope."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Block this PR on bootstrap/attentuation code on stuff that could be passed into require, or can we move forward even though loaders cannot do attentuation and need a second flag."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Keep it open?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to chartering?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Maybe at some point we just close the issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Keep the label?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Objections to removing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GBB: Please open an issue with the specific issue."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "nodejs-modules-2020-04-22.md",
+     "inputSha256": "e2ed9a2b2ad28f84c1b8bfe451749540c6611612d57c534060ba3dc1be6f87f7",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "We chose new ecosystem patterns for \"type\": \"module\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Are conditional exports set in stone at app launch - or change later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want the conditions to be static or incorporate statements?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "So define a path to concensus or close it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Does it need more discussion?"
+      },
+      {
+       "kind": "decision",
+       "quote": "Let's block it on use-case constraints being unclear."
+      },
+      {
+       "kind": "decision",
+       "quote": "BF: Just do it."
+      },
+      {
+       "kind": "decision",
+       "quote": "Sounds fine."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a recommendation to float this PR."
+      },
+      {
+       "kind": "decision",
+       "quote": "JHB: Then let's do that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Could we get consensus to say we will never do this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: So maybe this does not need to exist, because we might not even need the mechanism."
+      },
+      {
+       "kind": "decision",
+       "quote": "Therefore this PR should never exist."
+      },
+      {
+       "kind": "decision",
+       "quote": "BF: I can close it out."
+      },
+      {
+       "kind": "decision",
+       "quote": "We can close the PR and say we have no intent to change the default in the foreseeable future."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If we got consensus, could we add it in semver minor?"
+      },
+      {
+       "kind": "decision",
+       "quote": "BF: Sounds ok."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd like to land in a Stable (non-LTS) branch for people to play with"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to backport and we are ok with breaking, we can discuss it."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "Are conditional exports set in stone at app launch - or change later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want the conditions to be static or incorporate statements?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "So define a path to concensus or close it."
+      },
+      {
+       "kind": "decision",
+       "quote": "Let's block it on use-case constraints being unclear."
+      },
+      {
+       "kind": "decision",
+       "quote": "Sounds fine."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a recommendation to float this PR."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Could we get consensus to say we will never do this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: So maybe this does not need to exist, because we might not even need the mechanism."
+      },
+      {
+       "kind": "decision",
+       "quote": "Therefore this PR should never exist."
+      },
+      {
+       "kind": "decision",
+       "quote": "We can close the PR and say we have no intent to change the default in the foreseeable future."
+      },
+      {
+       "kind": "decision",
+       "quote": "BF: Sounds ok."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd like to land in a Stable (non-LTS) branch for people to play with"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to backport and we are ok with breaking, we can discuss it."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "Are conditional exports set in stone at app launch - or change later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want the conditions to be static or incorporate statements?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "So define a path to concensus or close it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Does it need more discussion?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Let's block it on use-case constraints being unclear."
+      },
+      {
+       "kind": "proposal",
+       "quote": "BF: Just do it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can make a recommendation to float this PR."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Could we get consensus to say we will never do this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: So maybe this does not need to exist, because we might not even need the mechanism."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can close the PR and say we have no intent to change the default in the foreseeable future."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If we got consensus, could we add it in semver minor?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to backport and we are ok with breaking, we can discuss it."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "nodejs-modules-2020-05-20.md",
+     "inputSha256": "3a07697052985dc5783b976c717f21d4b4768151a939e6ba8e0141f8618db14d",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "Would like to decide this soon."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Better to settle it before the labour goes in."
+      },
+      {
+       "kind": "open_question",
+       "quote": "How can we show we're not making it worse?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I think we need Gus to speak to move this forwards."
+      },
+      {
+       "kind": "decision",
+       "quote": "GB: Yes, we can be additive."
+      },
+      {
+       "kind": "decision",
+       "quote": "The grammar must be backwards compatible."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would be in favour of scoping it to Babel/webpack output only."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: I want to know what the proposal's impact will be."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd rather not scope this to Babel."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JH: Seems better to have a clear boundary."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: It feels a bit premature for us to unflag this whilst a standard is being discussed about `import.meta` that is shared across environments."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to say it is node-specific, maybe call it `import.meta.node.resolve`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "GBB: Could we ship this unflagged as `importResolveUrlFromModule` utility function."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then if standardized later we add it to `import.meta`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can ask those few tool writers to adopt the new resolution feature in the interest of the vast majority of users."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Better to settle it before the labour goes in."
+      },
+      {
+       "kind": "open_question",
+       "quote": "How can we show we're not making it worse?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would be in favour of scoping it to Babel/webpack output only."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd rather not scope this to Babel."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JH: Seems better to have a clear boundary."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: It feels a bit premature for us to unflag this whilst a standard is being discussed about `import.meta` that is shared across environments."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to say it is node-specific, maybe call it `import.meta.node.resolve`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "GBB: Could we ship this unflagged as `importResolveUrlFromModule` utility function."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then if standardized later we add it to `import.meta`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can ask those few tool writers to adopt the new resolution feature in the interest of the vast majority of users."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Better to settle it before the labour goes in."
+      },
+      {
+       "kind": "open_question",
+       "quote": "How can we show we're not making it worse?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I think we need Gus to speak to move this forwards."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would be in favour of scoping it to Babel/webpack output only."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'd rather not scope this to Babel."
+      },
+      {
+       "kind": "proposal",
+       "quote": "JH: Seems better to have a clear boundary."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: It feels a bit premature for us to unflag this whilst a standard is being discussed about `import.meta` that is shared across environments."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want to say it is node-specific, maybe call it `import.meta.node.resolve`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "GBB: Could we ship this unflagged as `importResolveUrlFromModule` utility function."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then if standardized later we add it to `import.meta`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "We can ask those few tool writers to adopt the new resolution feature in the interest of the vast majority of users."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "nodejs-modules-2020-07-29.md",
+     "inputSha256": "598badae67fa24e5f5a54420a1bfb0ee539bcf1f513a60a970a9a5e06a669977",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "Jordan: Clarification: Does PR change nodejs to node?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Which direction would be align?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Would prefer `node:` if we align."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Could support both like we did with `getFormat`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Myles: Would like to make sure major refactorings don\u2019t interfere with backporting to 12 and 14."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Myles: General question about what we want to backport, may want to delay big refactoring until important features landed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Question about `transformSource` relationship with `getSource` change."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any further thoughts on proposed solutions and moving forward with doc updates?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: One example is that it _should_ have full coverage for babel-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Wes: Should be the same coverage for TypeScript-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Maybe it\u2019s okay to \u201cdeclare\u201d all TS or babel generated sources as 100% because we know it covers their patterns."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Shouldn\u2019t be necessary to get to 100%, Gus should be okay with realistic but high coverage."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Jan: Would it maybe be good to put aggressive bailing on the table so that partially correct results aren\u2019t as much of a risk?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be possible to get \u201c100% of targeted exports\u201d by detecting transpiled output that can be clearly identified."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be an argument to focus on transpiled code and actively ignore hand-written code."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to allow users to append extensions so they can use prefix matches but still write extension-less specifiers?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we can find a way to make extensionless work, would be in favor."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Like the idea of \u201ctemplates\u201d or something else that\u2019s more expressive."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Jan: Active error for path vs wildcard?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Jordan: Not sure if we want to tie ourselves down by import map spec, may choose to pick dev ergonomics and accept heavier conversion cost to import map."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "Jordan: Clarification: Does PR change nodejs to node?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Which direction would be align?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Would prefer `node:` if we align."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Could support both like we did with `getFormat`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Myles: Would like to make sure major refactorings don\u2019t interfere with backporting to 12 and 14."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Myles: General question about what we want to backport, may want to delay big refactoring until important features landed."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: One example is that it _should_ have full coverage for babel-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Wes: Should be the same coverage for TypeScript-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Maybe it\u2019s okay to \u201cdeclare\u201d all TS or babel generated sources as 100% because we know it covers their patterns."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Shouldn\u2019t be necessary to get to 100%, Gus should be okay with realistic but high coverage."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Jan: Would it maybe be good to put aggressive bailing on the table so that partially correct results aren\u2019t as much of a risk?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be possible to get \u201c100% of targeted exports\u201d by detecting transpiled output that can be clearly identified."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be an argument to focus on transpiled code and actively ignore hand-written code."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to allow users to append extensions so they can use prefix matches but still write extension-less specifiers?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we can find a way to make extensionless work, would be in favor."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Like the idea of \u201ctemplates\u201d or something else that\u2019s more expressive."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Jan: Active error for path vs wildcard?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Jordan: Not sure if we want to tie ourselves down by import map spec, may choose to pick dev ergonomics and accept heavier conversion cost to import map."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "Jordan: Clarification: Does PR change nodejs to node?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Which direction would be align?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Would prefer `node:` if we align."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Could support both like we did with `getFormat`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Myles: Would like to make sure major refactorings don\u2019t interfere with backporting to 12 and 14."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Myles: General question about what we want to backport, may want to delay big refactoring until important features landed."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: One example is that it _should_ have full coverage for babel-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Wes: Should be the same coverage for TypeScript-generated outputs."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Maybe it\u2019s okay to \u201cdeclare\u201d all TS or babel generated sources as 100% because we know it covers their patterns."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Geoffrey: Shouldn\u2019t be necessary to get to 100%, Gus should be okay with realistic but high coverage."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Jan: Would it maybe be good to put aggressive bailing on the table so that partially correct results aren\u2019t as much of a risk?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be possible to get \u201c100% of targeted exports\u201d by detecting transpiled output that can be clearly identified."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Guy: May be an argument to focus on transpiled code and actively ignore hand-written code."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to allow users to append extensions so they can use prefix matches but still write extension-less specifiers?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we can find a way to make extensionless work, would be in favor."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Bradley: Like the idea of \u201ctemplates\u201d or something else that\u2019s more expressive."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Jan: Active error for path vs wildcard?"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "rust-lang-team-2022-03-08.md",
+     "inputSha256": "1518cb7a207e58c5f2986cf6103e715b1a9231ef0f17b360345c464056869e69",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: is the next step here an RFC?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: sounds to me like if goal is to declare \"this will be the case from now going forward\" and \"undoing a previous decision\" that an RFC sounds appropriate"
+      },
+      {
+       "kind": "proposal",
+       "quote": "But given that this went through an RFC I think we need at least a minimal RFC."
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: would that RFC say \"it's defined as `ptraddr_t`, which on all major architectures is `uintptr_t` etc?\""
+      },
+      {
+       "kind": "open_question",
+       "quote": "Two reasonable paths:"
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: if this is an RFC saying \"we're thinking of doing this in the future\" does that really need an RFC?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "The question is do we break one or both of those or declare them to be correct."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: the idea is in order to give people more confidence that what they are doing is correct, or decide that it is actively wrong, we need to make a decision about what we might allow in the future, or what we commit to not allowing in the future."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I think we'd get value about deciding to commit to having `usize`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: This seems like a case where the mythical portability lint could help."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Would love to see the `where Target: xyz` proposal move forwards, with a lang change to allow declaring that requirement for a crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: it seems like we are driving towards a proposal for a \"portability lint 2.0\" that has this as an example use case, I'd be happy if we closed this proposal in favor of a slightly broader proposal driven by mara/josh and with these folks as stakeholders."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm proposes a wild idea: what would it take for the C FFI types to be newtypes instead of aliases?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: agreed, some minimal declarations to give folks confidence, and saying we plan to definitely resolve via portability, would be ideal"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: a lot of unknowns, we'd need a concrete proposal."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: let's also think about general guidelines for how to assess these kinds of questions, since they come up semi-regularly"
+      },
+      {
+       "kind": "decision",
+       "quote": "Close, deferring."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: how confident are we that we can always do it later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: not opposed to removing semicolon, but want to know if it's blocking..."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: how would that even work?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: sounds to me like if goal is to declare \"this will be the case from now going forward\" and \"undoing a previous decision\" that an RFC sounds appropriate"
+      },
+      {
+       "kind": "proposal",
+       "quote": "But given that this went through an RFC I think we need at least a minimal RFC."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: if this is an RFC saying \"we're thinking of doing this in the future\" does that really need an RFC?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "The question is do we break one or both of those or declare them to be correct."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I think we'd get value about deciding to commit to having `usize`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: This seems like a case where the mythical portability lint could help."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Would love to see the `where Target: xyz` proposal move forwards, with a lang change to allow declaring that requirement for a crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: it seems like we are driving towards a proposal for a \"portability lint 2.0\" that has this as an example use case, I'd be happy if we closed this proposal in favor of a slightly broader proposal driven by mara/josh and with these folks as stakeholders."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm proposes a wild idea: what would it take for the C FFI types to be newtypes instead of aliases?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: agreed, some minimal declarations to give folks confidence, and saying we plan to definitely resolve via portability, would be ideal"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: let's also think about general guidelines for how to assess these kinds of questions, since they come up semi-regularly"
+      },
+      {
+       "kind": "decision",
+       "quote": "Close, deferring."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: sounds to me like if goal is to declare \"this will be the case from now going forward\" and \"undoing a previous decision\" that an RFC sounds appropriate"
+      },
+      {
+       "kind": "proposal",
+       "quote": "But given that this went through an RFC I think we need at least a minimal RFC."
+      },
+      {
+       "kind": "open_question",
+       "quote": "scottmcm: if this is an RFC saying \"we're thinking of doing this in the future\" does that really need an RFC?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "The question is do we break one or both of those or declare them to be correct."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: the idea is in order to give people more confidence that what they are doing is correct, or decide that it is actively wrong, we need to make a decision about what we might allow in the future, or what we commit to not allowing in the future."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I think we'd get value about deciding to commit to having `usize`."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: This seems like a case where the mythical portability lint could help."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Would love to see the `where Target: xyz` proposal move forwards, with a lang change to allow declaring that requirement for a crate."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: it seems like we are driving towards a proposal for a \"portability lint 2.0\" that has this as an example use case, I'd be happy if we closed this proposal in favor of a slightly broader proposal driven by mara/josh and with these folks as stakeholders."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm proposes a wild idea: what would it take for the C FFI types to be newtypes instead of aliases?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: agreed, some minimal declarations to give folks confidence, and saying we plan to definitely resolve via portability, would be ideal"
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: a lot of unknowns, we'd need a concrete proposal."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: let's also think about general guidelines for how to assess these kinds of questions, since they come up semi-regularly"
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "rust-lang-team-2022-03-22.md",
+     "inputSha256": "80de9d4c3c4766025fdbed1c2976f227abf27d70fc5ee7559737487e658d0eb7",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Or are there substantial concerns to raise before FCP?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe replace this page with the blog post :)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: Or just delete that page in favor of the roadmap"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Only real question is whether there is any value in having a sync meeting to discuss it, or just say \"no, we'll either async review it\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: OK-- well, is there value in a forced reading?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: Are you suggesting we should ensure all 5 boxes are checked?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I'd rather not block on a synchronous meeting."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Where should it be chartered?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Who else might be interested?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: ok, we've settled (a) and (b), scottmcm, you had a hand up earlier?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Getting questions answered before a full draft is not a bad thing -- I wonder if we might have a team for that --"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: One question is if we feel an RFC is needed."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Is this insta-stable?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There was a proposal that we do the same, allow parsing things like fastcall on 64-bit windows and just ignore it and pass it through like the windows compiler would."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If it's a decision for convenience of new code, we should consider that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Question being raised then: is this proposal to permit *just* an ABI, or does it permit other things?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: Question is whether you can have other things after `extern` besides ABI and `fn` -- if parser allows other things after extern, that does change the story."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Does this already work?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: ok, so if there's an established way to do this, then would it make sense to say \"that is the solution rather than filling in a random token in this particular place\"."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Or are there substantial concerns to raise before FCP?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe replace this page with the blog post :)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: Or just delete that page in favor of the roadmap"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Only real question is whether there is any value in having a sync meeting to discuss it, or just say \"no, we'll either async review it\"."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: I'd rather not block on a synchronous meeting."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: ok, we've settled (a) and (b), scottmcm, you had a hand up earlier?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Getting questions answered before a full draft is not a bad thing -- I wonder if we might have a team for that --"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There was a proposal that we do the same, allow parsing things like fastcall on 64-bit windows and just ignore it and pass it through like the windows compiler would."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If it's a decision for convenience of new code, we should consider that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Question being raised then: is this proposal to permit *just* an ABI, or does it permit other things?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: Question is whether you can have other things after `extern` besides ABI and `fn` -- if parser allows other things after extern, that does change the story."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: ok, so if there's an established way to do this, then would it make sense to say \"that is the solution rather than filling in a random token in this particular place\"."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: Or are there substantial concerns to raise before FCP?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: maybe replace this page with the blog post :)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: Or just delete that page in favor of the roadmap"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Only real question is whether there is any value in having a sync meeting to discuss it, or just say \"no, we'll either async review it\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: ok, we've settled (a) and (b), scottmcm, you had a hand up earlier?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: Getting questions answered before a full draft is not a bad thing -- I wonder if we might have a team for that --"
+      },
+      {
+       "kind": "proposal",
+       "quote": "There was a proposal that we do the same, allow parsing things like fastcall on 64-bit windows and just ignore it and pass it through like the windows compiler would."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If it's a decision for convenience of new code, we should consider that."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Question being raised then: is this proposal to permit *just* an ABI, or does it permit other things?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: Question is whether you can have other things after `extern` besides ABI and `fn` -- if parser allows other things after extern, that does change the story."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: ok, so if there's an established way to do this, then would it make sense to say \"that is the solution rather than filling in a random token in this particular place\"."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "rust-lang-team-2022-05-17.md",
+     "inputSha256": "3367a485e48b47a9d0ff915fc6b313102ff25e672738c2eeca5be6fc659c3718",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any concerns from @rust-lang/lang about closing this?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is this a concern, the exposure of this use of that attribute in a public API"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Felix: Just to confirm: this attribute name is not exposed in any way?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: If its just an optimization and people should not be relying on it, then we should take this attribute *off*."
+      },
+      {
+       "kind": "decision",
+       "quote": "revert that part of the change and then have separate PR re-adding it) consensus: We will file a separate issue specifically about this and apply a T-lang FCP on that new issue."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Josh: We wanted to double-check interpretation of the crater run Mara: in all cases that are breaking, we already warn Josh: Were all the warnings about the mutable borrow reservation confict?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: This one, I think Mara: It would be nice for NLL to be stable this cycle; scoped-threads are blocked on it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Josh: I believe #96331 is the main current blocking concern: knowing whether that issue represents expected behavior or not."
+      },
+      {
+       "kind": "decision",
+       "quote": "Everybody felt this was a clear bug fix, so moving to merge."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Josh: Any objections to a merge now?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any concerns from @rust-lang/lang about closing this?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Is this a concern, the exposure of this use of that attribute in a public API"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: If its just an optimization and people should not be relying on it, then we should take this attribute *off*."
+      },
+      {
+       "kind": "decision",
+       "quote": "revert that part of the change and then have separate PR re-adding it) consensus: We will file a separate issue specifically about this and apply a T-lang FCP on that new issue."
+      },
+      {
+       "kind": "decision",
+       "quote": "Everybody felt this was a clear bug fix, so moving to merge."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any concerns from @rust-lang/lang about closing this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: If its just an optimization and people should not be relying on it, then we should take this attribute *off*."
+      },
+      {
+       "kind": "decision",
+       "quote": "revert that part of the change and then have separate PR re-adding it) consensus: We will file a separate issue specifically about this and apply a T-lang FCP on that new issue."
+      },
+      {
+       "kind": "decision",
+       "quote": "Everybody felt this was a clear bug fix, so moving to merge."
+      }
+     ]
+    },
+    {
+     "run": "strict-dev-1",
+     "set": "fresh3",
+     "file": "rust-lang-team-2022-06-14.md",
+     "inputSha256": "7a38fae2fd526588edcdfd737ca1ffd13ad9e145d05719ee0f73a19a4a96caeb",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Initial proposal was `#[sealed]` but an alternative syntax proposal was `pub(impl in self)`, which seems kind of appealing."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Can you remove sealed and have it be a non-breaking change?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "So we'd have to decide whether we ever want this to affect coherence, or not."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Personally I'd say \"no\", but that's a question we have to settle prior to stabilizing the initial feature."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Niko: Who would serve as liaison?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Niko: So scope is beyond Rust having a stable ABI to include interoperability between Rust and other languages with similar concepts?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Who has bandwidth to sign off and approve?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Scott: Why tuples?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Why not `ManuallyDrop`?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Probably worth getting Ralf's comment on why arrays are considering tricky -- what is it that makes them?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Scott: I guess when I see arrays, I think, why can't I do that?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel like having a rule is good but we can treat some elements as a FIXME."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: I think we can figure out arrays -- i.e., if the length is known to be X, why not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Looking at the diff, my brain thinks \"why not just add the case\"?"
+      },
+      {
+       "kind": "decision",
+       "quote": "Niko: Yeah, but it seems like if Ralf didn't write the code, that's ok, we can leave it for later-- still, I think we can ignore the array length entirely, that's a good point (could always add zero-length arrays later)."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Switch the default?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Specific proposal is not removing support for panic=unwind, nor is it about stabilization, the only proposal is \"do we want to switch the default behavior to abort on panic in drop\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel we need an RFC."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "Can you remove sealed and have it be a non-breaking change?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "So we'd have to decide whether we ever want this to affect coherence, or not."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Scott: Why tuples?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Probably worth getting Ralf's comment on why arrays are considering tricky -- what is it that makes them?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel like having a rule is good but we can treat some elements as a FIXME."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: I think we can figure out arrays -- i.e., if the length is known to be X, why not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Specific proposal is not removing support for panic=unwind, nor is it about stabilization, the only proposal is \"do we want to switch the default behavior to abort on panic in drop\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel we need an RFC."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "Initial proposal was `#[sealed]` but an alternative syntax proposal was `pub(impl in self)`, which seems kind of appealing."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Can you remove sealed and have it be a non-breaking change?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "So we'd have to decide whether we ever want this to affect coherence, or not."
+      },
+      {
+       "kind": "open_question",
+       "quote": "I think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Probably worth getting Ralf's comment on why arrays are considering tricky -- what is it that makes them?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel like having a rule is good but we can treat some elements as a FIXME."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Scott: I think we can figure out arrays -- i.e., if the length is known to be X, why not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Looking at the diff, my brain thinks \"why not just add the case\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Specific proposal is not removing support for panic=unwind, nor is it about stabilization, the only proposal is \"do we want to switch the default behavior to abort on panic in drop\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I feel we need an RFC."
+      }
+     ]
+    }
+   ],
+   "note": "Strict check developed on these tuning sets (6 Dec 2026). One page (dev2 rust-lang-team-2022-09-27) failed with an unreadable AI reply and was run again alone; that rerun replaces it."
+  },
+  {
+   "id": "strict-fresh4",
+   "sets": [
+    "fresh4"
+   ],
+   "entries": [
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "nodejs-modules-2019-12-18.md",
+     "inputSha256": "96db8c9578e1350b7ee31926a959c1c3702fd3a56a9808de076ac3d1b0235fe1",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "So instead of relying on the resolver, we can give the user direct control by using object-order (defined in ES2015)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "So don\u2019t allow keys that start with numbers."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any objections to following ordering?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Even if some things re-order them, is this preferable to current magic in the resolver?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Sigil could be used as first resolution."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Could it work only if you have a direct dependency?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBO: That could have been a compromise?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: I want to say self-resolve is enabled by \u201cexports\u201d."
+      },
+      {
+       "kind": "decision",
+       "quote": "GB: Ordering - we must ban keys that begin with numbers."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I want to propose: assume conditional exports and named exports lands in January."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we don\u2019t have consensus on require(ESM) by January, I think we should unflag conditional exports so we have time to backport it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Similarly, for unflagging this the same timeline of January - potentially do this sooner."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Jan 8 is the prudent date to meet."
+      },
+      {
+       "kind": "open_question",
+       "quote": "You\u2019re suggesting it would throw here?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "WHATWG spec machinery can premark a graph as containing async to make it an early error."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or just cheat a little and unwrap the promise."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then either return the promise or throw."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or you just return a promise from require()."
+      },
+      {
+       "kind": "decision",
+       "quote": "BF: An early error seems non-objectionable."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I like the idea of failing early."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "So instead of relying on the resolver, we can give the user direct control by using object-order (defined in ES2015)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "So don\u2019t allow keys that start with numbers."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any objections to following ordering?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Sigil could be used as first resolution."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Could it work only if you have a direct dependency?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBO: That could have been a compromise?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: I want to say self-resolve is enabled by \u201cexports\u201d."
+      },
+      {
+       "kind": "decision",
+       "quote": "GB: Ordering - we must ban keys that begin with numbers."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I want to propose: assume conditional exports and named exports lands in January."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we don\u2019t have consensus on require(ESM) by January, I think we should unflag conditional exports so we have time to backport it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Similarly, for unflagging this the same timeline of January - potentially do this sooner."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Jan 8 is the prudent date to meet."
+      },
+      {
+       "kind": "proposal",
+       "quote": "WHATWG spec machinery can premark a graph as containing async to make it an early error."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or just cheat a little and unwrap the promise."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then either return the promise or throw."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or you just return a promise from require()."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "So instead of relying on the resolver, we can give the user direct control by using object-order (defined in ES2015)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "So don\u2019t allow keys that start with numbers."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any objections to following ordering?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Sigil could be used as first resolution."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Could it work only if you have a direct dependency?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GBO: That could have been a compromise?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "GB: I want to say self-resolve is enabled by \u201cexports\u201d."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I want to propose: assume conditional exports and named exports lands in January."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we don\u2019t have consensus on require(ESM) by January, I think we should unflag conditional exports so we have time to backport it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Similarly, for unflagging this the same timeline of January - potentially do this sooner."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Jan 8 is the prudent date to meet."
+      },
+      {
+       "kind": "open_question",
+       "quote": "You\u2019re suggesting it would throw here?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "WHATWG spec machinery can premark a graph as containing async to make it an early error."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or just cheat a little and unwrap the promise."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Then either return the promise or throw."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or you just return a promise from require()."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "nodejs-modules-2020-01-08.md",
+     "inputSha256": "d3bb9875a415ad3c4891dfbfa7373043099181a812e106d5772ee2f250610952",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "Node achieved consensus on this."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I am in support of landing this unflagging."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to landing this today subject to green CI?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to get consensus here to avoid back and forth meetings."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any concerns with the Wes reach out approach?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Waiting one week seems sensible."
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Ok, let's wait until next meeting for his response."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to take the leap first?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or be conservative and follow the browser."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to land."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I think this is premature to land unflagged."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Breaks in a flagged or unflagged?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we make this an experimental API on Module, that appeases my concern."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we make it a slightly lower API, it could become part of the official import.meta later."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want this PR to be blocked on all those other landable things."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want to say \"in order to land this PR, we need xyz feature\" then we raise a PR for the feature and block this PR on that PR."
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: If this PR is open for a while, does it make sense to separate out dynamicInstantiate?"
+      },
+      {
+       "kind": "decision",
+       "quote": "CF: Then let's document it that way to let people know."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Would prefer to remove it sooner or at least add a deprecation warning."
+      },
+      {
+       "kind": "open_question",
+       "quote": "What does this PR preclude?"
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "Node achieved consensus on this."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to landing this today subject to green CI?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to get consensus here to avoid back and forth meetings."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any concerns with the Wes reach out approach?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Waiting one week seems sensible."
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Ok, let's wait until next meeting for his response."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to take the leap first?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Or be conservative and follow the browser."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to land."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: I think this is premature to land unflagged."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we make this an experimental API on Module, that appeases my concern."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we make it a slightly lower API, it could become part of the official import.meta later."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want this PR to be blocked on all those other landable things."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want to say \"in order to land this PR, we need xyz feature\" then we raise a PR for the feature and block this PR on that PR."
+      },
+      {
+       "kind": "proposal",
+       "quote": "CF: Then let's document it that way to let people know."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Would prefer to remove it sooner or at least add a deprecation warning."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "decision",
+       "quote": "Node achieved consensus on this."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I am in support of landing this unflagging."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to landing this today subject to green CI?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to get consensus here to avoid back and forth meetings."
+      },
+      {
+       "kind": "open_question",
+       "quote": "MB: Any concerns with the Wes reach out approach?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Waiting one week seems sensible."
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Ok, let's wait until next meeting for his response."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to take the leap first?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "I would like to land."
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: If we make this an experimental API on Module, that appeases my concern."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we make it a slightly lower API, it could become part of the official import.meta later."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want this PR to be blocked on all those other landable things."
+      },
+      {
+       "kind": "proposal",
+       "quote": "I want to say \"in order to land this PR, we need xyz feature\" then we raise a PR for the feature and block this PR on that PR."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Would prefer to remove it sooner or at least add a deprecation warning."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "nodejs-modules-2020-01-15.md",
+     "inputSha256": "aa8eae15abcfc993d413d2b9d48aa01c6992a386711050f7ec8b1528f85ed287",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "open_question",
+       "quote": "CF: Did we decide on this direction?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If so, should we prepare / remove dynamicInstantiate?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "As specified it\u2019s not recursive, I think it should be."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any API concerns?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "MB: Want to make sure we can unflag conditional exports."
+      },
+      {
+       "kind": "open_question",
+       "quote": "WW: How closely are we working with npm, e.g."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Also interested in discussing it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "WW: Skipping to charter - are we custodians of code in core?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or also including ecosystem questions?"
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Let\u2019s punt for chartering discussion."
+      },
+      {
+       "kind": "open_question",
+       "quote": "If it lands on 13, can it be backported?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Is backporting `exports` for CommonJS to 10 something we want?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Even if showed up with a magical PR?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "WW: Could a polyfill be used?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Worked on `import()` fixes, are they going to be in 12.x backport?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GB: Is loader work part of a backport?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "JK: Will it be okay to change loader flag name during unflag in April?"
+      },
+      {
+       "kind": "decision",
+       "quote": "MB: Should be fine."
+      },
+      {
+       "kind": "decision",
+       "quote": "Need to make sure that we leave silent aliases for flags we remove."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Might be worth to accept bug reports coming out of this."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "open_question",
+       "quote": "CF: Did we decide on this direction?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If so, should we prepare / remove dynamicInstantiate?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "As specified it\u2019s not recursive, I think it should be."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Also interested in discussing it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "WW: Skipping to charter - are we custodians of code in core?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or also including ecosystem questions?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "WW: Could a polyfill be used?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Worked on `import()` fixes, are they going to be in 12.x backport?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GB: Is loader work part of a backport?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Might be worth to accept bug reports coming out of this."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "open_question",
+       "quote": "CF: Did we decide on this direction?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If so, should we prepare / remove dynamicInstantiate?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "As specified it\u2019s not recursive, I think it should be."
+      },
+      {
+       "kind": "open_question",
+       "quote": "JH: Also interested in discussing it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "WW: Skipping to charter - are we custodians of code in core?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Or also including ecosystem questions?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "WW: Could a polyfill be used?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "CF: Worked on `import()` fixes, are they going to be in 12.x backport?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "GB: Is loader work part of a backport?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Might be worth to accept bug reports coming out of this."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "nodejs-modules-2020-02-12.md",
+     "inputSha256": "8fb91b40fe3aacfac9b10845ac0b99d993648edcece72e451d34288de1bf7bc6",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "[MB] Document opt-out and make sure we warn about downsides of opt-out."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Adding explicit exports should be documented as being preferred."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] Should we remove the conditional exports warning?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] What do people think about removing the warning?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Could we make the warning depend on published vs not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Issuing the warning to authors only may be possible."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any thoughts on splitting `MODULE_NOT_FOUND` based on likely cause?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Do we expect people to switch on it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Mostly a matter of intent: Do we want people to switch on error codes?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GBB] How do warnings work in 14 around that time?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Separate topic, 14 may be a good time to do it."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GBB] Doesn\u2019t have to correlate with 14.0.0?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Maybe just move forward with this?"
+      },
+      {
+       "kind": "decision",
+       "quote": "[MB] We can make a request and unless somebody objects in a week, we can ask the TSC."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want dramatic changes, we should do it soon."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GB] Worth considering if the API that we want is breaking."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Should go back to use cases and look at requirements."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[MB] Should we remove this and roll this into loader hooks?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Would like to keep, it seems distinct enough."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "[MB] Document opt-out and make sure we warn about downsides of opt-out."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Adding explicit exports should be documented as being preferred."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] Should we remove the conditional exports warning?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] What do people think about removing the warning?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Could we make the warning depend on published vs not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Issuing the warning to authors only may be possible."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any thoughts on splitting `MODULE_NOT_FOUND` based on likely cause?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Do we expect people to switch on it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Mostly a matter of intent: Do we want people to switch on error codes?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GBB] How do warnings work in 14 around that time?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Separate topic, 14 may be a good time to do it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Maybe just move forward with this?"
+      },
+      {
+       "kind": "decision",
+       "quote": "[MB] We can make a request and unless somebody objects in a week, we can ask the TSC."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want dramatic changes, we should do it soon."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GB] Worth considering if the API that we want is breaking."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Should go back to use cases and look at requirements."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[MB] Should we remove this and roll this into loader hooks?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Would like to keep, it seems distinct enough."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "[MB] Document opt-out and make sure we warn about downsides of opt-out."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Adding explicit exports should be documented as being preferred."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] Should we remove the conditional exports warning?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GB] What do people think about removing the warning?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Could we make the warning depend on published vs not?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Issuing the warning to authors only may be possible."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any thoughts on splitting `MODULE_NOT_FOUND` based on likely cause?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Do we expect people to switch on it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[WW] Mostly a matter of intent: Do we want people to switch on error codes?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "[GBB] How do warnings work in 14 around that time?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[MB] Separate topic, 14 may be a good time to do it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GBB] Maybe just move forward with this?"
+      },
+      {
+       "kind": "decision",
+       "quote": "[MB] We can make a request and unless somebody objects in a week, we can ask the TSC."
+      },
+      {
+       "kind": "proposal",
+       "quote": "If we want dramatic changes, we should do it soon."
+      },
+      {
+       "kind": "proposal",
+       "quote": "[GB] Worth considering if the API that we want is breaking."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Should go back to use cases and look at requirements."
+      },
+      {
+       "kind": "open_question",
+       "quote": "[MB] Should we remove this and roll this into loader hooks?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "[WW] Would like to keep, it seems distinct enough."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "rust-lang-team-2022-02-01.md",
+     "inputSha256": "ee1ff242437017d2f6729d2f9f64151a3dbf9267e4ce986e68d97fef0c5e6c37",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "May want to add documentation on which directives are supported inside asm"
+      },
+      {
+       "kind": "proposal",
+       "quote": "notably, macro directive seems pretty likely to be something we want to avoid"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: Did want to raise the question of status updates -- we still haven't really built the infra to do this, just wanted to sync up on this"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: design meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: Another question for design meeting, to what extent can we be forwards compatible if we figure out ways to be more clever later?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: I think there are tradeoffs between the global crate-wide version and scoped capabilities, would like to talk about those tradeoffs"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: there are probably things to consider, make sure all uses cases are covered."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Proposal here is to close the \"unrestricted\" naked functions in favor of \"assembly only\" naked functions."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Tagged as waiting-on-team, but I think it is actually waiting-on-impl, right?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to close this FCP now because of the stack of things that need fixing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I would rather see a fresh proposal with the narrower version, if we think that narrower version is worth pursuing."
+      },
+      {
+       "kind": "proposal",
+       "quote": "To the extent that there is lang consideration, shall we just respond and say \"from a lang team perspective yes please fix this as quickly as possible\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Main question is do we require a warning period"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any concerns about just landing the fix?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Mark: I might ask for a comment that we can paste into release notes."
+      },
+      {
+       "kind": "decision",
+       "quote": "Josh: Yes, please write the release notes snippet."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Let's see if crater turns up anything broken."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we allow `#[non_exhaustive] Variant,`, and is it not breaking to make that `Variant { field: u32 }` later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Josh: Are we going to only make this change with crater?"
+      },
+      {
+       "kind": "decision",
+       "quote": "Niko: I would want a warning period if there are a lot of affected crates, but I would want to make the change either way."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "May want to add documentation on which directives are supported inside asm"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: Did want to raise the question of status updates -- we still haven't really built the infra to do this, just wanted to sync up on this"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: design meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: Another question for design meeting, to what extent can we be forwards compatible if we figure out ways to be more clever later?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: I think there are tradeoffs between the global crate-wide version and scoped capabilities, would like to talk about those tradeoffs"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Proposal here is to close the \"unrestricted\" naked functions in favor of \"assembly only\" naked functions."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I would rather see a fresh proposal with the narrower version, if we think that narrower version is worth pursuing."
+      },
+      {
+       "kind": "proposal",
+       "quote": "To the extent that there is lang consideration, shall we just respond and say \"from a lang team perspective yes please fix this as quickly as possible\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Main question is do we require a warning period"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Mark: I might ask for a comment that we can paste into release notes."
+      },
+      {
+       "kind": "decision",
+       "quote": "Josh: Yes, please write the release notes snippet."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Let's see if crater turns up anything broken."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we allow `#[non_exhaustive] Variant,`, and is it not breaking to make that `Variant { field: u32 }` later?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "May want to add documentation on which directives are supported inside asm"
+      },
+      {
+       "kind": "proposal",
+       "quote": "notably, macro directive seems pretty likely to be something we want to avoid"
+      },
+      {
+       "kind": "open_question",
+       "quote": "nikomatsakis: Did want to raise the question of status updates -- we still haven't really built the infra to do this, just wanted to sync up on this"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: design meeting?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "josh: Another question for design meeting, to what extent can we be forwards compatible if we figure out ways to be more clever later?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: I think there are tradeoffs between the global crate-wide version and scoped capabilities, would like to talk about those tradeoffs"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Proposal here is to close the \"unrestricted\" naked functions in favor of \"assembly only\" naked functions."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we want to close this FCP now because of the stack of things that need fixing?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Niko: I would rather see a fresh proposal with the narrower version, if we think that narrower version is worth pursuing."
+      },
+      {
+       "kind": "proposal",
+       "quote": "To the extent that there is lang consideration, shall we just respond and say \"from a lang team perspective yes please fix this as quickly as possible\"."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Main question is do we require a warning period"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Mark: I might ask for a comment that we can paste into release notes."
+      },
+      {
+       "kind": "decision",
+       "quote": "Josh: Yes, please write the release notes snippet."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Josh: Let's see if crater turns up anything broken."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we allow `#[non_exhaustive] Variant,`, and is it not breaking to make that `Variant { field: u32 }` later?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Josh: Are we going to only make this change with crater?"
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "rust-lang-team-2022-02-08.md",
+     "inputSha256": "1b8d75b1fe2fec5d79cc7b2e47d00cea8d4cdf0e3d68a03b1659ace0fd7d80fb",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "Josh: Goal of having a team-full of people in that category of \"sounds like a niko problem\" would help."
+      },
+      {
+       "kind": "proposal",
+       "quote": "niko: I think there's a good opportunity here to explain exactly what guarantees you are *supposed* to have, both with non-exhaustive and without"
+      },
+      {
+       "kind": "proposal",
+       "quote": "niko: yes, and I think this brings out a distinction that's worth us trying to express"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: this is and has been ambiguous; we might need a different syntax to cover one or the other"
+      },
+      {
+       "kind": "open_question",
+       "quote": "still waiting for us to \"make a call\" regarding what we want"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: seems reasonable, change will not be in this PR, while we can leave it open while other PRs get merged, we might also just want to pause it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: worth documenting that we had enough checkboxes to get consensus, so folks can assume that if we do those named items, reasonable to expect that the next FCP will succeed."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: my point is, sometimes people don't write out *all* their concerns so long as there is one, if folks have other objections beyond those currently registered, please do explicit list them so people know what to work on."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Available for a while, would be reasonable to stabilize."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: DO IT"
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: DO IT"
+      },
+      {
+       "kind": "proposal",
+       "quote": "(scottmcm: aside, I want `distributed_slice` in the language <https://internals.rust-lang.org/t/from-life-before-main-to-common-life-in-main/16006/25?u=scottmcm>)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "mara: whether it should guarantee?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "(And ditto `#[no_mangle]`?)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If you don't have a custom linker script, or you're not doing anything weird, can we guarantee it all the way through the linker?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: this is kind of outside my detailed knowledge area, I would like to have a good place to settle these sorts of linker and low-level questions."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we define that `#[used]` carries something through to the final binary or do we decide that it doesn't (and people should add a new one)?"
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: what I heard that I definitely agree with is that the pieceo of this that is specific to \"codegen units\" is \"just a bug\" and doesn't need lang team consideration, under the \"multiple cgu should work\" requirement, and that can be solved without more conversation."
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I think it's a useful clarification to say that \"not getting as far as the linker\" is a regression that should be fixed, and this can be fixed orthogonally from extending used."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Open question about whether the interface could be nicer."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "Josh: Goal of having a team-full of people in that category of \"sounds like a niko problem\" would help."
+      },
+      {
+       "kind": "proposal",
+       "quote": "niko: I think there's a good opportunity here to explain exactly what guarantees you are *supposed* to have, both with non-exhaustive and without"
+      },
+      {
+       "kind": "open_question",
+       "quote": "still waiting for us to \"make a call\" regarding what we want"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: seems reasonable, change will not be in this PR, while we can leave it open while other PRs get merged, we might also just want to pause it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: worth documenting that we had enough checkboxes to get consensus, so folks can assume that if we do those named items, reasonable to expect that the next FCP will succeed."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: my point is, sometimes people don't write out *all* their concerns so long as there is one, if folks have other objections beyond those currently registered, please do explicit list them so people know what to work on."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Available for a while, would be reasonable to stabilize."
+      },
+      {
+       "kind": "open_question",
+       "quote": "mara: whether it should guarantee?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "(And ditto `#[no_mangle]`?)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If you don't have a custom linker script, or you're not doing anything weird, can we guarantee it all the way through the linker?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we define that `#[used]` carries something through to the final binary or do we decide that it doesn't (and people should add a new one)?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think it's a useful clarification to say that \"not getting as far as the linker\" is a regression that should be fixed, and this can be fixed orthogonally from extending used."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Open question about whether the interface could be nicer."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "niko: I think there's a good opportunity here to explain exactly what guarantees you are *supposed* to have, both with non-exhaustive and without"
+      },
+      {
+       "kind": "proposal",
+       "quote": "niko: yes, and I think this brings out a distinction that's worth us trying to express"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: this is and has been ambiguous; we might need a different syntax to cover one or the other"
+      },
+      {
+       "kind": "open_question",
+       "quote": "still waiting for us to \"make a call\" regarding what we want"
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: seems reasonable, change will not be in this PR, while we can leave it open while other PRs get merged, we might also just want to pause it."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: worth documenting that we had enough checkboxes to get consensus, so folks can assume that if we do those named items, reasonable to expect that the next FCP will succeed."
+      },
+      {
+       "kind": "proposal",
+       "quote": "josh: my point is, sometimes people don't write out *all* their concerns so long as there is one, if folks have other objections beyond those currently registered, please do explicit list them so people know what to work on."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Available for a while, would be reasonable to stabilize."
+      },
+      {
+       "kind": "open_question",
+       "quote": "mara: whether it should guarantee?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "(And ditto `#[no_mangle]`?)"
+      },
+      {
+       "kind": "open_question",
+       "quote": "If you don't have a custom linker script, or you're not doing anything weird, can we guarantee it all the way through the linker?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Do we define that `#[used]` carries something through to the final binary or do we decide that it doesn't (and people should add a new one)?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "Open question about whether the interface could be nicer."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "rust-lang-team-2022-02-15.md",
+     "inputSha256": "1ad12c59aa6c5dcb7e1f3257ab5b742e19de49191058fa411a0c14c44e4225d6",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "decision",
+       "quote": "we were pretty clear that we did not intend to cover \"equal alignment\""
+      },
+      {
+       "kind": "open_question",
+       "quote": "the PR that was filed to stabilize included `target_has_atomic_load_store` and it's not clear if we intended to do that"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: why wouldn't we stabilize it?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: I assume there are platforms for which `target_has_atomic_load_store` are not available but exchange is?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: one way to do this is \"can we define that any platform which has atomic will always have atomic load-store\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "in that case, it's not a problem to say that \"has atomic\" is covering that?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: can we put that in the doc as an actual requirement for having `target_has_atomic`?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I can capture a summary comment that says what we'd like done here, sounds like a consensus would be, let's rollback a portion of the stabilization PR, and that we'd like to have atomic load-store documented for what it guarantees."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Any objections to saying we'd like to document that it implies load-store?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: what happens when it \"doesn't work\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "UB, unspecified behavior, or compiler error?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "to be stabilized, must work on all Tier 1 targets"
+      },
+      {
+       "kind": "proposal",
+       "quote": "and all other targets must produce a clear error message"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: should we open a separate policy issue for this?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: my proposal would be to open a PR against forge or lang-team repo and FCP *that*"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: under what circumstances would be willing to accept where it gives you an obscure error?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: my inclination is \"must work on tier 1\" and either \" must give clear error on tier 2, should give a clear error on tier 3\", or just \"should\" for both tier 2/3?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: another thing to consider is whether you will want a portability lint to indicate \"hey, this might work on your target, but not this other one\"...especially if we promote another target to tier 1 where it doesn't work, we would want some kind of lint?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: should we coordinate it with libs?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: this is a compiler question for stabilization itself, but there is a lang team question of whether there is stable output."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "decision",
+       "quote": "we were pretty clear that we did not intend to cover \"equal alignment\""
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: one way to do this is \"can we define that any platform which has atomic will always have atomic load-store\"?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "in that case, it's not a problem to say that \"has atomic\" is covering that?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: can we put that in the doc as an actual requirement for having `target_has_atomic`?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I can capture a summary comment that says what we'd like done here, sounds like a consensus would be, let's rollback a portion of the stabilization PR, and that we'd like to have atomic load-store documented for what it guarantees."
+      },
+      {
+       "kind": "proposal",
+       "quote": "to be stabilized, must work on all Tier 1 targets"
+      },
+      {
+       "kind": "proposal",
+       "quote": "and all other targets must produce a clear error message"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: my proposal would be to open a PR against forge or lang-team repo and FCP *that*"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: my inclination is \"must work on tier 1\" and either \" must give clear error on tier 2, should give a clear error on tier 3\", or just \"should\" for both tier 2/3?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: another thing to consider is whether you will want a portability lint to indicate \"hey, this might work on your target, but not this other one\"...especially if we promote another target to tier 1 where it doesn't work, we would want some kind of lint?"
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: one way to do this is \"can we define that any platform which has atomic will always have atomic load-store\"?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: can we put that in the doc as an actual requirement for having `target_has_atomic`?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I can capture a summary comment that says what we'd like done here, sounds like a consensus would be, let's rollback a portion of the stabilization PR, and that we'd like to have atomic load-store documented for what it guarantees."
+      },
+      {
+       "kind": "proposal",
+       "quote": "to be stabilized, must work on all Tier 1 targets"
+      },
+      {
+       "kind": "proposal",
+       "quote": "and all other targets must produce a clear error message"
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: my proposal would be to open a PR against forge or lang-team repo and FCP *that*"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: my inclination is \"must work on tier 1\" and either \" must give clear error on tier 2, should give a clear error on tier 3\", or just \"should\" for both tier 2/3?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "pnkfelix: another thing to consider is whether you will want a portability lint to indicate \"hey, this might work on your target, but not this other one\"...especially if we promote another target to tier 1 where it doesn't work, we would want some kind of lint?"
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: this is a compiler question for stabilization itself, but there is a lang team question of whether there is stable output."
+      }
+     ]
+    },
+    {
+     "run": "strict-fresh4",
+     "set": "fresh4",
+     "file": "rust-lang-team-2022-03-01.md",
+     "inputSha256": "2751ebbe39d8729ef2b9ce46f5c020141a631c38d24f3f713820cde35b4b94bb",
+     "ok": true,
+     "ai": [
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: even without a minimal repro, would be good to report the issue so it can be tracked."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: +1 to filing a bug and seeing if others can help reduce it"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think there are people actively working on this, but help would be welcome from an expert on those rules."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Somebody dropping by, taking a look at the proposal, would substantially help I expect."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Curious if there is a reason that this pattern is important."
+      },
+      {
+       "kind": "decision",
+       "quote": "scottmcm: agree with the statement that `else { unreachable!() }` should not change its behavior."
+      },
+      {
+       "kind": "proposal",
+       "quote": "nikomatsakis: did a write-up of the temporary rules recently, would love to get some of this stuff better documented in the rust reference"
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: (for the record, I agree with scottmcm that permitting irrefutable patterns and flagging it as dead code is reasonable)."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think that making `let else` match `let` here should work fine as long as we have test cases that (e.g.)"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: seems like it should be a blocker for stabilizing let-else."
+      },
+      {
+       "kind": "open_question",
+       "quote": "simulacrum: you had a concern about the irrefutable pattern being just a lint, should that at least be in the stabilization report?"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: I believe we've discussed this a few times and just need to clear the nomination."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: proposes that we remove the current short-circuiting behavior of predicates in cfg."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: question for us is, do we want to *allow* shortcircuiting?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "we *could* go and parse the RHS even if they shortcircuit to see what is referenced."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: these feel like a warning, not an error"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: comment thread suggests a hard error...?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: I'd expect deny-by-default lint"
+      },
+      {
+       "kind": "decision",
+       "quote": "joshtriplett: error if you use invalid syntax, lint if you use the mechanism for possible cfgs to know about"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Horrible but could make sense to have shortcircuiting."
+      }
+     ],
+     "checkOk": true,
+     "checked": [
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: even without a minimal repro, would be good to report the issue so it can be tracked."
+      },
+      {
+       "kind": "decision",
+       "quote": "nikomatsakis: +1 to filing a bug and seeing if others can help reduce it"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Somebody dropping by, taking a look at the proposal, would substantially help I expect."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Curious if there is a reason that this pattern is important."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think that making `let else` match `let` here should work fine as long as we have test cases that (e.g.)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: proposes that we remove the current short-circuiting behavior of predicates in cfg."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: question for us is, do we want to *allow* shortcircuiting?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "we *could* go and parse the RHS even if they shortcircuit to see what is referenced."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: these feel like a warning, not an error"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: comment thread suggests a hard error...?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: I'd expect deny-by-default lint"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Horrible but could make sense to have shortcircuiting."
+      }
+     ],
+     "strictOk": true,
+     "strict": [
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: even without a minimal repro, would be good to report the issue so it can be tracked."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think there are people actively working on this, but help would be welcome from an expert on those rules."
+      },
+      {
+       "kind": "proposal",
+       "quote": "Somebody dropping by, taking a look at the proposal, would substantially help I expect."
+      },
+      {
+       "kind": "open_question",
+       "quote": "Curious if there is a reason that this pattern is important."
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: I think that making `let else` match `let` here should work fine as long as we have test cases that (e.g.)"
+      },
+      {
+       "kind": "proposal",
+       "quote": "joshtriplett: proposes that we remove the current short-circuiting behavior of predicates in cfg."
+      },
+      {
+       "kind": "open_question",
+       "quote": "joshtriplett: question for us is, do we want to *allow* shortcircuiting?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "we *could* go and parse the RHS even if they shortcircuit to see what is referenced."
+      },
+      {
+       "kind": "proposal",
+       "quote": "scottmcm: these feel like a warning, not an error"
+      },
+      {
+       "kind": "open_question",
+       "quote": "pnkfelix: comment thread suggests a hard error...?"
+      },
+      {
+       "kind": "proposal",
+       "quote": "simulacrum: I'd expect deny-by-default lint"
+      },
+      {
+       "kind": "proposal",
+       "quote": "Horrible but could make sense to have shortcircuiting."
+      }
+     ]
+    }
+   ],
+   "note": "Frozen fresh4 set, run once through the AI pass, the current check and the strict check (6 Dec 2026), with the strict check committed first (43c23be)."
   }
  ]
 }

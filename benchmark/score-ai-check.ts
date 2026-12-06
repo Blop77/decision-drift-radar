@@ -14,13 +14,13 @@ import { normalize, prepareMarkdown } from './prepare.ts';
 type Kind = 'decision' | 'open_question' | 'proposal';
 interface Label { kind: Kind; text: string; ambiguous?: boolean }
 interface Finding { kind: Kind; quote: string }
-interface Entry { set: string; file: string; inputSha256: string; ok: boolean; ai?: Finding[]; checked?: Finding[] | null; checkOk?: boolean }
+interface Entry { set: string; file: string; inputSha256: string; ok: boolean; ai?: Finding[]; checked?: Finding[] | null; checkOk?: boolean; strict?: Finding[] | null; strictOk?: boolean }
 interface Tally { tp: number; fp: number; fn: number }
 
 const KINDS: Kind[] = ['decision', 'open_question', 'proposal'];
-const LABELS: Record<string, string> = { corpus: 'labels.json', dev2: 'labels-dev2.json', fresh2: 'labels-fresh2.json', heldout: 'labels-heldout.json' };
-const NAMES: Record<string, string> = { corpus: 'Development set', dev2: 'Second development set', fresh2: 'Third fresh set (frozen 4 Dec 2026, scored once)', heldout: 'Held-out set' };
-const run = JSON.parse(readFileSync('benchmark/ai-check-results.json', 'utf8')) as { runs: Array<{ id: string; sets: string[]; entries: Entry[] }> };
+const LABELS: Record<string, string> = { corpus: 'labels.json', dev2: 'labels-dev2.json', fresh2: 'labels-fresh2.json', heldout: 'labels-heldout.json', dev3: 'labels-dev3.json', fresh3: 'labels-fresh3.json', fresh4: 'labels-fresh4.json' };
+const NAMES: Record<string, string> = { corpus: 'Development set', dev2: 'Second development set', fresh2: 'Third fresh set (frozen 4 Dec 2026, scored once)', heldout: 'Held-out set', dev3: 'Third development set (conversational)', fresh3: 'fresh3 (conversational; a tuning set since 6 Dec)', fresh4: 'Fifth fresh set (conversational, frozen 6 Dec 2026)' };
+const run = JSON.parse(readFileSync(process.env.AI_RESULTS ?? 'benchmark/ai-check-results.json', 'utf8')) as { runs: Array<{ id: string; sets: string[]; entries: Entry[] }> };
 const extract = (await import('../src/domain/extractDecisions.ts')).extractDecisions as (input: unknown) => { candidates: Array<{ kind: Kind; evidence: { quote: string } }> };
 
 function matches(finding: string, label: string): boolean {
@@ -87,14 +87,15 @@ for (const r of run.runs) {
     const rows = [
       ['Rules only', score(set, () => [])],
       ['Rules + AI pass', score(set, by((e) => e.ai))],
-      ['Rules + AI pass + check', score(set, by((e) => (e.checkOk ? e.checked : [])))]
-    ] as const;
+      ['Rules + AI pass + check', score(set, by((e) => (e.checkOk ? e.checked : [])))],
+      ...(entries.some((e) => 'strict' in e) ? [['Rules + AI pass + strict check', score(set, by((e) => (e.strictOk ? e.strict : [])))]] : [])
+    ] as Array<[string, ReturnType<typeof score>]>;
     console.log(`\n## ${NAMES[set]} (run ${r.id})\n`);
     console.log('| Mode | Decisions | Decision counts | Anything flagged (kind ignored) | Ambiguous matches |');
     console.log('| --- | --- | --- | --- | ---: |');
     for (const [name, s] of rows) console.log(`| ${name} | ${pair(s.byKind.decision)} | ${counts(s.byKind.decision)} | ${pair(s.any)} | ${s.ignored} |`);
-    const checked = rows[2][1];
-    if (checked.falseDecisions.length) console.log(`\nFalse decision calls with the check:\n${checked.falseDecisions.map((x) => `- ${x}`).join('\n')}`);
-    if (checked.missedDecisions.length) console.log(`\nDecisions still missed with the check:\n${checked.missedDecisions.map((x) => `- ${x}`).join('\n')}`);
+    const checked = rows[rows.length - 1][1];
+    if (checked.falseDecisions.length) console.log(`\nFalse decision calls with ${rows[rows.length - 1][0].replace('Rules + AI pass + ', 'the ')}:\n${checked.falseDecisions.map((x) => `- ${x}`).join('\n')}`);
+    if (checked.missedDecisions.length) console.log(`\nDecisions still missed with ${rows[rows.length - 1][0].replace('Rules + AI pass + ', 'the ')}:\n${checked.missedDecisions.map((x) => `- ${x}`).join('\n')}`);
   }
 }

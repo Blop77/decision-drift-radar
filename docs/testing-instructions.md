@@ -19,11 +19,11 @@ How to install Decision Drift Radar on your own Atlassian site and see it workin
 | `read:jira-work` | Read issues, descriptions and comments in the project you scan, and list your projects. |
 | `search:confluence`, `read:confluence-content.all` | Find and read Confluence pages that mention the project key. |
 | `storage:app` | Save each finding's review status, and record notes already posted. |
-| Forge LLMs (AI feature, shown on the install screen) | The optional **Find more with AI** pass. Runs only on request. |
+| Forge LLMs (AI feature, shown on the install screen) | The optional **Find more with AI** pass. Runs on request, or once a day after a scan if a project admin turns on **Run the AI pass automatically** (off by default). |
 | `read:graph:project:jira`, `read:graph:team:atlassian`, `read:graph:space:confluence`, `read:graph:page:confluence` | Teamwork Graph: find the teams linked to the project you scan, their Confluence spaces, and pages linked from decision pages. |
 | `write:jira-work` | Post a comment you confirm in Jira, or send a fixed-text Jira notification if a project admin enables it. |
 
-The app calls no external services, and all data stays in Atlassian. The optional AI pass uses a model hosted by Atlassian (Forge LLMs), and runs only when you select **Find more with AI**. Because it is an AI feature, Atlassian shows it on the install screen and asks site admins to approve it.
+The app calls no external services, and all data stays in Atlassian. The optional AI pass uses a model hosted by Atlassian (Forge LLMs), and runs only when you select **Find more with AI**, or, if a project admin turns it on in Settings, automatically after a scan, at most once a day. Because it is an AI feature, Atlassian shows it on the install screen and asks site admins to approve it.
 
 **What Radar detects.** Radar works best with explicit decision wording such as “Decision:”, “we agreed” or “we decided”. To flag an issue that still uses old wording, the decision has to name what it replaces, for example “X instead of Y” or “move from X to Y”. The optional AI pass can surface indirectly worded decisions for teammate review: its exact quote shows the text is in the source, and a teammate still judges whether it records a decision.
 

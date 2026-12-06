@@ -17,7 +17,7 @@ import { token } from '@atlaskit/tokens';
 import { draftPayload, driftingFirst, KIND_GROUPS, notePayload, siteLink, withNote } from '../../../src/frontend/card-logic.js';
 import { CandidateCard } from './Card.jsx';
 import { DriftHistoryChart, SummaryTiles } from './Charts.jsx';
-import { DriftNotificationSetting, LinkedPages } from './Settings.jsx';
+import { AutoAiSetting, DriftNotificationSetting, LinkedPages } from './Settings.jsx';
 import { Card, P, SiteLink } from './ui.jsx';
 
 const panel = { paddingTop: token('space.200') };
@@ -56,6 +56,8 @@ export default function App() {
       if (response?.ok && response.aiCandidates?.length > 0) {
         setAiResult({ ok: true, saved: true, savedAt: response.aiSavedAt, candidates: response.aiCandidates, rejected: 0 });
       }
+      // The project opted in to the automatic AI pass and this scan started it: follow it here.
+      if (response?.ok && response.aiAutoStarted) followAiJob(response.projectKey, { ok: true, pending: true });
     } catch {
       setResult({ ok: false, error: 'The project scan failed. Refresh the page and try again.' });
     } finally {
@@ -79,20 +81,45 @@ export default function App() {
     }
   };
 
-  // Asks the AI for decisions the wording rules missed. Only on request: usage is billed per call.
+  // Waits for a background AI pass to finish and shows its findings.
+  const followAiJob = async (key, first) => {
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      let response = first;
+      const deadline = Date.now() + 6 * 60 * 1000;
+      while (response?.ok && response.pending && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        response = await invoke('getAiJob', { projectKey: key });
+      }
+      if (response?.ok && response.pending) {
+        setAiError('The AI pass is still running. Its findings will appear here when you scan again in a few minutes.');
+      } else if (response?.ok) setAiResult(response);
+      else setAiError(response?.error ?? 'The AI pass could not complete.');
+    } catch {
+      setAiError('The AI pass could not complete. The current findings are unaffected.');
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  // Asks the AI for decisions the wording rules missed, on request.
   const findWithAi = async () => {
     if (!result?.ok) return;
     setAiLoading(true);
     setAiError(null);
-    try {
-      let response = result.sample
-        ? await invoke('getSampleAiFindings')
-        : await invoke('getAiFindings', { projectKey: result.projectKey });
-      const deadline = Date.now() + 6 * 60 * 1000;
-      while (response?.ok && response.pending && Date.now() < deadline) {
-        await new Promise((resolve) => setTimeout(resolve, 4000));
-        response = await invoke('getAiJob', { projectKey: result.projectKey });
+    if (!result.sample) {
+      let first;
+      try {
+        first = await invoke('getAiFindings', { projectKey: result.projectKey });
+      } catch {
+        setAiLoading(false);
+        return setAiError('The AI pass could not complete. The current findings are unaffected.');
       }
+      return followAiJob(result.projectKey, first);
+    }
+    try {
+      const response = await invoke('getSampleAiFindings');
       if (response?.ok && response.pending) {
         setAiError('The AI pass is still running. Its findings will appear here when you scan again in a few minutes.');
       } else if (response?.ok) setAiResult(response);
@@ -433,6 +460,7 @@ export default function App() {
                   <div style={panel}>
                     <Stack space="space.400">
                       <LinkedPages projectKey={result.projectKey} siteUrl={siteUrl} onChanged={() => scan(result.projectKey)} />
+                      <AutoAiSetting projectKey={result.projectKey} />
                       <DriftNotificationSetting projectKey={result.projectKey} />
                     </Stack>
                   </div>

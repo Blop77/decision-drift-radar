@@ -59,6 +59,64 @@ export function DriftNotificationSetting({ projectKey }) {
   );
 }
 
+/**
+ * Opt-in: run the AI pass automatically after a scan, at most once a day. Project admins change it;
+ * everyone else sees whether it is on.
+ */
+export function AutoAiSetting({ projectKey }) {
+  const [setting, setSetting] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    invoke('getAutoAiSetting', { projectKey })
+      .then((stored) => { if (active) setSetting(stored); })
+      .catch(() => { if (active) setSetting({ ok: false }); });
+    return () => { active = false; };
+  }, [projectKey]);
+
+  if (!setting) return null;
+  if (!setting.ok) return <P>Could not load the automatic AI pass setting. Refresh to try again.</P>;
+
+  const save = async () => {
+    setSaving(true);
+    setError(null);
+    try {
+      const updated = await invoke('setAutoAiSetting', { projectKey, enabled: !setting.enabled });
+      if (updated.ok) setSetting({ ...setting, enabled: updated.enabled });
+      else setError(updated.error);
+    } catch {
+      setError('Could not save the automatic AI pass setting. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Stack space="space.100">
+      <Heading size="small">Run the AI pass automatically</Heading>
+      <P>
+        Off by default. The wording rules find decisions written as decisions ("Decision:", "we agreed"). Teams whose notes
+        read like conversation can have the AI pass run after a scan, at most once a day, so decisions phrased indirectly
+        are found without anyone asking. It sends the pages and issues that scan read to an Atlassian-hosted model, counts
+        towards the site's daily AI limit, and labels what it finds "Found by AI" for a person to review. On our unseen test
+        notes it found 9 of 25 decisions instead of 4, but on another set it added false ones, so review its findings.
+      </P>
+      <Inline space="space.100" alignBlock="center">
+        <P>{setting.enabled ? 'The automatic AI pass is on' : 'The automatic AI pass is off'}</P>
+        {setting.canManage && (
+          <Button onClick={save} isDisabled={saving}>
+            {saving ? 'Saving…' : setting.enabled ? 'Turn off' : 'Turn on'}
+          </Button>
+        )}
+      </Inline>
+      {!setting.canManage && <P>Only people with Administer projects permission can change this.</P>}
+      {error && <SectionMessage appearance="error" title="Setting not saved"><P>{error}</P></SectionMessage>}
+    </Stack>
+  );
+}
+
 /** Confluence pages added to the project by link, so a decision page needn't mention the project key. */
 export function LinkedPages({ projectKey, siteUrl, onChanged }) {
   const [state, setState] = useState(null);

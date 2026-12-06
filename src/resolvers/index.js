@@ -4,7 +4,7 @@ import { kvs } from '@forge/kvs';
 import { toIssueSummary } from './normalize';
 import { analyze, readIssueRecord, resolveFindingForIssue, safeError, scanIssue, scanProject, validProjectKey } from './scan';
 import { SAMPLE_DRIFT_HISTORY, SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
-import { aiJobStatus, draftNoteWithAi, findWithAi, startAiJob } from './ai';
+import { aiJobStatus, autoAiEnabled, draftNoteWithAi, findWithAi, maybeStartAutoAiJob, setAutoAiEnabled, startAiJob } from './ai';
 import { confirmRovoDraft, loadRovoDraft } from './rovo-drafts';
 import { lastVisit, radarHistory, resolveAfterFix, saveVisit, trackScan } from './drift';
 import { planWordingFix, WORDING_FIX_PROBLEMS } from './wording-fix';
@@ -54,6 +54,34 @@ resolver.define('setDriftNotificationSetting', async ({ payload, context }) => {
     return { ok: true, enabled };
   } catch {
     return { ok: false, error: 'Could not save the drift notification setting. Try again.' };
+  }
+});
+
+const NO_AUTO_AI_PERMISSION = 'Only people with Administer projects permission can change the automatic AI pass.';
+
+resolver.define('getAutoAiSetting', async ({ payload, context }) => {
+  const projectKey = String(payload?.projectKey ?? '').trim().toUpperCase();
+  if (!context?.accountId || !validProjectKey(projectKey)) return { ok: false };
+  try {
+    if (!(await canManageDriftNotifications(projectKey))) return { ok: true, canManage: false, enabled: await autoAiEnabled(projectKey) };
+    return { ok: true, canManage: true, enabled: await autoAiEnabled(projectKey) };
+  } catch {
+    return { ok: false };
+  }
+});
+
+resolver.define('setAutoAiSetting', async ({ payload, context }) => {
+  const projectKey = String(payload?.projectKey ?? '').trim().toUpperCase();
+  const enabled = payload?.enabled;
+  if (!context?.accountId || !validProjectKey(projectKey) || typeof enabled !== 'boolean') {
+    return { ok: false, error: 'The automatic AI pass setting is invalid. Refresh the page and try again.' };
+  }
+  try {
+    if (!(await canManageDriftNotifications(projectKey))) return { ok: false, error: NO_AUTO_AI_PERMISSION };
+    await setAutoAiEnabled(projectKey, enabled);
+    return { ok: true, enabled };
+  } catch {
+    return { ok: false, error: 'Could not save the automatic AI pass setting. Try again.' };
   }
 });
 
@@ -117,6 +145,8 @@ resolver.define('getProjectRadar', async ({ payload, context }) => {
     await saveVisit(context?.accountId, projectKey);
     const candidates = tracked.candidates.slice(0, extractedCandidates.length);
     const aiCandidates = tracked.candidates.slice(extractedCandidates.length);
+    // Opt-in: a project admin can have the AI pass run after a person's scan, at most once a day.
+    const aiAuto = await maybeStartAutoAiJob({ projectKey, sources: scanned.sources, known: [...extractedCandidates, ...scanned.aiCandidates] });
 
     return {
       ok: true,
@@ -135,7 +165,8 @@ resolver.define('getProjectRadar', async ({ payload, context }) => {
       radarWarning: tracked.radarWarning,
       coverage: scanned.coverage,
       linkedHidden: scanned.linkedHidden ?? 0,
-      previousVisitAt
+      previousVisitAt,
+      aiAutoStarted: aiAuto.started
     };
   } catch (error) {
     console.error('Decision Drift Radar project scan failed', error);

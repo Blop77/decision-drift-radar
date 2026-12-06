@@ -4,6 +4,28 @@ How well does the rule-based extractor find decisions, open questions and propos
 
 Run it with `npm run benchmark` (Node 22.18 or later, no install needed). It scores the current rules, shows the published scores of the earlier rules beside them as fixed numbers, prints a summary and writes [RESULTS.md](RESULTS.md) with every miss and false alarm.
 
+## A stricter AI check, tried and not adopted (6 December 2026)
+
+The AI pass finds decisions the rules miss, but on the third fresh set it also added false decision calls. We tried a stricter second-step check. It required a decision to be settled by the group, not one person, and to quote the words that show this, which must appear in the lines shown. The decision itself also had to say what was decided, in five words or more.
+
+**Protocol.**
+- **Development:** the check was developed on the four tuning sets only (development, second development, dev3, fresh3; run `strict-dev-1`). One page failed with an unreadable AI reply and was run again alone, as the run's note says.
+- **Freeze:** the strict check was committed (`43c23be`) before the frozen fresh4 set went through the AI.
+- **One run on fresh4:** fresh4 was then run once (`strict-fresh4`), through the AI pass, the current check and the strict check on the same AI answers.
+- **Setup:** each page is sent to `claude-sonnet-5` through Forge LLMs on our development app, one page per call. Recorded answers are in [ai-check-results.json](ai-check-results.json); the scorer is [score-ai-check.ts](score-ai-check.ts).
+
+**Decisions** (found / false; "AI-added" is false decisions beyond the rules' own):
+
+| Set | Rules only | + AI pass | + current check | + strict check |
+| --- | --- | --- | --- | --- |
+| Four tuning sets together | 30 / 3 | 37 / 19 | 36 / 9 (6 AI-added) | 33 / 6 (3 AI-added) |
+| **fresh4 (frozen, run once; 25 decisions)** | **4 / 3** | **11 / 8** | **9 / 3 (0 AI-added)** | **7 / 3 (0 AI-added)** |
+
+**What this says, plainly**
+- **The strict check is not adopted.** On the tuning sets it halved the AI's false decisions. On the unseen set it removed nothing the current check didn't already remove, and it lost 2 of the 9 decisions found. We kept the current check and removed the strict one from the app. The code is in the history at `43c23be`.
+- **On these unseen transcripts, the AI pass with the current check more than doubled recall without new false decisions:** 9 of 25 decisions against 4 with the rules alone. All 3 false calls there came from the rules, and two of them are near misses (see the next section). That is one set of 25 decisions. On the third fresh set the same pipeline added 5 false decisions, so it still isn't reliable enough to run for everyone by default.
+- **The AI's answers vary between runs.** The tuning-set rows come from a new run; they differ a little from the 4 December run of the same pages.
+
 ## A fifth fresh set for the conversational rules (6 December 2026)
 
 The fresh3 result below left one known cause of false calls: a short topic heading, "package.json resolution and exports #33460", treated as a decisions section. Fixing it meant learning from fresh3, so fresh3 now counts as a tuning set, and we checked both rule changes on a new frozen set.
