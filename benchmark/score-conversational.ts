@@ -1,8 +1,9 @@
 /**
- * Scores the current wording rules on the conversational sets: dev3 (used for tuning) and fresh3
- * (labelled by someone without access to the rules, frozen before any run, scored once on
- * 5 December 2026). Same matching as run.ts. "Before" repeats the counts recorded for the rules
- * on main at df7e0b3, before the dev3 tuning, as fixed numbers.
+ * Scores the current wording rules on the conversational sets: dev3 (used for tuning), fresh3
+ * (scored once on 5 December 2026, then used for tuning) and fresh4 (labelled without access to
+ * the rules, frozen before any run, scored once on 6 December 2026). Same matching as run.ts.
+ * "Before" repeats the counts recorded for the rules at df7e0b3, before any conversational
+ * tuning, as fixed numbers.
  *
  * Run: node --import ./test/register.mjs benchmark/score-conversational.ts
  */
@@ -14,7 +15,8 @@ interface Tally { tp: number; fp: number; fn: number }
 const KINDS: Kind[] = ['decision', 'open_question', 'proposal'];
 const SETS = [
   { dir: 'dev3', labels: 'labels-dev3.json', name: 'Third development set (dev3, used for tuning)', before: { decision: [2, 95, 13], any: [10, 113, 21] } },
-  { dir: 'fresh3', labels: 'labels-fresh3.json', name: 'Fourth fresh set (fresh3, frozen, scored once)', before: { decision: [1, 27, 14], any: [10, 62, 27] } }
+  { dir: 'fresh3', labels: 'labels-fresh3.json', name: 'fresh3 (scored once on 5 Dec; used for tuning since 6 Dec)', before: { decision: [1, 27, 14], any: [10, 62, 27] } },
+  { dir: 'fresh4', labels: 'labels-fresh4.json', name: 'Fifth fresh set (fresh4, frozen, scored once on 6 Dec)', before: { decision: [1, 13, 24], any: [25, 46, 58] } }
 ];
 const extract = (await import('../src/domain/extractDecisions.ts')).extractDecisions as (input: unknown) => { candidates: Array<{ kind: Kind; evidence: { quote: string } }> };
 

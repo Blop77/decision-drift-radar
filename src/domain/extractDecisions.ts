@@ -68,7 +68,8 @@ const REFERENCE_LABEL = /^(attendees|participants|present|absent|apologies|agend
 
 const DECISION_HEADING = /\b(decision|decisions|decided|outcome|outcomes|agreed|agreements?|resolution|resolutions)\b/i;
 /** The word opens or closes the heading ("Decisions made", "Key decisions"), so it names the section. */
-const DECISION_HEADING_EDGE = /^(?:\w+\s+)?(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions?)\b|\b(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions?)(?:\s+(?:made|reached|so far))?$/i;
+// Singular "resolution" is left out: "Module resolution" names a topic; "Resolutions" names a section.
+const DECISION_HEADING_EDGE = /^(?:\w+\s+)?(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions)\b|\b(?:decisions?|decided|outcomes?|agreed|agreements?|resolutions)(?:\s+(?:made|reached|so far))?$/i;
 const ASSENT = /^(?:(?:no|without)\s+(?:objections?|blocks?|blockers|concerns?)|(?:no one|nobody)\s+objected|silence|consensus)\b(?:\s*(?:=>|->|=|,|so|means)?\s*(?:consensus|agreed|approved))?(?:\s+(?:is\s+)?reached)?[\s!.]*$/;
 /** A whole line that only records assent to the line before it: "(no objection)", "*silence* => consensus!". */
 function isAssent(lineText: string): boolean {
@@ -85,7 +86,7 @@ function isAssent(lineText: string): boolean {
 function isDecisionHeading(heading: string): boolean {
   const h = plain(heading).replace(/#\d+/g, '').trim().replace(/[\s:.]+$/, '');
   if (!h || h.endsWith('?') || !DECISION_HEADING.test(h) || QUESTION_HEADING.test(h)) return false;
-  return h.split(/\s+/).length <= 4 || DECISION_HEADING_EDGE.test(h);
+  return DECISION_HEADING_EDGE.test(h);
 }
 const QUESTION_HEADING = /\b(open questions?|questions|unresolved|to decide)\b/i;
 const DECISION_TITLE = /\b(decision|decisions|adr|outcome|outcomes|resolution|agreement|agreements)\b/i;
