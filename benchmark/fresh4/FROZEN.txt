@@ -1,0 +1,14 @@
+Fifth fresh set (fresh4), frozen 2026-12-06T08:01:29Z before any rules or model ran on these files. Labelled by hand by a labeller with no access to the rules; its report to the person tuning the rules gave counts only. The rules being tested were committed first (8e8f43a).
+Selection: the next 4 files of 3-25 KB walking back from the oldest used date in nodejs/modules doc/meetings and in the Rust language team minutes, at the same pinned commits as fresh3.
+
+SHA-256:
+2d9a4751b2fe4fddbb36776133f2905b325c0318529614884e8490aa54171c56  labels-fresh4.json
+ee79b66d153185987b361e2a1e1dbbc842150a6a5aa66c51e52f1b312890739c  sources-fresh4.tsv
+9f6291fa8f17a186b8de28ecb2a337a283199d49b7fad56789d4b1c1e38dd283  fresh4/nodejs-modules-2019-12-18.md
+47a931be9f63b0fe8aa2cbb05929c95de3a1ac574d388843cc07607edac31977  fresh4/nodejs-modules-2020-01-08.md
+70eaf3d9dd0a95235070bb1abb70dd3ff20a104e81548bbe5af681fbcb829ec7  fresh4/nodejs-modules-2020-01-15.md
+31f81ae4e9a9129b9afc2dd414f7ce5505a0f52ca1ce090254fbc589463539db  fresh4/nodejs-modules-2020-02-12.md
+22188166b6fbceaa696c695192dbbe30b84e22d57fccffc50c4344ea3e00147c  fresh4/rust-lang-team-2022-02-01.md
+8e466a6a57afa004c849fea4ef2cd827b163dad595f776d3b169ede295c1a8a1  fresh4/rust-lang-team-2022-02-08.md
+ff3668de0dcbed3dd54fd7b4b9479ea114697e5c2c1515af3b6593e53b89bca7  fresh4/rust-lang-team-2022-02-15.md
+69fccba3a8efa9d14d09159705775ee927b254e56672847c6749a43d0df2d6c9  fresh4/rust-lang-team-2022-03-01.md
