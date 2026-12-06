@@ -75,3 +75,35 @@ test('the background AI job saves only what the check confirms', async () => {
   const job = kvsMemory.get('ai-job:CHK');
   assert.deepEqual([job.state, job.checkedOut], ['done', 1]);
 });
+
+test('the strict check keeps a decision only when the group settled it, in words it can find, with enough content', async () => {
+  g.__checkChat = () => reply([
+    { n: 1, kind: 'decision', who: 'group', settled_by: 'The team is going ahead' },
+    { n: 2, kind: 'decision', who: 'one_person', settled_by: 'The team is going ahead' },
+    { n: 3, kind: 'decision', who: 'group', settled_by: 'everyone agreed' },
+    { n: 4, kind: 'decision', who: 'group', settled_by: 'Yes, we will invite them' },
+    { n: 5, kind: 'open_question' }
+  ]);
+  const candidates = [
+    candidate('The team is going ahead with Tuesday sends.'),
+    candidate('The team is going ahead with Tuesday sends.'),
+    candidate('The team is going ahead with Tuesday sends.'),
+    candidate('Yes, we will invite them.'),
+    candidate('Should we invite partners?', 'open_question')
+  ];
+  const result = await verifyCandidates({ candidates, sources: [source], strict: true });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.kept.map((c: any) => [c.evidence.quote, c.kind]), [
+    ['The team is going ahead with Tuesday sends.', 'decision'],
+    ['Yes, we will invite them.', 'decision'],
+    ['Should we invite partners?', 'open_question']
+  ], 'one person, words not in the lines shown: dropped');
+  assert.match(g.__llmCalls.at(-1).messages[0].content, /"who"/, 'the strict prompt asks who settled it');
+
+  g.__checkChat = () => reply([{ n: 1, kind: 'decision', who: 'group', settled_by: 'Yes' }]);
+  const short = await verifyCandidates({ candidates: [candidate('Yes, we will invite them.')], sources: [source], strict: true });
+  assert.equal(short.kept.length, 1, 'five words is enough');
+  g.__checkChat = () => reply([{ n: 1, kind: 'decision', who: 'group', settled_by: 'Should we invite partners' }]);
+  const tiny = await verifyCandidates({ candidates: [candidate('Should we invite partners?')], sources: [source], strict: true });
+  assert.equal(tiny.kept.length, 0, 'a four-word decision says too little');
+});

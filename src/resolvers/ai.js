@@ -247,6 +247,23 @@ When you are unsure, answer "none". Judge only the candidate sentence, using the
 Reply with JSON only, one verdict per candidate:
 {"verdicts":[{"n":1,"kind":"decision"}]}`;
 
+/**
+ * The stricter check: a decision must say who settled it and quote the words that show the group
+ * did. A decision kept only on one person's say-so, or without such words in the lines shown, is
+ * dropped. Measured against the current check in benchmark/README.md.
+ */
+const STRICT_VERIFY_PROMPT = `${VERIFY_PROMPT.split('\n\nReply with JSON only')[0]}
+
+For every "decision", also say who settled it and quote the words that show it:
+- "who": "group" when the lines shown record that the group, the team, a committee or everyone settled it (for example "consensus", "agreed", "no objections", "we will", a motion that passed); "one_person" when only one person says it, even firmly ("go for it", "I think we should", "not willing to"); "unclear" otherwise.
+- "settled_by": the exact words, copied from the candidate or the lines around it, that show the group settled it. Leave it empty if there are none.
+If "who" is not "group", answer "none" for that candidate instead of "decision".
+
+Reply with JSON only, one verdict per candidate:
+{"verdicts":[{"n":1,"kind":"decision","who":"group","settled_by":"no objections"}]}`;
+/** A decision must carry what was decided: "go for it" alone tells a reader nothing. */
+const MIN_DECISION_WORDS = 5;
+
 const VERIFY_KINDS = new Set(['decision', 'open_question', 'proposal', 'none']);
 const CONTEXT_LINES = 2;
 const MAX_VERIFY_TOKENS = 8000;
@@ -273,6 +290,21 @@ export function sourcesFromNumbered(text, ids) {
   return sources.map(({ id, lines }) => ({ id, text: lines.join('\n') }));
 }
 
+const squash = (text) => String(text ?? '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+
+/**
+ * The stricter check's extra conditions for a decision: the group settled it, the words that show
+ * it are really in the lines the model saw, and the quote says what was decided.
+ */
+function strictDecision(candidate, verdict, sources) {
+  if (verdict.who !== 'group') return false;
+  const settledBy = squash(verdict.settled_by);
+  if (!settledBy) return false;
+  const { before, after } = candidateContext(candidate, sources);
+  if (!squash([...before, candidate.evidence.quote, ...after].join(' ')).includes(settledBy)) return false;
+  return candidate.evidence.quote.trim().split(/\s+/).length >= MIN_DECISION_WORDS;
+}
+
 /** The candidate's sentence with up to two lines before and after it, from its own source. */
 function candidateContext(candidate, sources) {
   const source = sources.find((s) => s.id === candidate.source?.id);
@@ -287,7 +319,7 @@ function candidateContext(candidate, sources) {
  * benchmark labels use, and keeps only confirmed ones, with the kind the check gave. A reply
  * that can't be read keeps nothing (the AI findings are left out, never shown unchecked).
  */
-export async function verifyCandidates({ candidates, sources }) {
+export async function verifyCandidates({ candidates, sources, strict = false }) {
   if (candidates.length === 0) return { ok: true, kept: [], dropped: 0, usage: null };
   const listing = candidates.map((candidate, i) => {
     const { before, after } = candidateContext(candidate, sources);
@@ -303,7 +335,7 @@ export async function verifyCandidates({ candidates, sources }) {
     response = await chat({
       model: AI_MODEL,
       max_completion_tokens: MAX_VERIFY_TOKENS,
-      messages: [{ role: 'system', content: VERIFY_PROMPT }, { role: 'user', content: listing }]
+      messages: [{ role: 'system', content: strict ? STRICT_VERIFY_PROMPT : VERIFY_PROMPT }, { role: 'user', content: listing }]
     });
   } catch (error) {
     console.error('Decision Drift Radar AI check failed', errorLabel(error));
@@ -314,11 +346,14 @@ export async function verifyCandidates({ candidates, sources }) {
   if (!Array.isArray(verdicts) || ['length', 'max_tokens'].includes(choice?.finish_reason)) {
     return { ok: false, error: 'The AI check reply could not be read.', reason: `finish ${choice?.finish_reason ?? 'none'}, ${Array.isArray(verdicts) ? 'verdicts' : 'no verdicts'}` };
   }
-  const byNumber = new Map(verdicts.filter((v) => VERIFY_KINDS.has(v?.kind)).map((v) => [Number(v.n), v.kind]));
+  const byNumber = new Map(verdicts.filter((v) => VERIFY_KINDS.has(v?.kind)).map((v) => [Number(v.n), v]));
   const kept = [];
   candidates.forEach((candidate, i) => {
-    const kind = byNumber.get(i + 1);
-    if (kind && kind !== 'none') kept.push({ ...candidate, kind });
+    const verdict = byNumber.get(i + 1);
+    const kind = verdict?.kind;
+    if (!kind || kind === 'none') return;
+    if (strict && kind === 'decision' && !strictDecision(candidate, verdict, sources)) return;
+    kept.push({ ...candidate, kind });
   });
   return { ok: true, kept, dropped: candidates.length - kept.length, usage: response?.usage ?? null };
 }
