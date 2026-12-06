@@ -445,6 +445,40 @@ export async function runAiJob(event) {
   });
 }
 
+const autoKey = (projectKey) => `ai-auto:${projectKey}`;
+const autoLastKey = (projectKey) => `ai-auto-last:${projectKey}`;
+/** An automatic AI pass runs at most once a day per project, and counts towards the site's daily limit. */
+export const AUTO_AI_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+export async function autoAiEnabled(projectKey) {
+  return (await kvs.get(autoKey(projectKey))) === true;
+}
+
+export function setAutoAiEnabled(projectKey, enabled) {
+  return kvs.set(autoKey(projectKey), enabled);
+}
+
+/**
+ * After a project scan by a person: starts the background AI pass when a project admin has turned
+ * the automatic pass on and it hasn't run automatically in the last day. It reads only what that
+ * scan read. Never throws: a scan never fails because of it.
+ */
+export async function maybeStartAutoAiJob({ projectKey, sources, known, now = Date.now() }) {
+  try {
+    if (!(await autoAiEnabled(projectKey))) return { started: false };
+    const last = await kvs.get(autoLastKey(projectKey));
+    if (typeof last === 'number' && now - last < AUTO_AI_INTERVAL_MS) return { started: false };
+    if (stillRunning(await kvs.get(jobKey(projectKey)))) return { started: false };
+    const started = await startAiJob({ projectKey, sources, known });
+    if (!started.ok) return { started: false };
+    await kvs.set(autoLastKey(projectKey), now);
+    return { started: Boolean(started.pending) };
+  } catch (error) {
+    console.warn('Decision Drift Radar could not start the automatic AI pass', errorLabel(error));
+    return { started: false };
+  }
+}
+
 /** The project's AI job record: `none`, `running`, `failed` (with its message) or `done`. */
 export async function aiJobStatus(projectKey) {
   const job = await kvs.get(jobKey(projectKey));
