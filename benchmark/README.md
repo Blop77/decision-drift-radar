@@ -1,8 +1,33 @@
 # Accuracy benchmark
 
-How well does the rule-based extractor find decisions, open questions and proposals in real meeting notes that were never written for it? This benchmark uses 64 hand-labelled meeting-notes files from open-source projects: three development sets used for tuning and five sets used only for checking. Each dated section below says which sets it used and when they were frozen.
+How well does the rule-based extractor find decisions, open questions and proposals in real meeting notes that were never written for it? This benchmark uses 72 hand-labelled meeting-notes files from open-source projects: four sets used for tuning (one of them, fresh3, was a test set until it was scored once) and five sets used only for checking. Each dated section below says which sets it used and when they were frozen.
 
 Run it with `npm run benchmark` (Node 22.18 or later, no install needed). It scores the current rules, shows the published scores of the earlier rules beside them as fixed numbers, prints a summary and writes [RESULTS.md](RESULTS.md) with every miss and false alarm.
+
+## A fifth fresh set for the conversational rules (6 December 2026)
+
+The fresh3 result below left one known cause of false calls: a short topic heading, "package.json resolution and exports #33460", treated as a decisions section. Fixing it meant learning from fresh3, so fresh3 now counts as a tuning set, and we checked both rule changes on a new frozen set.
+
+**Protocol.**
+- **Rule change first:** a heading now marks a decisions section only when the word opens or closes it ("Key decisions", "Decisions made", "Resolutions"). Singular "resolution" no longer counts, because "Module resolution" names a topic. On fresh3 this cut false decision calls from 25 to 3; every other set was unchanged. The rules were committed (`8e8f43a`) before fresh4 was labelled.
+- **Selection:** `fresh4/` has the next 4 files of 3–25 KB walking back from the oldest date already used, in nodejs/modules `doc/meetings/` and the Rust language team `minutes/`, at the same pinned commits ([sources-fresh4.tsv](sources-fresh4.tsv)).
+- **Labels:** labelled by hand by a separate labeller (a Claude subagent) with no access to the rules or any model. This time its report gave counts only, with no example lines: 25 strict decisions, 20 open questions, 38 proposals, and 224 ambiguous labels.
+- **Freeze:** frozen and committed (`de36d3f`, [fresh4/FROZEN.txt](fresh4/FROZEN.txt)) before any rule ran on it, then scored once with [score-conversational.ts](score-conversational.ts).
+
+**Results** (precision / recall; "before" is the rules at `df7e0b3`, before any conversational tuning):
+
+| Set | Rules | Decisions | Anything flagged (kind ignored) |
+| --- | --- | --- | --- |
+| Fifth fresh set (fresh4, frozen, scored once) | before | 1 found, 13 false, 24 missed (7% / 4%) | 25 found, 46 false, 58 missed (35% / 30%) |
+| | now | 4 found, 3 false, 21 missed (57% / 16%) | 27 found, 36 false, 56 missed (43% / 33%) |
+| fresh3 (now a tuning set) | before | 1 found, 27 false, 14 missed (4% / 7%) | 10 found, 62 false, 27 missed (14% / 27%) |
+| | now | 3 found, 3 false, 12 missed (50% / 20%) | 12 found, 39 false, 25 missed (24% / 32%) |
+
+**What this says, plainly**
+- **The conversational rules carried over to unseen notes, modestly.** On fresh4, decisions found rose from 1 to 4 of 25, and false decision calls fell from 13 to 3. The heading fix itself made no difference on fresh4: it has no such heading.
+- **Recall on transcripts is still low:** 4 of 25. Most missed decisions are phrased as a question the group then accepted ("any final concerns before I start FCP?"), as one person's summary ("sounds like a consensus would be …"), or as a plan ("we wish to require …").
+- **Two of the 3 false calls are near misses, scored as false.** Each is the first part of a labelled decision line, but shorter than half of it, so the published matching rule counts it as false. We did not change the matcher after seeing this.
+- **Small sample:** 25 strict decisions. Read the percentages as indicative.
 
 ## Conversational notes: a third development set and a fourth fresh set (5 December 2026)
 
