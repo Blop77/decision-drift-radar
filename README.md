@@ -6,7 +6,7 @@ Decision Drift Radar helps teams catch decisions recorded in Confluence or Jira 
 
 [![Tests](https://github.com/Blop77/decision-drift-radar/actions/workflows/test.yml/badge.svg)](https://github.com/Blop77/decision-drift-radar/actions/workflows/test.yml)
 
-**[▶ Watch the 2-minute demo on YouTube](https://youtu.be/PW7zvf0WcLM)**, recorded on the production build (4.1.0).
+**[▶ Watch the 2-minute demo on YouTube](https://youtu.be/-ZiFfpwD8YU)**, recorded on the production build (4.8.0), in 4K.
 
 ## Try it
 
