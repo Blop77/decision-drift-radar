@@ -22,6 +22,23 @@ import { Card, P, SiteLink } from './ui.jsx';
 
 const panel = { paddingTop: token('space.200') };
 
+/** Adds the AI pass's verified conflicts to the matching issues of the findings already shown. */
+function withConflicts(result, conflicts) {
+  if (!result?.ok || !conflicts?.length) return result;
+  const mark = (candidate) => {
+    const mine = conflicts.filter((c) => c.candidateId === candidate.id);
+    if (!mine.length) return candidate;
+    return {
+      ...candidate,
+      affectedIssues: candidate.affectedIssues.map((affected) => {
+        const conflict = mine.find((c) => c.issueKey === affected.issueKey);
+        return conflict ? { ...affected, aiConflict: { phrase: conflict.phrase }, reasons: conflict.reasons ?? affected.reasons } : affected;
+      })
+    };
+  };
+  return { ...result, candidates: result.candidates.map(mark) };
+}
+
 export default function App() {
   const [context, setContext] = useState(null);
   const siteUrl = context?.siteUrl;
@@ -94,7 +111,10 @@ export default function App() {
       }
       if (response?.ok && response.pending) {
         setAiError('The AI pass is still running. Its findings will appear here when you scan again in a few minutes.');
-      } else if (response?.ok) setAiResult(response);
+      } else if (response?.ok) {
+        setAiResult(response);
+        setResult((current) => withConflicts(current, response.conflicts));
+      }
       else setAiError(response?.error ?? 'The AI pass could not complete.');
     } catch {
       setAiError('The AI pass could not complete. The current findings are unaffected.');
@@ -122,7 +142,10 @@ export default function App() {
       const response = await invoke('getSampleAiFindings');
       if (response?.ok && response.pending) {
         setAiError('The AI pass is still running. Its findings will appear here when you scan again in a few minutes.');
-      } else if (response?.ok) setAiResult(response);
+      } else if (response?.ok) {
+        setAiResult(response);
+        setResult((current) => withConflicts(current, response.conflicts));
+      }
       else setAiError(response?.error ?? 'The AI pass could not complete.');
     } catch {
       setAiError('The AI pass could not complete. The current findings are unaffected.');
@@ -273,10 +296,16 @@ export default function App() {
           </Inline>
           {aiLoading && <Inline space="space.100" alignBlock="center"><Spinner size="small" /><P>{result.sample ? 'Reading the sample pages and issues…' : 'The AI is reading your pages and issues in the background. This usually takes under a minute; you can leave this page and the findings will appear on your next scan.'}</P></Inline>}
           {aiError && <SectionMessage appearance="warning" title="AI pass not run"><P>{aiError}</P></SectionMessage>}
-          {aiResult?.ok && !aiResult.saved && aiResult.candidates.length === 0 && (
+          {aiResult?.ok && !aiResult.saved && aiResult.candidates.length === 0 && !(aiResult.conflicts?.length > 0) && (
             <SectionMessage appearance="information" title="Nothing more found">
               <P>The AI found no further decisions with a quote it could match to the source.</P>
             </SectionMessage>
+          )}
+          {aiResult?.ok && aiResult.conflicts?.length > 0 && (
+            <P>
+              {`The AI also marked ${aiResult.conflicts.length} ${aiResult.conflicts.length === 1 ? 'issue' : 'issues'} with `}<strong>AI: may contradict</strong>
+              {`: ${aiResult.conflicts.length === 1 ? 'its text seems' : 'their text seems'} to describe a plan a decision changed, without the decision's exact replaced wording. Each phrase is quoted from the issue. These are suggestions for a teammate to check and are not counted as drifts.`}
+            </P>
           )}
           {aiResult?.ok && aiResult.candidates.length > 0 && (
             <Stack space="space.200">
@@ -390,7 +419,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <label htmlFor="project-key" style={{ fontSize: '12px', fontWeight: 600 }}>Jira project key</label>
+                  <label htmlFor="project-key" style={{ fontSize: '12px', fontWeight: 600 }}>{projects ? 'Jira project key' : 'Jira project'}</label>
                   <Textfield
                     id="project-key"
                     name="projectKey"
