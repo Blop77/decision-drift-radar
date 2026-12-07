@@ -6,7 +6,7 @@ import api, { route } from '@forge/api';
 import { extractDecisions } from '../domain/extractDecisions';
 import { issueSources, pageSource, toIssueRecord } from './normalize';
 import { discoverViaGraph } from './graph';
-import { savedAiCandidates } from './ai';
+import { attachAiConflicts, savedAiCandidates } from './ai';
 import { linkedPageSources } from './linked-pages';
 
 const ISSUE_FIELDS = 'summary,status,labels,updated,description,comment,reporter,project';
@@ -160,11 +160,14 @@ export async function scanProject(projectKey, { cloudId } = {}) {
 
   const sources = [...pages, ...rawIssues.flatMap((issue) => issueSources(issue, projectKey))];
   const issueRecords = rawIssues.map((issue) => toIssueRecord(issue, projectKey));
-  const { candidates, notice } = analyze(sources, issueRecords);
-  const ai = await savedAiCandidates({ projectKey, sources, issues: issueRecords, known: candidates });
+  const analyzed = analyze(sources, issueRecords);
+  const { notice } = analyzed;
+  const ai = await savedAiCandidates({ projectKey, sources, issues: issueRecords, known: analyzed.candidates });
+  const candidates = await attachAiConflicts(projectKey, analyzed.candidates, issueRecords);
+  const aiCandidates = await attachAiConflicts(projectKey, ai.candidates, issueRecords);
   return {
     ok: true, rawIssues, pages, warnings, candidates, notice, sources, issueRecords, graph, readAt,
-    aiCandidates: ai.candidates, aiSavedAt: ai.savedAt, linkedHidden, coverage: { moreIssues, morePages: Boolean(morePages), pageLimit: MAX_PAGES }
+    aiCandidates, aiSavedAt: ai.savedAt, linkedHidden, coverage: { moreIssues, morePages: Boolean(morePages), pageLimit: MAX_PAGES }
   };
 }
 
@@ -202,8 +205,11 @@ export async function scanIssue(issueKey, projectKey, { cloudId } = {}) {
   const rawIssues = [rawIssue, ...others];
   const sources = [...pages, ...rawIssues.flatMap((issue) => issueSources(issue, projectKey))];
   const projectRecords = rawIssues.map((issue) => toIssueRecord(issue, projectKey));
-  const { candidates, notice } = analyze(sources, projectRecords);
-  const ai = await savedAiCandidates({ projectKey, sources, issues: projectRecords, known: candidates });
+  const analyzed = analyze(sources, projectRecords);
+  const { notice } = analyzed;
+  const ai = await savedAiCandidates({ projectKey, sources, issues: projectRecords, known: analyzed.candidates });
+  const candidates = await attachAiConflicts(projectKey, analyzed.candidates, projectRecords);
+  ai.candidates = await attachAiConflicts(projectKey, ai.candidates, projectRecords);
   const forThisIssue = (list) => list
     .filter((c) => c.affectedIssues.some((a) => a.issueKey === issueKey))
     .map((c) => ({ ...c, affectedIssues: c.affectedIssues.filter((a) => a.issueKey === issueKey) }));

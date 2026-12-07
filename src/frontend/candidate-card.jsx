@@ -358,7 +358,11 @@ export function CandidateCard({ candidate, siteUrl, issueUrls = {}, hideIssueKey
                   {affected.wordingStatus === 'outdated' && <Lozenge appearance="moved">Outdated wording found</Lozenge>}
                   {/* The drift line below already says so for a corrected issue; show the label once. */}
                   {affected.wordingStatus === 'replacement-found' && !affected.drift?.replacementFound && <Lozenge appearance="success">Replacement wording found</Lozenge>}
+                  {affected.aiConflict && <Lozenge appearance="new">AI: may contradict</Lozenge>}
                 </Inline>
+                {affected.aiConflict && (
+                  <Text><Em>The AI pass found {`\u201c${affected.aiConflict.phrase}\u201d`} in this issue, which may contradict the decision. Check it; this is not counted as a drift.</Em></Text>
+                )}
                 <DriftLine drift={affected.drift} />
                 {!sample && onPreviewFix && affected.wordingStatus === 'outdated' && (
                   <FixAction issueKey={affected.issueKey} onPreviewFix={onPreviewFix} onApplyFix={onApplyFix} />
