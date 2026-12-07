@@ -129,13 +129,31 @@ export function extractChange(text: string): WordingChange | undefined {
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** True when the issue's title or description contains `phrase`, ignoring case and spacing, at word boundaries. */
+/**
+ * Words right before a phrase that name it as the thing being replaced: an issue that says
+ * "analyzed instead of when it is defined" restates the change; it does not still use the old wording.
+ */
+const REPLACED_BEFORE = /(?:\binstead of|\brather than|\bno longer|\breplac(?:e|es|ed|ing)|\b(?:move|moves|moved|moving|switch|switches|switched|switching|migrate|migrates|migrated|migrating|change|changes|changed|changing) from)(?: the| a| an)?\s*$/;
+
+/**
+ * True when the issue's title or description contains `phrase`, ignoring case and spacing, at word
+ * boundaries, other than where the issue names it as replaced ("instead of …", "rather than …",
+ * "replace …", "switch from …", "no longer …").
+ */
 export function issueStillMentions(issue: Pick<IssueRecord, 'title' | 'description'> | null | undefined, phrase: string | undefined): boolean {
   if (!issue || typeof phrase !== 'string') return false;
   const wanted = comparable(phrase);
   if (!wanted) return false;
-  const pattern = new RegExp(`(?:^|[^\\p{L}\\p{N}])${wanted.split(' ').map(escapeRegExp).join('\\s+')}(?=$|[^\\p{L}\\p{N}])`, 'u');
-  return [issue.title, issue.description].some((field) => typeof field === 'string' && pattern.test(comparable(field)));
+  const pattern = new RegExp(`(^|[^\\p{L}\\p{N}])${wanted.split(' ').map(escapeRegExp).join('\\s+')}(?=$|[^\\p{L}\\p{N}])`, 'gu');
+  return [issue.title, issue.description].some((field) => {
+    if (typeof field !== 'string') return false;
+    const text = comparable(field);
+    for (const m of text.matchAll(pattern)) {
+      const start = (m.index ?? 0) + m[1].length;
+      if (!REPLACED_BEFORE.test(text.slice(Math.max(0, start - 40), start))) return true;
+    }
+    return false;
+  });
 }
 
 // ---------------------------------------------------------------------------

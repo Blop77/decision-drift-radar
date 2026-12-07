@@ -11,6 +11,8 @@ export interface SentenceCase {
   before?: string[];
   after?: string[];
   title?: string;
+  /** The source type; a Confluence page unless set. */
+  type?: 'jira_comment';
   expect: DecisionKind | null;
 }
 
@@ -65,7 +67,22 @@ export const sentenceCases: SentenceCase[] = [
   { rule: 'rough consensus label', text: 'Rough consensus: we need a clear story for long-running servers.', expect: 'decision' },
   { rule: 'spoken agreement', text: 'scottmcm: Let’s do it!', expect: 'decision' },
   { rule: 'one speaker agreeing is a view', text: 'joshtriplett: Agreed, and they want to start small.', expect: null },
-  { rule: '"is resolved to" describes resolution, not a decision', text: 'MB: Everything is resolved to yourself.', expect: null }
+  { rule: '"is resolved to" describes resolution, not a decision', text: 'MB: Everything is resolved to yourself.', expect: null },
+  // From Apache Jira comments (7 December 2026): wording that looks like a decision but is not one.
+  { rule: 'licence boilerplate in pasted code', text: '+ * Unless required by applicable law or agreed to in writing, software', expect: null },
+  { rule: 'a workflow status change', text: 'Transitioning issue from Resolved to Closed to based on resolution field value.', expect: null },
+  { rule: '"it is resolved" is issue status', text: 'Looks like it is resolved in 3.8.0.', expect: null },
+  { rule: '"resolved it by" is a fix, not a decision', text: 'I resolved it by setting the replica identity on the source table.', expect: null },
+  { rule: 'name resolution', text: 'A read is then never resolved against the catalog before flow analysis.', expect: null },
+  { rule: 'a code-review approval', text: 'I approved the PR.', expect: null },
+  { rule: 'an approval of a patch is code review', text: 'The patch was approved by two committers.', expect: null },
+  { rule: '"agree to that" is a view', text: 'Agree to that, a value of 1 can cause odd cases.', expect: null },
+  { rule: 'not everyone agrees', text: 'Not everyone agrees it is the right approach.', expect: null },
+  { rule: 'until it is approved', text: 'Issues that need a proposal are not assigned until the proposal is approved.', expect: null },
+  { rule: 'a commenter agreeing is a view', text: '[~martijnvisser] thanks, and agreed on the cause.', type: 'jira_comment', expect: null },
+  { rule: 'a decision in a comment still counts', text: 'After discussing with Jose, we decided to repurpose this ticket.', type: 'jira_comment', expect: 'decision' },
+  { rule: '"resolved that" is still a decision', text: 'The committee resolved that releases need two approvals.', expect: 'decision' },
+  { rule: 'an "Agreed:" label in a comment is still a decision', text: 'Agreed: we ship the fix in 4.1.', type: 'jira_comment', expect: 'decision' }
 ];
 
 /** Sentences the change rules should read, and what they should find. */
