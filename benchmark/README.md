@@ -20,6 +20,17 @@ The other sets are meeting notes. This one checks how the rules behave on real J
 
 **What this says, plainly.** The fixes removed about 2,420 false decision calls and lost no real one found in the sample. But on real Jira comments most decision calls are still wrong: about four in five. Most of the remaining false calls are one person's own plan ("I decided to add a dependency…"), which the rules read as a decision. The meeting-notes numbers above do not carry over to Jira comments. This set is now spent: fixing the first-person case has to be done on the development projects and measured on another fresh set.
 
+**Second round: one commenter's own view (8 December 2026).** Rules changed on the 11 development projects only (`d4a5ef6`): in a Jira comment, one commenter's own plan ("I decided to…", "I've decided…"), review ("Approved on GitHub.", "Approved."), "no objection from me", hedged views ("I think we all agree…") and "Resolved in master: …" status lines are not decisions; group wording ("we agreed", "it was agreed", "as agreed") still is. On the development projects this took decision calls from 300 to 173; every meeting-notes set above scores exactly as before.
+
+Measured on a second set, frozen before any run (`353817b`, [apache-jira-2/FROZEN.txt](apache-jira-2/FROZEN.txt)): eight more projects never read before (CALCITE, TIKA, PDFBOX, STORM, TEZ, FLUME, OOZIE, SAMZA), selected the same way, 30,208 comments. Each rule version ran once; all 94 decision calls of the new rules and a random 100 of the 2,096 calls only the production rules made were labelled blind by another separate Claude instance, with the same definitions plus "a decision made by another, upstream project is not", which the first labeller had already applied. Labels: [apache-jira-2/labels.json](apache-jira-2/labels.json).
+
+| Rules | Decision calls | Real decisions | Precision |
+| --- | --- | --- | --- |
+| Production (`723d214`) | 2,190 | about 51 (1 of a random 100 old-only calls was real) | about 2% |
+| New (`d4a5ef6`) | 94 | 30 | 32% |
+
+The new rules make one decision call for every 23 the production rules made, and about a third of them are real. They also drop some real decisions: the one real old-only call in the sample was "Agreed to update to 2.7.1 for the master branch.", which the comment rule reads as one commenter agreeing. From a sample of 100, the number of real decisions dropped this way is very uncertain (on the order of 20 on this set, against 30 kept). Precision on Jira comments is still low; the two sets differ, so 22% and 32% are not a before-and-after of the same data.
+
 ## A stricter AI check, tried and not adopted (6 December 2026)
 
 The AI pass finds decisions the rules miss, but on the third fresh set it also added false decision calls. We tried a stricter second-step check. It required a decision to be settled by the group, not one person, and to quote the words that show this, which must appear in the lines shown. The decision itself also had to say what was decided, in five words or more.

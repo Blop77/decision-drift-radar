@@ -16,6 +16,6 @@ const sampleTrue = sample.filter((l: any) => l.label === 'decision').length;
 const oldOnly = counts.before - counts.after;
 const beforeEstimate = afterTrue + (sampleTrue / sample.length) * oldOnly;
 console.log(`Comments: ${counts.comments}. Decision calls: before ${counts.before}, after ${counts.after}.`);
-console.log(`After (1608c88): ${afterTrue} of ${after.length} labelled real decisions (${pct(afterTrue, after.length)}).`);
+console.log(`After (d4a5ef6): ${afterTrue} of ${after.length} labelled real decisions (${pct(afterTrue, after.length)}).`);
 console.log(`Old-only calls: ${sampleTrue} of a random ${sample.length} of ${oldOnly} labelled real decisions.`);
 console.log(`Before (723d214), estimated: about ${Math.round(beforeEstimate)} of ${counts.before} real (${pct(beforeEstimate, counts.before)}).`);
