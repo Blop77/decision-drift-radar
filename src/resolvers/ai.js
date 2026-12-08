@@ -401,8 +401,12 @@ export async function checkConflicts(pairs) {
     console.error('Decision Drift Radar AI conflict check failed', errorLabel(error));
     return { ok: false, conflicts: [] };
   }
-  const found = parseJsonObject(response?.choices?.[0]?.message?.content)?.conflicts;
-  if (!Array.isArray(found)) return { ok: false, conflicts: [] };
+  const choice = response?.choices?.[0];
+  const found = parseJsonObject(choice?.message?.content)?.conflicts;
+  if (!Array.isArray(found)) {
+    console.warn(`Decision Drift Radar AI conflict reply could not be read: ${pairs.length} pairs, finish ${choice?.finish_reason ?? 'none'}`);
+    return { ok: false, conflicts: [] };
+  }
   const conflicts = [];
   for (const item of found) {
     const pair = pairs[Number(item?.pair) - 1];
@@ -412,6 +416,7 @@ export async function checkConflicts(pairs) {
     if (conflicts.some((c) => c.candidateId === pair.candidateId && c.issueKey === pair.issueKey)) continue;
     conflicts.push({ candidateId: pair.candidateId, issueKey: pair.issueKey, phrase });
   }
+  console.log(`Decision Drift Radar AI conflict check: ${pairs.length} pairs, ${found.length} suggested, ${conflicts.length} kept`);
   return { ok: true, conflicts };
 }
 
