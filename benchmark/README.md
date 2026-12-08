@@ -4,6 +4,22 @@ How well does the rule-based extractor find decisions, open questions and propos
 
 Run it with `npm run benchmark` (Node 22.18 or later, no install needed). It scores the current rules, shows the published scores of the earlier rules beside them as fixed numbers, prints a summary and writes [RESULTS.md](RESULTS.md) with every miss and false alarm.
 
+## Real Jira comments: Apache projects (7–8 December 2026)
+
+The other sets are meeting notes. This one checks how the rules behave on real Jira comments, where most of the app's text comes from.
+
+- **Development data (used for fixes):** the latest 300 issues of 11 Apache projects (KAFKA, FLINK, CASSANDRA, SPARK, HIVE, HBASE, ARROW, BEAM, CAMEL, IGNITE, HADOOP; 35,970 comments), read with the replay probe. It showed two kinds of false alarm. An issue that restates a change ("analyzed instead of when it is defined", SPARK-62332) was flagged as still using the old wording; it is no longer. And many "decisions" were not decisions: licence headers in pasted code ("…or agreed to in writing…", 985 of HADOOP's 990), workflow bots ("Transitioning issue from Resolved to Closed"), issue status ("it is resolved in 3.8.0"), code-review approvals ("I approved the PR") and a commenter's own "agreed on the cause". The rules were changed for these (`1608c88`); every meeting-notes set above scores exactly as before. With the fixed rules, the 11 projects produced no drift flag at all: we found no real case of an issue still using wording a recorded decision replaced.
+- **Test set (frozen before any run):** eight projects never read before (ZOOKEEPER, KUDU, NIFI, PHOENIX, SOLR, DRILL, IMPALA, ACCUMULO): up to 300 of the most recent issues per project whose comments use decision wording, every comment of those issues (22,577 comments). Only references are stored ([apache-jira/comments.tsv](apache-jira/comments.tsv): issue key, comment id, time, SHA-256 of the text); [run.ts](apache-jira/run.ts) fetches the text again and checks the hash. Frozen in `4684500` ([FROZEN.txt](apache-jira/FROZEN.txt)). Because issues were chosen for decision wording, this set measures precision only, not recall.
+- **Run once:** rules before (`723d214`) made 2,610 decision calls; rules after (`1608c88`) made 190, all of which the old rules also made.
+- **Labels:** every one of the 190, plus a random 100 of the 2,420 calls only the old rules made, shuffled together and labelled by a separate Claude instance that saw only the definitions, the sentence and its comment, not which rules flagged it. "Decision" means a group or the project decided, agreed, approved or resolved something; one person's own plan, agreement with a point, code-review approvals, issue status and technical uses of "resolved" are not. A first attempt with a local open-weight model (gpt-oss-20b) was dropped: on a spot check of 30 it agreed with a careful reading on only 18. Labels: [apache-jira/labels.json](apache-jira/labels.json) (comment id and sentence hash, no text); scorer: [score.ts](apache-jira/score.ts).
+
+| Rules | Decision calls | Real decisions | Precision |
+| --- | --- | --- | --- |
+| Before (`723d214`) | 2,610 | about 42 (none of a random 100 old-only calls was real) | about 2% |
+| After (`1608c88`) | 190 | 42 | 22% |
+
+**What this says, plainly.** The fixes removed about 2,420 false decision calls and lost no real one found in the sample. But on real Jira comments most decision calls are still wrong: about four in five. Most of the remaining false calls are one person's own plan ("I decided to add a dependency…"), which the rules read as a decision. The meeting-notes numbers above do not carry over to Jira comments. This set is now spent: fixing the first-person case has to be done on the development projects and measured on another fresh set.
+
 ## A stricter AI check, tried and not adopted (6 December 2026)
 
 The AI pass finds decisions the rules miss, but on the third fresh set it also added false decision calls. We tried a stricter second-step check. It required a decision to be settled by the group, not one person, and to quote the words that show this, which must appear in the lines shown. The decision itself also had to say what was decided, in five words or more.
