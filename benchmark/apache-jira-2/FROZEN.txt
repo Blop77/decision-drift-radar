@@ -1,0 +1,11 @@
+Second Apache Jira comment set, frozen 2026-12-08T07:13:33Z before any rules ran on it.
+Projects: CALCITE TIKA PDFBOX STORM TEZ FLUME OOZIE SAMZA (none run or read before). Same selection as apache-jira: up to 300 most recently created issues per project whose comments use decision wording; every comment of those issues.
+Rules compared: before = main 723d214 (production), after = d4a5ef6 (committed before this freeze). The first-person and review rules in d4a5ef6 were made on the 11 development projects only.
+Comment text is not stored here; run.ts fetches each comment again and checks its SHA-256.
+
+SHA-256:
+2a9e75a720122d7918ebf2492566ffbae3066854bc2f6f113b89fcd3073bbb3f  comments.tsv
+6ac793b28ea6cc849203cbad1ba5a57eb46310e6660c9252afb8a101b66eec47  collect.ts
+05baf54e1d729994bb1fb13fbcc2c05ee009296ea5b6c381540baab3d4dec595  jira.ts
+c5a2ad31f3907f5af2b5f68b71ab917babfac0cc06bb35931c87ab608a091689  run.ts
+3238ca6c5dcd318914f3d9883aefda245be32ea65c78376733d87d5cbe05fd1a  score.ts

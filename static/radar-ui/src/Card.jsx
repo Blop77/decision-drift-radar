@@ -345,7 +345,11 @@ export function CandidateCard({
                     <P>May affect {issueLink(affected.issueKey)}{` · ${matchStrength(affected)}`}</P>
                     {affected.wordingStatus === 'outdated' && <Lozenge appearance="moved">Outdated wording found</Lozenge>}
                     {affected.wordingStatus === 'replacement-found' && !affected.drift?.replacementFound && <Lozenge appearance="success">Replacement wording found</Lozenge>}
+                    {affected.aiConflict && <Lozenge appearance="new">AI: may contradict</Lozenge>}
                   </Inline>
+                  {affected.aiConflict && (
+                    <P italic subtle size="small">The AI pass found {`\u201c${affected.aiConflict.phrase}\u201d`} in this issue, which may contradict the decision. Check it; this is not counted as a drift.</P>
+                  )}
                   <DriftLine drift={affected.drift} />
                   {!sample && onPreviewFix && affected.wordingStatus === 'outdated' && (
                     <FixAction issueKey={affected.issueKey} onPreviewFix={onPreviewFix} onApplyFix={onApplyFix} onFixed={onFixed} />

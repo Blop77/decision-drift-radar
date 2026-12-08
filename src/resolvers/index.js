@@ -4,7 +4,8 @@ import { kvs } from '@forge/kvs';
 import { toIssueSummary } from './normalize';
 import { analyze, readIssueRecord, resolveFindingForIssue, safeError, scanIssue, scanProject, validProjectKey } from './scan';
 import { SAMPLE_DRIFT_HISTORY, SAMPLE_GRAPH, SAMPLE_PROJECT_KEY, sampleIssues, sampleSources } from './sample-data';
-import { aiJobStatus, autoAiEnabled, draftNoteWithAi, findWithAi, maybeStartAutoAiJob, setAutoAiEnabled, startAiJob } from './ai';
+import { aiJobStatus, attachAiConflicts, autoAiEnabled, draftNoteWithAi, findWithAi, maybeStartAutoAiJob, setAutoAiEnabled, startAiJob } from './ai';
+
 import { confirmRovoDraft, loadRovoDraft } from './rovo-drafts';
 import { lastVisit, radarHistory, resolveAfterFix, saveVisit, trackScan } from './drift';
 import { planWordingFix, WORDING_FIX_PROBLEMS } from './wording-fix';
@@ -20,6 +21,9 @@ import {
 } from './notes';
 import { GENERIC_NOTE, noteComment } from './normalize';
 import { createHash } from 'node:crypto';
+
+/** Each affected issue the AI judged to contradict a decision: candidate id, issue key, phrase and reasons. */
+const aiConflictsOf = (candidates) => candidates.flatMap((c) => c.affectedIssues.filter((a) => a.aiConflict).map((a) => ({ candidateId: c.id, issueKey: a.issueKey, phrase: a.aiConflict.phrase, reasons: a.reasons })));
 
 const resolver = new Resolver();
 
@@ -146,7 +150,7 @@ resolver.define('getProjectRadar', async ({ payload, context }) => {
     const candidates = tracked.candidates.slice(0, extractedCandidates.length);
     const aiCandidates = tracked.candidates.slice(extractedCandidates.length);
     // Opt-in: a project admin can have the AI pass run after a person's scan, at most once a day.
-    const aiAuto = await maybeStartAutoAiJob({ projectKey, sources: scanned.sources, known: [...extractedCandidates, ...scanned.aiCandidates] });
+    const aiAuto = await maybeStartAutoAiJob({ projectKey, sources: scanned.sources, known: [...extractedCandidates, ...scanned.aiCandidates], issues: scanned.issueRecords });
 
     return {
       ok: true,
@@ -607,7 +611,7 @@ resolver.define('getAiFindings', async ({ payload, context }) => {
   try {
     const scanned = await scanProject(projectKey, { cloudId: context?.cloudId });
     if (!scanned.ok) return { ok: false, error: scanned.error };
-    return await startAiJob({ projectKey, sources: scanned.sources, known: [...scanned.candidates, ...scanned.aiCandidates] });
+    return await startAiJob({ projectKey, sources: scanned.sources, known: [...scanned.candidates, ...scanned.aiCandidates], issues: scanned.issueRecords });
   } catch (error) {
     console.error('Decision Drift Radar AI findings failed', error);
     return { ok: false, error: 'The AI pass could not start. The rule-based findings above are unaffected.' };
@@ -635,6 +639,9 @@ resolver.define('getAiJob', async ({ payload, context }) => {
       ok: true,
       pending: false,
       candidates,
+      // Rule findings' issues the AI judged to contradict a decision, checked again on this scan.
+      conflicts: aiConflictsOf(scanned.candidates),
+      conflictCount: job.conflictCount ?? 0,
       newCount: candidates.filter((c) => fresh.has(c.id)).length,
       rejected: job.rejected ?? 0,
       finishedAt: job.finishedAt
@@ -652,9 +659,12 @@ resolver.define('getSampleAiFindings', async ({ context }) => {
     const { candidates: known } = analyze(sampleSources, sampleIssues);
     const result = await findWithAi({ scopeKey: `sample-${SAMPLE_PROJECT_KEY}`, sources: sampleSources, issues: sampleIssues, known });
     if (!result.ok) return result;
+    const ruleFindings = await attachAiConflicts(SAMPLE_PROJECT_KEY, known, sampleIssues, result.conflicts ?? []);
+    const aiFindings = await attachAiConflicts(SAMPLE_PROJECT_KEY, result.candidates, sampleIssues, result.conflicts ?? []);
     return {
       ...result,
-      candidates: result.candidates.map((c) => ({ ...c, source: { ...c.source, url: '' }, review: null, notes: {}, ai: true }))
+      conflicts: aiConflictsOf([...ruleFindings, ...aiFindings]),
+      candidates: aiFindings.map((c) => ({ ...c, source: { ...c.source, url: '' }, review: null, notes: {}, ai: true }))
     };
   } catch (error) {
     console.error('Decision Drift Radar sample AI findings failed', error);

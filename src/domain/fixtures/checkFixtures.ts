@@ -16,14 +16,14 @@ import { changeCases, sentenceCases } from './edgeCases.ts';
 
 const GOLDEN = fileURLToPath(new URL('./expectedDemoOutput.json', import.meta.url));
 
-const page = (text: string, title = 'Team notes', id = 'p1'): SourceRecord => ({
-  id, type: 'confluence_page', title, url: '', projectKey: 'FS', updatedAt: '2026-11-01T00:00:00Z', text
+const page = (text: string, title = 'Team notes', id = 'p1', type: SourceRecord['type'] = 'confluence_page'): SourceRecord => ({
+  id, type, title, url: '', projectKey: 'FS', updatedAt: '2026-11-01T00:00:00Z', text
 });
 
 test('each wording rule gives the expected kind', () => {
   for (const c of sentenceCases) {
     const text = [...(c.before ?? []), c.text, ...(c.after ?? [])].join('\n');
-    const { candidates } = extractDecisions({ sources: [page(text, c.title)], issues: [] });
+    const { candidates } = extractDecisions({ sources: [page(text, c.title, 'p1', c.type)], issues: [] });
     const quote = c.text.replace(/^- /, '');
     const found = candidates.find((x) => x.evidence.quote === quote);
     assert.equal(found?.kind ?? null, c.expect, `${c.rule}: “${c.text}”`);
@@ -41,6 +41,18 @@ test('issueStillMentions ignores case and spacing but respects word boundaries',
   assert.equal(issueStillMentions(issue, 'Monday'), false);
   assert.equal(issueStillMentions(issue, ''), false);
   assert.equal(issueStillMentions(null, 'weekly'), false);
+});
+
+test('issueStillMentions skips the phrase where the issue names it as replaced', () => {
+  // From SPARK-62332 (Apache Jira): the issue restates the change, so it does not drift.
+  const restated = { title: 'Transform the relation of a pipeline flow when the flow is analyzed', description: 'Errors are reported when the flow is analyzed instead of when it is defined.' };
+  assert.equal(issueStillMentions(restated, 'when it is defined'), false);
+  assert.equal(issueStillMentions({ title: 'Plan', description: 'We send updates on Fridays rather than on Mondays.' }, 'on mondays'), false);
+  assert.equal(issueStillMentions({ title: 'Mail', description: 'Replace the old mail relay with the hosted service.' }, 'old mail relay'), false);
+  assert.equal(issueStillMentions({ title: 'Mail', description: 'Switch from the old mail relay soon.' }, 'old mail relay'), false);
+  // Elsewhere in the same text, the old wording still counts.
+  assert.equal(issueStillMentions({ title: 'Plan', description: 'Updates go out on Mondays. Later: Fridays instead of on Mondays.' }, 'on mondays'), true);
+  assert.equal(issueStillMentions({ title: 'Plan', description: 'Status updates go out on Mondays.' }, 'on mondays'), true);
 });
 
 test('evidence is exact, ids are stable, and summaries drop the label', () => {

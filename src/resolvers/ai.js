@@ -323,6 +323,147 @@ export async function verifyCandidates({ candidates, sources }) {
   return { ok: true, kept, dropped: candidates.length - kept.length, usage: response?.usage ?? null };
 }
 
+// ---------------------------------------------------------------------------
+// Drift in meaning: issues that contradict a decision without its exact replaced wording
+// ---------------------------------------------------------------------------
+
+const CONFLICT_PROMPT = `You check whether Jira issues still describe a plan that a recorded decision changed.
+
+Each numbered pair has a decision (with its exact quote) and one issue's title and description. The issue is affected by the decision only if its text states the old plan, or a plan that the decision rules out. Sharing a topic is not enough. An issue that already follows the decision, only mentions the decision, or describes the change itself does not conflict.
+
+For each pair where the issue conflicts, copy the shortest phrase from the issue's title or description, exactly as written, that states the conflicting plan. Leave out pairs that do not conflict. When you are unsure, leave the pair out.
+
+Reply with JSON only, no other text:
+{"conflicts":[{"pair":1,"phrase":"…"}]}`;
+
+const MAX_CONFLICT_PAIRS = 12;
+const MAX_CONFLICT_TOKENS = 2000;
+const CONFLICT_DESCRIPTION_CHARS = 1500;
+const conflictsKey = (projectKey) => `ai-conflicts:${projectKey}`;
+const CONFLICTS_LIMIT = 50;
+
+/**
+ * Decision and issue pairs worth asking about: issues a decision may affect (a key mention or shared
+ * terms) that do not already show the replaced or the new wording. Strongest matches first.
+ */
+export function conflictPairs(candidates, issueRecords) {
+  const byKey = new Map((issueRecords ?? []).map((issue) => [issue.key, issue]));
+  const pairs = [];
+  for (const candidate of candidates ?? []) {
+    if (candidate.kind !== 'decision') continue;
+    for (const affected of candidate.affectedIssues ?? []) {
+      if (affected.wordingStatus === 'outdated' || affected.wordingStatus === 'replacement-found') continue;
+      if ((affected.relevance ?? 0) < 0.5) continue;
+      const issue = byKey.get(affected.issueKey);
+      if (!issue || !String(issue.description ?? '').trim()) continue;
+      pairs.push({
+        candidateId: candidate.id,
+        summary: candidate.summary,
+        quote: candidate.evidence?.quote ?? candidate.summary,
+        issueKey: issue.key,
+        title: String(issue.title ?? ''),
+        description: String(issue.description).slice(0, CONFLICT_DESCRIPTION_CHARS),
+        relevance: affected.relevance ?? 0
+      });
+    }
+  }
+  return pairs.sort((a, b) => b.relevance - a.relevance).slice(0, MAX_CONFLICT_PAIRS);
+}
+
+/** True when `phrase` is in the issue's title or description, ignoring case and spacing. */
+function issueContains(issue, phrase) {
+  const norm = (t) => String(t ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const wanted = norm(phrase);
+  return wanted.length > 0 && [issue?.title, issue?.description].some((field) => norm(field).includes(wanted));
+}
+
+/**
+ * Asks the model which pairs conflict, and keeps a conflict only if its phrase is found in that
+ * issue's text and is not just the decision's own words. Never throws.
+ */
+export async function checkConflicts(pairs) {
+  if (!pairs?.length) return { ok: true, conflicts: [] };
+  const listing = pairs.map((pair, i) => [
+    `Pair ${i + 1}`,
+    `  Decision: ${pair.summary}`,
+    `  Exact quote: "${pair.quote}"`,
+    `  Issue ${pair.issueKey}: ${pair.title}`,
+    `  Description: ${pair.description.replace(/\s+/g, ' ')}`
+  ].join('\n')).join('\n\n');
+  let response;
+  try {
+    response = await chat({
+      model: AI_MODEL,
+      max_completion_tokens: MAX_CONFLICT_TOKENS,
+      messages: [{ role: 'system', content: CONFLICT_PROMPT }, { role: 'user', content: listing }]
+    });
+  } catch (error) {
+    console.error('Decision Drift Radar AI conflict check failed', errorLabel(error));
+    return { ok: false, conflicts: [] };
+  }
+  const found = parseJsonObject(response?.choices?.[0]?.message?.content)?.conflicts;
+  if (!Array.isArray(found)) return { ok: false, conflicts: [] };
+  const conflicts = [];
+  for (const item of found) {
+    const pair = pairs[Number(item?.pair) - 1];
+    const phrase = typeof item?.phrase === 'string' ? item.phrase.trim() : '';
+    if (!pair || phrase.length < 3 || phrase.length > 200) continue;
+    if (!issueContains(pair, phrase) || issueContains({ title: pair.quote }, phrase)) continue;
+    if (conflicts.some((c) => c.candidateId === pair.candidateId && c.issueKey === pair.issueKey)) continue;
+    conflicts.push({ candidateId: pair.candidateId, issueKey: pair.issueKey, phrase });
+  }
+  return { ok: true, conflicts };
+}
+
+async function saveConflicts(projectKey, conflicts) {
+  if (conflicts.length === 0) return;
+  const stored = (await kvs.get(conflictsKey(projectKey)))?.conflicts ?? [];
+  const seen = new Set();
+  const merged = [...conflicts, ...stored].filter((c) => {
+    const id = `${c.candidateId}\u0000${c.issueKey}`;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  }).slice(0, CONFLICTS_LIMIT).map(({ candidateId, issueKey, phrase }) => ({ candidateId, issueKey, phrase }));
+  await kvs.set(conflictsKey(projectKey), { savedAt: new Date().toISOString(), conflicts: merged });
+}
+
+/**
+ * Marks affected issues that a saved AI conflict still applies to: the issue does not already
+ * show the replaced wording, and still contains the phrase. Adds `aiConflict` and a reason; the
+ * issue is not counted as a drift. Costs no model call. `conflicts` may be passed (the sample).
+ */
+export async function attachAiConflicts(projectKey, candidates, issueRecords, conflicts = null) {
+  let list = conflicts;
+  if (!list) {
+    try {
+      list = (await kvs.get(conflictsKey(projectKey)))?.conflicts ?? [];
+    } catch (error) {
+      console.warn('Decision Drift Radar saved AI conflicts could not be read', errorLabel(error));
+      list = [];
+    }
+  }
+  if (!list.length) return candidates;
+  const byKey = new Map((issueRecords ?? []).map((issue) => [issue.key, issue]));
+  return candidates.map((candidate) => {
+    const mine = list.filter((c) => c.candidateId === candidate.id);
+    if (!mine.length) return candidate;
+    return {
+      ...candidate,
+      affectedIssues: candidate.affectedIssues.map((affected) => {
+        const conflict = mine.find((c) => c.issueKey === affected.issueKey);
+        if (!conflict || affected.wordingStatus === 'outdated' || affected.wordingStatus === 'replacement-found') return affected;
+        if (!issueContains(byKey.get(affected.issueKey), conflict.phrase)) return affected;
+        return {
+          ...affected,
+          aiConflict: { phrase: conflict.phrase },
+          reasons: [...(affected.reasons ?? []), `AI: the issue says “${conflict.phrase}”, which may contradict this decision. Check it.`]
+        };
+      })
+    };
+  });
+}
+
 /**
  * Runs the AI pass synchronously over `sources`, within the usage limits. Used for the bundled
  * sample, which is small. A run that never reaches a usable answer is given back to the daily limit.
@@ -338,7 +479,8 @@ export async function findWithAi({ scopeKey, sources, issues, known }) {
   // nothing is added rather than showing unchecked suggestions.
   const checked = await verifyCandidates({ candidates: answer.candidates, sources });
   if (!checked.ok) return { ok: false, error: 'The AI check could not run, so nothing was added. The rule-based findings above are unaffected; try again in a minute.' };
-  return { ...answer, candidates: checked.kept, rejected: answer.rejected + checked.dropped };
+  const conflicts = await checkConflicts(conflictPairs([...known, ...checked.kept], issues));
+  return { ...answer, candidates: checked.kept, rejected: answer.rejected + checked.dropped, conflicts: conflicts.conflicts };
 }
 
 // ---------------------------------------------------------------------------
@@ -364,18 +506,31 @@ function passesQuoteRules(proposal, projectKey) {
   return candidates[0] ?? null;
 }
 
+const JOB_ISSUE_CHARS = 1000;
+/** The issues' text the job needs to check new decisions against them: key, title, start of the description. */
+function jobIssues(issues) {
+  return (issues ?? []).filter((issue) => String(issue.description ?? '').trim())
+    .map(({ id, key, title, description, projectKey }) => ({ id, key, title, description: String(description).slice(0, JOB_ISSUE_CHARS), projectKey }));
+}
+
+/** A proposal found by this pass, with the issues it may affect, matched the way a scan would. */
+function withAffectedIssues(proposal, projectKey, issues) {
+  const source = { id: proposal.sourceId, type: 'confluence_page', title: 'check', url: '', projectKey, updatedAt: '', text: proposal.quote };
+  return verifyProposedFindings({ sources: [source], issues }, [proposal]).candidates[0] ?? null;
+}
+
 /**
  * Starts the AI pass for a project as a background job. `sources` and `known` come from a scan
  * the person just ran, so only text they can read is sent. One job per project runs at a time.
  */
-export async function startAiJob({ projectKey, sources, known }) {
+export async function startAiJob({ projectKey, sources, known, issues = [] }) {
   const current = await kvs.get(jobKey(projectKey));
   if (stillRunning(current)) return { ok: true, pending: true, startedAt: current.startedAt };
   const limited = await claimRun(projectKey);
   if (limited) return { ok: false, error: limited };
 
   const numbered = numberSources(sources, known);
-  if (numbered.ids.size === 0) {
+  if (numbered.ids.size === 0 && conflictPairs(known, issues).length === 0) {
     await releaseRun(projectKey);
     return { ok: true, pending: false, candidates: [], newCount: 0, rejected: 0, model: AI_MODEL };
   }
@@ -386,7 +541,10 @@ export async function startAiJob({ projectKey, sources, known }) {
       jobId: job.jobId,
       projectKey,
       text: numbered.text,
-      ids: [...numbered.ids].map(([id, { sourceId, quote }]) => [id, sourceId, quote])
+      ids: [...numbered.ids].map(([id, { sourceId, quote }]) => [id, sourceId, quote]),
+      pairs: conflictPairs(known, issues),
+      // For decisions this pass finds: their likely issues are worked out in the job.
+      issues: jobIssues(issues)
     } });
   } catch (error) {
     console.error('Decision Drift Radar could not start the AI pass', errorLabel(error));
@@ -404,13 +562,14 @@ export async function startAiJob({ projectKey, sources, known }) {
  * and finding ids, never text.
  */
 export async function runAiJob(event) {
-  const { jobId, projectKey, text, ids } = event?.body ?? {};
+  const { jobId, projectKey, text, ids, pairs = [], issues = [] } = event?.body ?? {};
   if (typeof jobId !== 'string' || !/^[A-Z][A-Z0-9_]{1,9}$/.test(String(projectKey)) || typeof text !== 'string' || !Array.isArray(ids)) return;
   const job = await kvs.get(jobKey(projectKey));
   if (job?.jobId !== jobId || job.state !== 'running') return;
   const finish = (fields) => kvs.set(jobKey(projectKey), { ...job, ...fields, finishedAt: new Date().toISOString() });
 
-  const answer = await callModel(text);
+  // A job can be started only for the conflict check, when every sentence was already found.
+  const answer = ids.length > 0 ? await callModel(text) : { ok: true, parsed: [], usage: null };
   if (!answer.ok) {
     await finish({ state: 'failed', error: answer.error });
     await releaseRun(projectKey);
@@ -436,8 +595,19 @@ export async function runAiJob(event) {
     await finish({ state: 'failed', error: 'The AI pass finished, but its findings could not be saved. Try again in a minute.' });
     return;
   }
+  // Drift in meaning: a failure here never fails the pass.
+  const issueList = Array.isArray(issues) ? issues : [];
+  const found = kept.map(({ proposal }) => withAffectedIssues(proposal, projectKey, issueList)).filter(Boolean);
+  const newPairs = conflictPairs(found, issueList);
+  const conflicts = await checkConflicts([...newPairs, ...(Array.isArray(pairs) ? pairs : [])].slice(0, MAX_CONFLICT_PAIRS));
+  try {
+    await saveConflicts(projectKey, conflicts.conflicts);
+  } catch (error) {
+    console.error('Decision Drift Radar AI conflicts could not be saved', errorLabel(error));
+  }
   await finish({
     state: 'done',
+    conflictCount: conflicts.conflicts.length,
     findingIds: kept.map(({ candidate }) => candidate.id),
     rejected: unknownIds + proposals.length - kept.length,
     checkedOut: checked.dropped,
@@ -463,13 +633,13 @@ export function setAutoAiEnabled(projectKey, enabled) {
  * the automatic pass on and it hasn't run automatically in the last day. It reads only what that
  * scan read. Never throws: a scan never fails because of it.
  */
-export async function maybeStartAutoAiJob({ projectKey, sources, known, now = Date.now() }) {
+export async function maybeStartAutoAiJob({ projectKey, sources, known, issues = [], now = Date.now() }) {
   try {
     if (!(await autoAiEnabled(projectKey))) return { started: false };
     const last = await kvs.get(autoLastKey(projectKey));
     if (typeof last === 'number' && now - last < AUTO_AI_INTERVAL_MS) return { started: false };
     if (stillRunning(await kvs.get(jobKey(projectKey)))) return { started: false };
-    const started = await startAiJob({ projectKey, sources, known });
+    const started = await startAiJob({ projectKey, sources, known, issues });
     if (!started.ok) return { started: false };
     await kvs.set(autoLastKey(projectKey), now);
     return { started: Boolean(started.pending) };

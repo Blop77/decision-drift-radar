@@ -1,0 +1,9 @@
+Apache Jira comment set, frozen 2026-12-07T18:38:30Z before any rules ran on it.
+Projects: ZOOKEEPER KUDU NIFI PHOENIX SOLR DRILL IMPALA ACCUMULO (none run or read before). Up to 300 most recently created issues per project whose comments use decision wording; every comment of those issues.
+Rules compared: before = main 723d214, after = 1608c88 (committed before this freeze).
+Comment text is not stored here; score.ts fetches each comment again and checks its SHA-256.
+
+SHA-256:
+c541faa8ed076a0ca696edb4e5c4e9ff5da0bd35cd0a0765990f2ab985ffb845  comments.tsv
+6ac793b28ea6cc849203cbad1ba5a57eb46310e6660c9252afb8a101b66eec47  collect.ts
+05baf54e1d729994bb1fb13fbcc2c05ee009296ea5b6c381540baab3d4dec595  jira.ts
