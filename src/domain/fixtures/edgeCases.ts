@@ -82,7 +82,21 @@ export const sentenceCases: SentenceCase[] = [
   { rule: 'a commenter agreeing is a view', text: '[~martijnvisser] thanks, and agreed on the cause.', type: 'jira_comment', expect: null },
   { rule: 'a decision in a comment still counts', text: 'After discussing with Jose, we decided to repurpose this ticket.', type: 'jira_comment', expect: 'decision' },
   { rule: '"resolved that" is still a decision', text: 'The committee resolved that releases need two approvals.', expect: 'decision' },
-  { rule: 'an "Agreed:" label in a comment is still a decision', text: 'Agreed: we ship the fix in 4.1.', type: 'jira_comment', expect: 'decision' }
+  { rule: 'an "Agreed:" label in a comment is still a decision', text: 'Agreed: we ship the fix in 4.1.', type: 'jira_comment', expect: 'decision' },
+  // From the Apache development projects (8 December 2026): one commenter's own view or status.
+  { rule: 'a commenter\'s own plan', text: 'I decided to apply the patch to 5.0.', type: 'jira_comment', expect: null },
+  { rule: 'a commenter\'s own plan, with "have"', text: 'After discussion with Ana I\'ve decided to only rename the client library.', type: 'jira_comment', expect: null },
+  { rule: 'a review approval in a comment', text: 'Approved on GitHub.', type: 'jira_comment', expect: null },
+  { rule: '"no objection from me" is one view', text: 'No objection from me!', type: 'jira_comment', expect: null },
+  { rule: 'a hedged view in a comment', text: 'I think we all agree that you should roll out changes incrementally.', type: 'jira_comment', expect: null },
+  { rule: '"Resolved in master" is issue status', text: 'Resolved in master: 0f675061e1f6738f6570c802e8063a2d38123dd4', type: 'jira_comment', expect: null },
+  { rule: '"not resolved to" is technical', text: 'The property is not resolved to a value at runtime.', expect: null },
+  { rule: 'pending on no objection', text: 'If there is no objection, the proposal can be accepted.', expect: null },
+  { rule: 'conditional with a hyphenated subject', text: 'If the first sub-task is decided to be merged into the 2.3 branch, we backport.', expect: null },
+  { rule: 'a group agreement in a comment still counts', text: 'Now we agreed upon the following: we add the row id to the result.', type: 'jira_comment', expect: 'decision' },
+  { rule: '"it was agreed" in a comment still counts', text: 'It was agreed to ignore the timeout for now.', type: 'jira_comment', expect: 'decision' },
+  { rule: '"as agreed" in a comment still counts', text: 'Closing as agreed on the pull request.', type: 'jira_comment', expect: 'decision' },
+  { rule: 'a bare "Resolved:" label still counts', text: 'Resolved: the API stays read-only in 2.0.', expect: 'decision' }
 ];
 
 /** Sentences the change rules should read, and what they should find. */

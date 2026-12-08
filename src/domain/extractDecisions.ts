@@ -58,7 +58,7 @@ export function stableId(sourceId: string, summary: string): string {
 // ---------------------------------------------------------------------------
 
 // "Decision:", "Agreed:", also with a short qualifier ("Decided in standup:").
-const DECISION_LABEL = /^(?:rough\s+|general\s+|broad\s+)?(decision|decided|agreed|resolved|resolution|conclusion|outcome|consensus)s?\b([^:\n]{0,24}):\s*(?=\S)/i;
+const DECISION_LABEL = /^(?:rough\s+|general\s+|broad\s+)?(decision|decided|agreed|resolved(?=:)|resolution|conclusion|outcome|consensus)s?\b([^:\n]{0,24}):\s*(?=\S)/i;
 /** A bare "Conclusion." or "Outcome:" that introduces the decision in the sentence after it. */
 const OUTCOME_MARKER = /^(?:conclusion|conclusions|outcome|outcomes|decision|decisions|resolution|consensus)\s*[.:]$/i;
 const QUESTION_LABEL = /^(open question|question)s?\s*:\s*/i;
@@ -94,17 +94,22 @@ const DECISION_TITLE = /\b(decision|decisions|adr|outcome|outcomes|resolution|ag
 const REVERSED = /\b(?:was|were|has been|have been|is|are|got|been)\s+(?:later\s+|since\s+)?(?:reversed|withdrawn|rescinded|revoked|overturned|cancelled|canceled|undone)\b|\b(?:reversed|withdrew|rescinded|revoked|overturned)\s+(?:the|our|that|this)\s+(?:earlier\s+|previous\s+)?decision\b/;
 const NEGATED = /\b(?:not|never|no one|nobody|didn't|did not|haven't|have not|hasn't|has not|wasn't|was not|weren't|were not|isn't|is not|aren't|are not|couldn't|could not|can't|cannot)\s+(?:yet\s+|really\s+|fully\s+|actually\s+|formally\s+)?(?:been\s+)?(?:agree|agreed|decide|decided|approve|approved|settle|settled|reach(?:ed)? (?:a )?(?:decision|consensus|agreement))\b|\bno (?:decision|agreement|consensus)\b|\bnot (?:everyone|everybody|all)\s+(?:agree|agrees|agreed)\b/;
 const UNDECIDED = /\b(?:not|never|haven't|have not|hasn't|has not)\s+(?:yet\s+)?(?:decided|agreed|settled)\s+(?:on\s+)?(?:whether|if|how|when|which|what|who|where)\b|\b(?:still\s+)?(?:undecided|to be decided|tbd)\b/;
-const CONDITIONAL = /\b(?:once|if|when|until|unless|after|before)\s+(?:we|the team|everyone|they|leadership|it|this)\b[^.?!]{0,40}\b(?:agree|agreed|agrees|decide|decided|decides|approve|approved|approves|sign(?:s|ed)? off)\b|\b(?:will|shall|going to|need to|needs to|have to|has to|must|should|plan to|aim to|hope to|try to|want to)\s+(?:\w+\s+){0,2}(?:decide|agree|approve|vote)\b|\b(?:decide|agree)\s+(?:on\s+\w+\s+)?(?:next|later|tomorrow|soon)\b|\b(?:to be|be|pending|awaiting|waiting for|needs?|subject to)\s+(?:\w+\s+){0,2}(?:approved|approval|sign-?off)\b|\b(?:once|if|when|until|unless|after|before)\s+(?:\w+\s+){0,4}(?:is|are|gets?|has been|have been)\s+(?:approved|agreed|decided)\b/;
+const CONDITIONAL = /\b(?:once|if|when|until|unless|after|before)\s+(?:we|the team|everyone|they|leadership|it|this)\b[^.?!]{0,40}\b(?:agree|agreed|agrees|decide|decided|decides|approve|approved|approves|sign(?:s|ed)? off)\b|\b(?:will|shall|going to|need to|needs to|have to|has to|must|should|plan to|aim to|hope to|try to|want to)\s+(?:\w+\s+){0,2}(?:decide|agree|approve|vote)\b|\b(?:decide|agree)\s+(?:on\s+\w+\s+)?(?:next|later|tomorrow|soon)\b|\b(?:to be|be|pending|awaiting|waiting for|needs?|subject to)\s+(?:\w+\s+){0,2}(?:approved|approval|sign-?off)\b|\b(?:once|if|when|until|unless|after|before)\s+(?:[\w-]+\s+){0,4}(?:is|are|gets?|has been|have been)\s+(?:approved|agreed|decided)\b|\bif (?:there (?:is|are)|we hear) no (?:objections?|concerns?)\b/;
 // Never decisions, whatever words they use. Found in Apache Jira comments (7 December 2026):
 // licence headers in pasted code, workflow status changes, and code-review approvals.
 const NOT_A_DECISION = /\bagreed to in writing\b|\bunless required by applicable law\b|\blicensed under the\b|\btransition(?:ing|ed)?\s+(?:the\s+)?issue\s+from\b|\bapprov\w*\b[^.?!]*\b(?:pr|pull request|patch|merge request|commit|build)\b|\b(?:pr|pull request|patch|merge request|commit|build)\b[^.?!]*\bapprov/;
 // In a Jira comment, a bare "Agreed on X" ("Thanks, and agreed on the cause") is the commenter's view.
-const COMMENTER_AGREES = /^(?:\[~[^\]]+\]\s*)?(?:(?:\w+|thank you)[,!.]?\s+(?:and\s+)?)?agreed?\b(?!\s*:)/;
+// The words before "agreed" may not name a group ("now we agreed", "it was agreed" are decisions).
+const NOT_GROUP = String.raw`(?!(?:we|it|they|everyone|everybody|all|both|was|were|is|has|have|had|team|group|as)\b)\w+`;
+const COMMENTER_AGREES = new RegExp(String.raw`^(?:\[~[^\]]+\]\s*)?(?:(?:${NOT_GROUP}|thank you)(?:\s+${NOT_GROUP}){0,2}[,!.]?\s+(?:and\s+)?)?agreed?\b(?!\s*:)`);
+// Also one commenter's own view in a Jira comment: their own plan ("I decided to…", "I've agreed…"),
+// their review ("Approved.", "Approved on GitHub."), "no objection from me", or a hedged opinion.
+const COMMENTER_VIEW = /\bi(?:'ve|'d| have| had| am|'m)?\s+(?:\w+\s+){0,2}(?:decided|agreed|chose|opted|resolved|approved|settled)\b|^approved\b|\bno objections?\s+(?:from|on)\s+(?:me|my)\b/;
 const HEDGED = /^(?:i think|i believe|i guess|i feel|i'm not sure|i am not sure|maybe|perhaps|probably|i assume|if i remember|iirc|as far as i know|afaik)\b/;
 
 const COMMITMENT: Array<[RegExp, string]> = [
   // "X is resolved to Y" describes module resolution, not a decision.
-  [/\b(?:agreed|decided)\s+(?:to|that|on|upon|against|we|it)\b|(?<!\b(?:is|are|be|being|gets?|got|from|never)\s)\bresolved\s+(?:to|that)\b/, 'Says the team agreed or decided'],
+  [/\b(?:agreed|decided)\s+(?:to|that|on|upon|against|we|it)\b|(?<!\b(?:is|are|be|being|gets?|got|from|never|not)\s)\bresolved\s+(?:to|that)\b/, 'Says the team agreed or decided'],
   [/^(?:we\s+)?(?:decide|agree)\s+(?:to(?!\s+(?:that\b|\[~|@))|that|on|against)\b/, 'Says the team agreed or decided'],
   [/\b(?:it|this|that)\s+(?:was|has been|is)\s+(?:agreed|decided|resolved\s+(?:to|that))\b/, 'Says the team agreed or decided'],
   [/\b(?:we|the team|the group)\s+(?:settled on|settled that|opted for|opted to|chose to|committed to|concluded that)\b/, 'Says the team agreed or decided'],
@@ -182,7 +187,7 @@ export const defaultClassifier: SentenceClassifier = (sentence, context) => {
   if (commitment) {
     // One speaker agreeing with another ("josh: Agreed, …", "agreed with Guy") is a view, not a group decision.
     if ((hasSpeaker && /^agreed\b(?!\s+(?:to|that)\b)/.test(t)) || /\bagreed? with [A-Z]/.test(text)) return null;
-    if (context.sourceType === 'jira_comment' && COMMENTER_AGREES.test(t)) return null;
+    if (context.sourceType === 'jira_comment' && (COMMENTER_AGREES.test(t) || COMMENTER_VIEW.test(t) || HEDGED.test(t))) return null;
     if (hasSpeaker && HEDGED.test(t)) {
       return { kind: 'proposal', confidence: 0.45, reasons: ['A personal view on a transcript line, not a recorded decision'] };
     }
